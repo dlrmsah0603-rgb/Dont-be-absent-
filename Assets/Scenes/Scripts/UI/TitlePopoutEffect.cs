@@ -52,6 +52,7 @@ public class TitlePopoutEffect : MonoBehaviour
         }
 
         // 한국어 텍스트가 모두 나온 후, 영어 텍스트를 한 번에 표시
+        yield return new WaitForSeconds(delayPerChar);
         gameTitleText_EN.text = fullText_EN;
 
         yield return new WaitForSeconds(0.5f);

@@ -447,7 +447,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC544\uBB34 \uACF3\uC774\uB098 \uD074\uB9AD\uD574 \uAC8C\uC784 \uC2DC\uC791"
+  m_text: "\uC544\uBB34 \uBC84\uD2BC\uC774\uB098 \uB20C\uB7EC\uC11C \uAC8C\uC784
+    \uC2DC\uC791"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 78f70c4c8d9b1f14da4346908f7bcfce, type: 2}
   m_sharedMaterial: {fileID: -7144698307931242480, guid: 78f70c4c8d9b1f14da4346908f7bcfce, type: 2}
