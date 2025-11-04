@@ -1,4 +1,0 @@
-repository "sw3/sw3@14569669136638@cloud"
-  path "/"
-    br "/main"
-    co "/main"
