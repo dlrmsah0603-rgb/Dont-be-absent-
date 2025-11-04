@@ -32,10 +32,11 @@ public class MoveScene : MonoBehaviour
             destinationScene = "DNALabScene";
 
         else if (destination == scene.SkillTreeScene)
-            destinationScene = "SkillTreeScene";
+            destinationScene = "Skill_Tree";
 
         else if (destination == scene.GameStageScene)
             destinationScene = "GameStageScene";
+
         else if (destination == scene.CreditsScene)
             destinationScene = "CreditsScene";
 
