@@ -8,6 +8,7 @@
 /[Mm]emoryCaptures/
 /[Rr]eports/
 /[Uu]ser[Ss]ettings/
+/.plastic/
 
 # Visual Studio / Rider
 .vs/
