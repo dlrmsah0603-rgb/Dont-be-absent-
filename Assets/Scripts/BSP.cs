@@ -23,8 +23,8 @@ public class BSP : MonoBehaviour
 
         int depth = 4;
         tree.CreateNode(tree.root, depth);
-        tree.DrawNode(tree.root, depth);
         tree.DrawLine(tree.root, depth);
+        tree.DrawNode(tree.root, depth);
     }
 
     void Update()
@@ -167,7 +167,7 @@ public class BSPTree
 
     public void DrawLine(BSPNode node, int depth)
     {
-        if (depth == 0)
+        if (depth == 1)
         {
             return;
         }
@@ -178,26 +178,26 @@ public class BSPTree
             float baseHalfHeight = 20 / 2;
 
             Vector2 dir = node.one.origin - node.origin;
-            float theta = Mathf.Acos(Vector2.Dot(dir.normalized, new Vector2(1.0F, 0.0F)));
+            float theta = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
             GameObject clone = Object.Instantiate(Resources.Load<GameObject>("Line"), lineParent.transform);
             RectTransform RectTrans = clone.GetComponent<RectTransform>();
-            RectTrans.anchoredPosition = node.origin;
+            RectTrans.anchoredPosition = node.origin + dir.normalized * dir.magnitude * 0.5F;
             RectTrans.sizeDelta = new Vector2(dir.magnitude, RectTrans.sizeDelta.y);
-            RectTrans.eulerAngles = new Vector3(RectTrans.eulerAngles.x, RectTrans.eulerAngles.y, theta);
-
+            RectTrans.localEulerAngles = new Vector3(RectTrans.localEulerAngles.x, RectTrans.localEulerAngles.y, theta);
+            
             DrawLine(node.one, depth - 1);
         }
         if (node.two != null)
         {
             Vector2 dir = node.two.origin - node.origin;
-            float theta = Mathf.Acos(Vector2.Dot(dir.normalized, new Vector2(1.0F, 0.0F)));
+            float theta = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
             GameObject clone = Object.Instantiate(Resources.Load<GameObject>("Line"), lineParent.transform);
             RectTransform RectTrans = clone.GetComponent<RectTransform>();
-            RectTrans.anchoredPosition = node.origin;
+            RectTrans.anchoredPosition = node.origin + dir.normalized * dir.magnitude * 0.5F;
             RectTrans.sizeDelta = new Vector2(dir.magnitude, RectTrans.sizeDelta.y);
-            RectTrans.eulerAngles = new Vector3(RectTrans.eulerAngles.x, RectTrans.eulerAngles.y, theta);
+            RectTrans.localEulerAngles = new Vector3(RectTrans.localEulerAngles.x, RectTrans.localEulerAngles.y, theta);
 
             DrawLine(node.two, depth - 1);
         }
