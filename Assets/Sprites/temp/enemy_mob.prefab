@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 1256095982990806083}
   m_Layer: 8
   m_Name: enemy_mob
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -208,7 +208,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -11.335461, y: -5.80667, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4087102361176517802}
@@ -259,10 +259,10 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1360588291
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 7474726c98a433c4e97d64177da65d3c, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: -8374225230678338754, guid: 5cbf9019a60a3de4d8cedff335d33c8e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -306,17 +306,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.21133333}
+  m_Offset: {x: 0.017684102, y: -0.027382374}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.28866667}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 6.14, y: 6.54}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 6.0925894, y: 6.4992905}
   m_EdgeRadius: 0
 --- !u!50 &-814873845102836018
 Rigidbody2D:
@@ -344,7 +344,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &-3707903731810055319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,7 +357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
-  moveSpeed: -2
+  moveSpeed: -1.5
 --- !u!114 &1256095982990806083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,9 +370,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
+  myTeamTag: Enemy
   maxHealth: 100
   attackDamage: 20
   attackInterval: 1
+  defence: 0
   healthSlider: {fileID: 5567126606150544654}
 --- !u!1 &5309469969010928881
 GameObject:
@@ -445,8 +447,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -467.3, y: 375.7}
-  m_SizeDelta: {x: 100, y: 25}
+  m_AnchoredPosition: {x: -513, y: 684}
+  m_SizeDelta: {x: 300, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5567126606150544654
 MonoBehaviour:

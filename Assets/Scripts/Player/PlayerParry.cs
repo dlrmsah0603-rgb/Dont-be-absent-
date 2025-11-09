@@ -5,15 +5,11 @@ public class PlayerParry : MonoBehaviour
 {
     public bool IsInParryWindow { get; private set; } = false;
     public PlayerMovement playerMovement;
-
-    // 방패 오브젝트를 연결할 변수입니다.
     public GameObject shieldObject;
-
     private bool canParry = true;
 
     void Start()
     {
-        // 게임 시작 시 방패가 꺼져 있도록 확실히 합니다.
         if (shieldObject != null)
         {
             shieldObject.SetActive(false);
@@ -32,22 +28,31 @@ public class PlayerParry : MonoBehaviour
     {
         canParry = false;
         playerMovement.enabled = false;
+        //(참고: playerMovement.enabled = false; 보다 
+        // playerMovement.canMove = false;로 제어하는 것이 더 안전합니다)
 
         //yield return new WaitForSeconds(0.05f);
 
         IsInParryWindow = true;
-        if (shieldObject != null) shieldObject.SetActive(true); // 방패 활성화!
+        if (shieldObject != null) shieldObject.SetActive(true);
         Debug.Log("패링 활성화!");
 
         yield return new WaitForSeconds(0.25f);
 
         IsInParryWindow = false;
-        if (shieldObject != null) shieldObject.SetActive(false); // 방패 비활성화!
+        if (shieldObject != null) shieldObject.SetActive(false);
         Debug.Log("패링 비활성화!");
 
         yield return new WaitForSeconds(0.3f);
 
         canParry = true;
         playerMovement.enabled = true;
+    }
+
+    // ★★★ 이 함수를 맨 아래에 추가하세요! ★★★
+    // PlayerAttack 스크립트가 이 함수를 호출해서 패링을 끄고 켤 겁니다.
+    public void SetCanParry(bool state)
+    {
+        canParry = state;
     }
 }
