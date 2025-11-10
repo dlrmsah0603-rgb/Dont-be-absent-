@@ -96,6 +96,12 @@ public class PlayerStats : MonoBehaviour
     // ★ 6. TakeDamage 함수 수정 (가장 중요)
     public void TakeDamage(int damage)
     {
+        // 1. 데미지가 0 이하면, 함수를 즉시 종료 (깜빡이지 않음)
+        if (damage <= 0)
+        {
+            return;
+        }
+
         // ★ 데미지를 받았으니, 마지막 데미지 시간을 갱신! ★
         lastDamageTime = Time.time;
 
