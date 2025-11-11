@@ -1,8 +1,10 @@
+using NUnit.Framework.Interfaces;
 using System.Drawing;
 using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BSP : MonoBehaviour
 {
@@ -23,8 +25,9 @@ public class BSP : MonoBehaviour
 
         int depth = 4;
         tree.CreateNode(tree.root, depth);
-        tree.DrawLine(tree.root, depth);
-        tree.DrawNode(tree.root, depth);
+        tree.DrawLine(this, tree.root, depth);
+        tree.DrawNode(this, tree.root, depth);
+        tree.UploadNodeShaderProperty(tree.root, depth);
     }
 
     void Update()
@@ -44,6 +47,13 @@ public class BSPNode
     public Vector2Int size = Vector2Int.zero;
 
     public bool type;
+
+    // Shader
+    public Image material;
+    public bool visit = false;
+
+    // data
+    public uint id;
 }
 
 public class BSPTree
@@ -53,6 +63,12 @@ public class BSPTree
     public Vector2 desiredMinValue;
 
     public BSPNode root = null;
+
+    private GameObject cachedRoot;
+    private GameObject cachedRect;
+    private GameObject cachedLine;
+
+    private uint globalID = 0;
 
     public void CreateRootNode(ref BSPNode root)
     {
@@ -65,6 +81,12 @@ public class BSPTree
         root.size = new Vector2Int(992, 416);
         root.origin = root.size / 2 - root.point;
         root.type = false;
+        root.id = globalID = 0;
+        globalID++;
+
+        cachedRoot = Resources.Load<GameObject>("Root");
+        cachedRect = Resources.Load<GameObject>("Rect");
+        cachedLine = Resources.Load<GameObject>("Line");
     }
 
     public void CreateNode(BSPNode node, int depth)
@@ -112,6 +134,7 @@ public class BSPTree
                 node.one.origin.x = aSizeX / 2 + node.point.x;
                 node.one.origin.y = (int)Mathf.Lerp(0.0F, node.size.y, Random.Range(C_RANDOMRANGE.x, C_RANDOMRANGE.y));
                 node.one.type = node.type;
+                node.one.id = globalID++;
             }
             if (isCollidedTwo)
             {
@@ -120,6 +143,7 @@ public class BSPTree
                 node.two.origin.x = bSizeX / 2 + aSizeX + node.point.x;
                 node.two.origin.y = (int)Mathf.Lerp(0.0F, node.size.y, Random.Range(C_RANDOMRANGE.x, C_RANDOMRANGE.y));
                 node.two.type = node.type;
+                node.two.id = globalID++;
             }
         }
         else if (node.type == true)
@@ -131,6 +155,7 @@ public class BSPTree
                 node.one.origin.x = (int)Mathf.Lerp(node.size.x, 0.0F, Random.Range(C_RANDOMRANGE.x, C_RANDOMRANGE.y));
                 node.one.origin.y = aSizeY / 2 + node.point.y;
                 node.one.type = node.type;
+                node.one.id = globalID++;
             }
             if (isCollidedTwo)
             {
@@ -139,6 +164,7 @@ public class BSPTree
                 node.two.origin.x = (int)Mathf.Lerp(node.size.x, 0.0F, Random.Range(C_RANDOMRANGE.x, C_RANDOMRANGE.y));
                 node.two.origin.y = bSizeY / 2 + aSizeY + node.point.y;
                 node.two.type = node.type;
+                node.two.id = globalID++;
             }
         }
 
@@ -148,24 +174,42 @@ public class BSPTree
             CreateNode(node.two, depth - 1);
     }
 
-    public void DrawNode(BSPNode node, int depth)
+    public void UploadNodeShaderProperty(BSPNode node, int depth)
     {
         if (depth == 0)
         {
             return;
         }
 
-        GameObject clone = Object.Instantiate(Resources.Load<GameObject>("Rect"), nodeParent.transform);
+        node.material.material.SetInteger("_visit", node.visit ? 1 : 0);
+
+        if (node.one != null)
+            UploadNodeShaderProperty(node.one, depth - 1);
+        if (node.two != null)
+            UploadNodeShaderProperty(node.two, depth - 1);
+    }
+
+    public void DrawNode(MonoBehaviour context, BSPNode node, int depth)
+    {
+        if (depth == 0)
+        {
+            return;
+        }
+
+        GameObject clone = Object.Instantiate(node.parent != null ? cachedRect : cachedRoot, nodeParent.transform);
+        clone.GetComponent<IDRecognizer>().id = node.id;
+
+        node.material = clone.GetComponent<Image>();
         RectTransform trans = clone.GetComponent<RectTransform>();
         trans.anchoredPosition = node.origin;
 
         if (node.one != null)
-            DrawNode(node.one, depth - 1);
+            DrawNode(context, node.one, depth - 1);
         if (node.two != null)
-            DrawNode(node.two, depth - 1);
+            DrawNode(context, node.two, depth - 1);
     }
 
-    public void DrawLine(BSPNode node, int depth)
+    public void DrawLine(MonoBehaviour context, BSPNode node, int depth)
     {
         if (depth == 1)
         {
@@ -174,32 +218,37 @@ public class BSPTree
 
         if (node.one != null)
         {
-            float baseHalfWidth = 20 / 2;
-            float baseHalfHeight = 20 / 2;
-
             Vector2 dir = node.one.origin - node.origin;
             float theta = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-            GameObject clone = Object.Instantiate(Resources.Load<GameObject>("Line"), lineParent.transform);
+            GameObject clone = Object.Instantiate(cachedLine, lineParent.transform);
+
             RectTransform RectTrans = clone.GetComponent<RectTransform>();
             RectTrans.anchoredPosition = node.origin + dir.normalized * dir.magnitude * 0.5F;
             RectTrans.sizeDelta = new Vector2(dir.magnitude, RectTrans.sizeDelta.y);
             RectTrans.localEulerAngles = new Vector3(RectTrans.localEulerAngles.x, RectTrans.localEulerAngles.y, theta);
-            
-            DrawLine(node.one, depth - 1);
+
+            RectTransform ChildRectTrans = clone.transform.Find("Bar").gameObject.GetComponent<RectTransform>();
+            ChildRectTrans.sizeDelta = new Vector2(ChildRectTrans.sizeDelta.x * (dir.magnitude / RectTrans.sizeDelta.y), ChildRectTrans.sizeDelta.y);
+
+            DrawLine(context, node.one, depth - 1);
         }
         if (node.two != null)
         {
             Vector2 dir = node.two.origin - node.origin;
             float theta = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-            GameObject clone = Object.Instantiate(Resources.Load<GameObject>("Line"), lineParent.transform);
+            GameObject clone = Object.Instantiate(cachedLine, lineParent.transform);
+
             RectTransform RectTrans = clone.GetComponent<RectTransform>();
             RectTrans.anchoredPosition = node.origin + dir.normalized * dir.magnitude * 0.5F;
             RectTrans.sizeDelta = new Vector2(dir.magnitude, RectTrans.sizeDelta.y);
             RectTrans.localEulerAngles = new Vector3(RectTrans.localEulerAngles.x, RectTrans.localEulerAngles.y, theta);
 
-            DrawLine(node.two, depth - 1);
+            RectTransform ChildRectTrans = clone.transform.Find("Bar").gameObject.GetComponent<RectTransform>();
+            ChildRectTrans.sizeDelta = new Vector2(ChildRectTrans.sizeDelta.x * (dir.magnitude / RectTrans.sizeDelta.y), ChildRectTrans.sizeDelta.y);
+
+            DrawLine(context, node.two, depth - 1);
         }
     }
 }

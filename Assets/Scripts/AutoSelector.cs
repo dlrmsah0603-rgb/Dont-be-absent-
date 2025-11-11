@@ -7,14 +7,21 @@ public class AutoSelector : MonoBehaviour
     [SerializeField]
     private Sprite[] sprites;
 
+    private Image myImage;
+    private Material myMaterial;
+
     void Start()
     {
-        int idx = Random.Range(0, sprites.Length);
-        GetComponent<Image>().sprite = sprites[idx];
-    }
+        myImage = GetComponent<Image>();
 
-    void Update()
-    {
-        
+        int idx = Random.Range(0, sprites.Length);
+        myImage.sprite = sprites[idx];
+
+        //int idx = Random.Range(0, sprites.Length);
+        //myMaterial = new Material(myImage.material);
+
+        //myMaterial.SetTexture("_BaseMap", sprites[idx].texture);
+
+        //myImage.material = myMaterial;
     }
 }
