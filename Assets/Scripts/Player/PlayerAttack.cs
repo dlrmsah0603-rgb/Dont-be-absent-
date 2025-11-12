@@ -58,6 +58,12 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
+        // ★ 1. (새로 추가!) 죽었으면 아무것도(패링) 못하게 즉시 리턴!
+        if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead)
+        {
+            canControl = false;
+        }
+
         if (!canControl) return;
 
         if (isGrounded)

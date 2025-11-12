@@ -11,30 +11,46 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private float moveInput;
 
-    // ★ 1. 스프라이트 렌더러를 담을 변수 추가
+    private bool keepGoRight = false;
+
     private SpriteRenderer spriteRenderer;
 
-    // ★ 2. Start() 대신 Awake()를 사용 (더 빠름)
     void Awake()
-    // void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        // ★ 3. SpriteRenderer 컴포넌트를 찾아서 변수에 저장
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
+    // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
-        if (canMove)
+        if (keepGoRight)
+        {
+            moveInput = 1f;
+            isBlockedOnRight = false;
+            isBlockedOnLeft = false;
+        }
+        //게임 클리어시
+        else if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true)
+        {
+            keepGoRight = true;
+        }
+        // 1. (기존) canMove가 true일 때만 입력을 받습니다. (공격/패링 중 조작 방지)
+        // 2. (추가) PlayerStats가 존재하고(Instance != null)
+        // 3. (추가) 플레이어가 죽지 않았을(!PlayerStats.Instance.IsDead) 때만 입력을 받습니다.
+        else if (canMove && PlayerStats.Instance != null && !PlayerStats.Instance.IsDead)
         {
             moveInput = Input.GetAxisRaw("Horizontal");
         }
         else
         {
+            // 움직일 수 없을 때 (공격/패링/사망) 입력을 0으로 고정
             moveInput = 0;
         }
     }
 
+    // (이하 FixedUpdate, 방향 전환 로직은 기존과 동일)
+    #region 기존 코드 (수정 없음)
     void FixedUpdate()
     {
         float finalMoveInput = moveInput;
@@ -50,18 +66,16 @@ public class PlayerMovement : MonoBehaviour
 
         rb.linearVelocity = new Vector2(finalMoveInput * moveSpeed, rb.linearVelocity.y);
 
-        // ★ 4. 방향 전환(flip) 로직 추가!
-        //    (0보다 크면 -> 오른쪽 보기)
         if (finalMoveInput > 0)
         {
-            // (참고: 원본 스프라이트가 '오른쪽'을 본다는 가정)
+            // (참고: 원본 스프라이트가 '왼쪽'을 본다는 가정 하에)
             spriteRenderer.flipX = true;
         }
-        //    (0보다 작으면 -> 왼쪽 보기)
         else if (finalMoveInput < 0)
         {
-            // (참고: 원본 스프라이트가 '오른쪽'을 보고 있을 때 뒤집음)
+            // (참고: 원본 스프라이트가 '왼쪽'을 보고 있을 때 안 뒤집음)
             spriteRenderer.flipX = false;
         }
     }
+    #endregion
 }

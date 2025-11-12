@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -21,7 +21,7 @@ public class StrongEnemyAI : MonoBehaviour
     public float attackRange = 2.0f;
     public LayerMask alliedLayerMask;
 
-    // --- ³»ºÎ º¯¼ö ---
+    // --- ë‚´ë¶€ ë³€ìˆ˜ ---
     private int currentHealth;
     private Rigidbody2D rb;
     private Animator anim;
@@ -58,8 +58,8 @@ public class StrongEnemyAI : MonoBehaviour
         }
     }
 
-    // (OnCollisionEnter2D, OnCollisionExit2D´Â ±âÁ¸°ú µ¿ÀÏÇÕ´Ï´Ù)
-    #region Ãæµ¹ ·ÎÁ÷ (¼öÁ¤ ¾øÀ½)
+    // (OnCollisionEnter2D, OnCollisionExit2DëŠ” ê¸°ì¡´ê³¼ ë™ì¼í•©ë‹ˆë‹¤)
+    #region ì¶©ëŒ ë¡œì§ (ìˆ˜ì • ì—†ìŒ)
     private void OnCollisionEnter2D(Collision2D collision)
     {
         CheckPlayerCollision(collision, true);
@@ -69,7 +69,7 @@ public class StrongEnemyAI : MonoBehaviour
         {
             if (currentTarget_Player != null)
             {
-                Debug.Log("ÇÃ·¹ÀÌ¾î °ø°İ Áß´Ü! ¾Æ±º À¯´ÖÀ¸·Î Å¸°Ù º¯°æ!");
+                Debug.Log("í”Œë ˆì´ì–´ ê³µê²© ì¤‘ë‹¨! ì•„êµ° ìœ ë‹›ìœ¼ë¡œ íƒ€ê²Ÿ ë³€ê²½!");
                 if (attackPatternCoroutine != null) StopCoroutine(attackPatternCoroutine);
                 currentTarget_Player = null;
                 isEngaged = false;
@@ -92,7 +92,7 @@ public class StrongEnemyAI : MonoBehaviour
         {
             if (isEngaged && currentTarget_Unit != null)
             {
-                Debug.Log("¾Æ±º À¯´Ö°ú ±³Àü Áß. ÇÃ·¹ÀÌ¾î´Â ¹«½Ã!");
+                Debug.Log("ì•„êµ° ìœ ë‹›ê³¼ êµì „ ì¤‘. í”Œë ˆì´ì–´ëŠ” ë¬´ì‹œ!");
                 return;
             }
 
@@ -132,14 +132,14 @@ public class StrongEnemyAI : MonoBehaviour
     }
     #endregion
 
-    // ¡Ú¡Ú¡Ú ¿©±â°¡ ¼öÁ¤µÇ¾ú½À´Ï´Ù! (DealDamage) ¡Ú¡Ú¡Ú
-    // (¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®°¡ È£ÃâÇÒ ÇÔ¼ö)
+    // â˜…â˜…â˜… ì—¬ê¸°ê°€ ìˆ˜ì •ë˜ì—ˆìŠµë‹ˆë‹¤! (DealDamage) â˜…â˜…â˜…
+    // (ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ê°€ í˜¸ì¶œí•  í•¨ìˆ˜)
     public void DealDamage()
     {
-        // 1. ÀÏ´Ü ³» ÁÖº¯(attackRange)ÀÇ ¸ğµç ¾Æ±º(alliedLayerMask)À» ½ºÄµ
+        // 1. ì¼ë‹¨ ë‚´ ì£¼ë³€(attackRange)ì˜ ëª¨ë“  ì•„êµ°(alliedLayerMask)ì„ ìŠ¤ìº”
         Collider2D[] hitAllies = Physics2D.OverlapCircleAll(transform.position, attackRange, alliedLayerMask);
 
-        // 2. ½ºÄµÇÑ ´ë»ó Áß¿¡ "ÆĞ¸µ ¼º°ø"ÀÌ ÀÖ´ÂÁö "¸ÕÀú" È®ÀÎ
+        // 2. ìŠ¤ìº”í•œ ëŒ€ìƒ ì¤‘ì— "íŒ¨ë§ ì„±ê³µ"ì´ ìˆëŠ”ì§€ "ë¨¼ì €" í™•ì¸
         bool attackWasParried = false;
         foreach (Collider2D hit in hitAllies)
         {
@@ -147,46 +147,46 @@ public class StrongEnemyAI : MonoBehaviour
             if (playerParry != null && playerParry.IsInParryWindow)
             {
                 attackWasParried = true;
-                break; // ÆĞ¸µÀ» ÇÏ³ª¶óµµ Ã£¾ÒÀ¸¸é ·çÇÁ Áß´Ü
+                break; // íŒ¨ë§ì„ í•˜ë‚˜ë¼ë„ ì°¾ì•˜ìœ¼ë©´ ë£¨í”„ ì¤‘ë‹¨
             }
         }
 
-        // 3. ÆĞ¸µ¿¡ ¼º°øÇß´Ù¸é...
+        // 3. íŒ¨ë§ì— ì„±ê³µí–ˆë‹¤ë©´...
         if (attackWasParried)
         {
-            Debug.Log("ÇÃ·¹ÀÌ¾î°¡ ±¤¿ª °ø°İÀ» ÆĞ¸µÇß½À´Ï´Ù! (¸ğµç µ¥¹ÌÁö ¹«È¿)");
+            Debug.Log("í”Œë ˆì´ì–´ê°€ ê´‘ì—­ ê³µê²©ì„ íŒ¨ë§í–ˆìŠµë‹ˆë‹¤! (ëª¨ë“  ë°ë¯¸ì§€ ë¬´íš¨)");
 
-            // ¡Ú 4. (»õ·Î Ãß°¡!) PlayerStatsÀÇ WarningText ¶ç¿ì±â!
+            // â˜… 4. (ìƒˆë¡œ ì¶”ê°€!) PlayerStatsì˜ WarningText ë„ìš°ê¸°!
             if (PlayerStats.Instance != null)
             {
-                PlayerStats.Instance.TriggerWarning("ÆĞ¸® ¼º°ø!");
+                PlayerStats.Instance.TriggerWarning("íŒ¨ë¦¬ ì„±ê³µ!");
             }
 
-            return; // ¡Ú ÇÔ¼ö¸¦ Áï½Ã Á¾·á (¾Æ¹«¿¡°Ôµµ µ¥¹ÌÁö ¾È ÁÜ)
+            return; // â˜… í•¨ìˆ˜ë¥¼ ì¦‰ì‹œ ì¢…ë£Œ (ì•„ë¬´ì—ê²Œë„ ë°ë¯¸ì§€ ì•ˆ ì¤Œ)
         }
 
-        // 5. (±âÁ¸ ·ÎÁ÷) ÆĞ¸µ¿¡ ½ÇÆĞÇß´Ù¸é, ½ºÄµÇÑ "¸ğµç" ´ë»ó¿¡°Ô µ¥¹ÌÁö¸¦ Áİ´Ï´Ù.
+        // 5. (ê¸°ì¡´ ë¡œì§) íŒ¨ë§ì— ì‹¤íŒ¨í–ˆë‹¤ë©´, ìŠ¤ìº”í•œ "ëª¨ë“ " ëŒ€ìƒì—ê²Œ ë°ë¯¸ì§€ë¥¼ ì¤ë‹ˆë‹¤.
         foreach (Collider2D hit in hitAllies)
         {
             PlayerStats player = hit.GetComponent<PlayerStats>();
             if (player != null)
             {
-                Debug.Log(gameObject.name + "°¡ ÇÃ·¹ÀÌ¾î¿¡°Ô " + attackDamage + " µ¥¹ÌÁö °ø°İ!");
+                Debug.Log(gameObject.name + "ê°€ í”Œë ˆì´ì–´ì—ê²Œ " + attackDamage + " ë°ë¯¸ì§€ ê³µê²©!");
                 player.TakeDamage(attackDamage);
                 continue;
             }
             UnitStats unit = hit.GetComponent<UnitStats>();
             if (unit != null)
             {
-                Debug.Log(gameObject.name + "°¡ À¯´Ö¿¡°Ô " + attackDamage + " µ¥¹ÌÁö °ø°İ!");
+                Debug.Log(gameObject.name + "ê°€ ìœ ë‹›ì—ê²Œ " + attackDamage + " ë°ë¯¸ì§€ ê³µê²©!");
                 unit.TakeDamage(attackDamage);
             }
         }
     }
 
 
-    // (ÀÌÇÏ ³ª¸ÓÁö ÄÚµå´Â µ¿ÀÏÇÕ´Ï´Ù)
-    #region ±âÁ¸ ÄÚµå (¼öÁ¤ ºÒÇÊ¿ä)
+    // (ì´í•˜ ë‚˜ë¨¸ì§€ ì½”ë“œëŠ” ë™ì¼í•©ë‹ˆë‹¤)
+    #region ê¸°ì¡´ ì½”ë“œ (ìˆ˜ì • ë¶ˆí•„ìš”)
     IEnumerator StrongAttackPattern_Unit()
     {
         while (currentTarget_Unit != null && Vector2.Distance(transform.position, currentTarget_Unit.transform.position) <= attackRange)

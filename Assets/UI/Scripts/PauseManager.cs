@@ -1,6 +1,6 @@
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement; // '씬' 관리를 위해 필요 (나중에 Stage Select 등에 사용)
+using UnityEngine.SceneManagement; // '씬' 관리를 위해 필요
 
 public class PauseManager : MonoBehaviour
 {
@@ -55,17 +55,27 @@ public class PauseManager : MonoBehaviour
         isPaused = false;
     }
 
-    // --- 나중에 만들 버튼 3개 기능 (미리 만들어두기) ---
+    // --- (기존 버튼 기능들) ---
     public void GoToOptions()
     {
         Debug.Log("옵션 창 열기 (나중에 구현)");
-        // Time.timeScale = 0f; // 옵션 창은 멈춘 상태에서 여는 게 좋음
     }
 
     public void GoToStageSelect()
     {
         Time.timeScale = 1f; // 씬을 떠날 땐 시간을 되돌려야 함
         SceneManager.LoadScene("StageSelectScene"); // 씬 이름 확인!
+    }
+
+    // ★★★ 다시 시작 기능 (새로 추가) ★★★
+    public void RestartScene()
+    {
+        // 1. (가장 중요!) 멈췄던 시간을 다시 1배속으로 돌려놓습니다.
+        //    이걸 안 하면 씬이 다시 로드돼도 멈춰있어요!
+        Time.timeScale = 1f;
+
+        // 2. 현재 씬의 이름을 가져와서, 그 씬을 다시 로드합니다.
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void QuitGame()

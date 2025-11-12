@@ -5,44 +5,53 @@ using System.Collections;
 
 public class PlayerStats : MonoBehaviour
 {
-    // ★ 1. 싱글톤 인스턴스 (다른 스크립트가 PlayerStats를 쉽게 찾도록)
     public static PlayerStats Instance { get; private set; }
 
-    [Header("Health Stats")] // (헤더로 정리)
+    [Header("Health Stats")]
     public int maxHealth = 1000;
     private int currentHealth;
 
-    [Header("Gold Stats")] // (헤더로 정리)
+    [Header("Gold Stats")]
     public int initialGold = 0;
     public int maxGold = 200;
     private int currentGold;
     public float addGoldTime = 1.0f;
 
-    // ★ 2. 체력 회복 관련 변수들 (새로 추가)
     [Header("Health Regen")]
-    public float regenDelay = 5.0f; // 5초간 피격당하지 않으면 회복 시작
-    public int healthRegenAmount = 10; // 1초당 회복되는 체력량
-    public float regenCheckInterval = 1.0f; // 1초마다 회복을 체크
-    private float lastDamageTime; // 마지막으로 데미지를 입은 시간
+    public float regenDelay = 5.0f;
+    public int healthRegenAmount = 10;
+    public float regenCheckInterval = 1.0f;
+    private float lastDamageTime;
 
     // --- UI 연결 ---
     public Slider healthSlider;
     public TextMeshProUGUI healthText;
     public Slider goldSlider;
     public TextMeshProUGUI goldText;
-    public TextMeshProUGUI warningText; // "골드가 부족합니다" 텍스트
+    public TextMeshProUGUI warningText;
+
+    // ★ 1. 게임 오버 패널 연결 (새로 추가)
+    [Header("Game Over")]
+    public CanvasGroup gameOverPanelCanvasGroup; // 'GameOverPanel'을 여기 연결!
+    public float fadeDuration = 1.5f; // 페이드인 속도 (1.5초)
 
     private Coroutine warningCoroutine;
-
-    // --- 깜빡임 효과 변수 ---
     private SpriteRenderer spriteRenderer;
     private Coroutine blinkCoroutine;
     public float blinkDuration = 0.5f;
     public float blinkSpeed = 0.1f;
 
+    // ★ 2. 플레이어 사망 상태 변수 (새로 추가)
+    public bool IsDead { get; private set; } = false;
+    // (PlayerMovement, PlayerAttack 등에서 이 변수를 확인하고 조작을 막아야 함)
+
+    // ★ 3. 코루틴 변수들 (나중에 중지시키기 위해)
+    private Coroutine healthRegenCoroutine;
+    private Coroutine goldGenCoroutine;
+
+
     void Awake()
     {
-        // ★ 3. 싱글톤 인스턴스 설정
         if (Instance == null) { Instance = this; }
         else { Destroy(gameObject); }
 
@@ -55,6 +64,7 @@ public class PlayerStats : MonoBehaviour
 
     void Start()
     {
+        IsDead = false; // ★ 살아있는 상태로 시작
         currentHealth = maxHealth;
         UpdateHealthUI();
 
@@ -67,42 +77,42 @@ public class PlayerStats : MonoBehaviour
             warningText.gameObject.SetActive(false);
         }
 
-        // ★ 4. 회복 타이머 초기화 및 코루틴 시작 (새로 추가)
-        lastDamageTime = Time.time;
-        StartCoroutine(HealthRegenRoutine());
+        // ★ 4. 게임 오버 패널 초기화 (완전 투명하게)
+        if (gameOverPanelCanvasGroup != null)
+        {
+            gameOverPanelCanvasGroup.alpha = 0;
+            gameOverPanelCanvasGroup.interactable = false;
+            gameOverPanelCanvasGroup.blocksRaycasts = false;
+        }
 
-        StartCoroutine(GoldGenerationRoutine());
+        lastDamageTime = Time.time;
+        // ★ 5. 코루틴 변수에 저장
+        healthRegenCoroutine = StartCoroutine(HealthRegenRoutine());
+        goldGenCoroutine = StartCoroutine(GoldGenerationRoutine());
     }
 
-    // ★ 5. 체력 회복을 처리하는 코루틴 (새로 추가)
     IEnumerator HealthRegenRoutine()
     {
-        // 이 스크립트가 살아있는 동안 무한 반복
         while (true)
         {
-            // 1초(regenCheckInterval)마다 체크
             yield return new WaitForSeconds(regenCheckInterval);
-
-            // 마지막으로 데미지 입은 시간으로부터 5초(regenDelay)가 지났고,
-            // 현재 체력이 최대 체력보다 낮다면
             if (Time.time - lastDamageTime > regenDelay && currentHealth < maxHealth)
             {
-                // 체력 회복 함수 호출
                 Heal(healthRegenAmount);
             }
         }
     }
 
-    // ★ 6. TakeDamage 함수 수정 (가장 중요)
     public void TakeDamage(int damage)
     {
-        // 1. 데미지가 0 이하면, 함수를 즉시 종료 (깜빡이지 않음)
+        // ★ 6. 죽었으면 데미지 안 받음
+        if (IsDead) return;
+
         if (damage <= 0)
         {
             return;
         }
 
-        // ★ 데미지를 받았으니, 마지막 데미지 시간을 갱신! ★
         lastDamageTime = Time.time;
 
         currentHealth -= damage;
@@ -117,11 +127,56 @@ public class PlayerStats : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            // ★ 7. Die() 함수 호출 (체력이 0이 됨)
             Die();
         }
     }
 
-    // ★ 7. 체력 회복 함수 (새로 추가)
+    // ★ 8. Die() 함수 수정 (핵심!)
+    void Die()
+    {
+        if (IsDead) return; // (두 번 죽지 않도록)
+
+        IsDead = true; // ★ 사망 상태로 변경
+        Debug.Log("플레이어 사망!");
+
+        // ★ 9. 체력 회복과 골드 획득 코루틴을 중지
+        if (healthRegenCoroutine != null) StopCoroutine(healthRegenCoroutine);
+
+        // ★ 10. 게임 오버 패널 페이드인 코루틴 시작
+        if (gameOverPanelCanvasGroup != null)
+        {
+            StartCoroutine(FadeInGameOverPanel());
+        }
+    }
+
+    // ★ 11. 페이드인 코루틴 (새로 추가)
+    IEnumerator FadeInGameOverPanel()
+    {
+        // 패널을 켜고, 클릭 가능하게 만듦
+        gameOverPanelCanvasGroup.interactable = true;
+        gameOverPanelCanvasGroup.blocksRaycasts = true;
+
+        float timer = 0;
+
+        // fadeDuration(1.5초) 동안 반복
+        while (timer < fadeDuration)
+        {
+            // 시간 경과
+            timer += Time.deltaTime;
+
+            // 알파(투명도) 값을 0에서 1로 서서히 변경
+            gameOverPanelCanvasGroup.alpha = Mathf.Lerp(0, 1, timer / fadeDuration);
+
+            yield return null; // 다음 프레임까지 대기
+        }
+
+        // 페이드인이 끝난 후 알파 값을 1로 확정
+        gameOverPanelCanvasGroup.alpha = 1;
+    }
+
+    // (이하 나머지 코드는 동일합니다)
+    #region 기존 코드 (수정 불필요)
     public void Heal(int amount)
     {
         currentHealth += amount;
@@ -131,9 +186,6 @@ public class PlayerStats : MonoBehaviour
         }
         UpdateHealthUI();
     }
-
-
-    // --- (이하 코드는 기존과 동일합니다) ---
 
     public int GetCurrentGold()
     {
@@ -242,9 +294,5 @@ public class PlayerStats : MonoBehaviour
         if (goldText != null)
             goldText.text = currentGold.ToString() + " / " + maxGold.ToString();
     }
-
-    void Die()
-    {
-        Debug.Log("플레이어 사망!");
-    }
+    #endregion
 }
