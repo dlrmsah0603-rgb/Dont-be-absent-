@@ -3,6 +3,8 @@ using System.Collections;
 
 public class PlayerAttack : MonoBehaviour
 {
+    public static PlayerAttack Instance { get; private set; }
+
     [Header("연결 필요")]
     public GameObject slashEffectObject;
     public string groundObjectName = "ground";
@@ -35,6 +37,15 @@ public class PlayerAttack : MonoBehaviour
         playerParry = GetComponent<PlayerParry>();
         playerSpriteRenderer = GetComponent<SpriteRenderer>();
 
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject); // 중복 방지
+        }
+
         if (slashEffectObject != null)
         {
             slashEffectRenderer = slashEffectObject.GetComponent<SpriteRenderer>();
@@ -58,7 +69,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
-        // ★ 1. (새로 추가!) 죽었으면 아무것도(패링) 못하게 즉시 리턴!
+        // ★ 1. (새로 추가!) 죽었으면 아무것도 못하게 즉시 리턴!
         if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead)
         {
             canControl = false;
@@ -80,7 +91,7 @@ public class PlayerAttack : MonoBehaviour
     }
 
     // ★★★ 여기가 수정되었습니다! (PerformAttack) ★★★
-    void PerformAttack(int damage)
+    public void PerformAttack(int damage)
     {
         // 1. Enemy Layer에 속한 모든 콜라이더를 감지
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);

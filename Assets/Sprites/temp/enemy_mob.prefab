@@ -316,7 +316,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6.0925894, y: 6.4992905}
+  m_Size: {x: 6, y: 6.5}
   m_EdgeRadius: 0
 --- !u!50 &-814873845102836018
 Rigidbody2D:
@@ -370,12 +370,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
-  myTeamTag: Enemy
   maxHealth: 100
   attackDamage: 20
   attackInterval: 1
   defence: 0
+  attackRange: 1.7
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 192
   healthSlider: {fileID: 5567126606150544654}
+  IsTower: 0
+  gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!1 &5309469969010928881
 GameObject:
   m_ObjectHideFlags: 0

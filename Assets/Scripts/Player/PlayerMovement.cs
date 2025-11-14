@@ -49,8 +49,6 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // (이하 FixedUpdate, 방향 전환 로직은 기존과 동일)
-    #region 기존 코드 (수정 없음)
     void FixedUpdate()
     {
         float finalMoveInput = moveInput;
@@ -77,5 +75,4 @@ public class PlayerMovement : MonoBehaviour
             spriteRenderer.flipX = false;
         }
     }
-    #endregion
 }
