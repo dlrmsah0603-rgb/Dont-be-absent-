@@ -9,6 +9,10 @@ public class AllySpawner : MonoBehaviour
     public int unitCost = 50;
     public Button spawnButton; // 실제 버튼 오브젝트 (필수 연결)
 
+    public AudioSource audioSource;
+    public AudioClip spawnSFX;
+    public AudioClip spawnFailedSFX;
+
     private Image buttonImage; // 버튼의 이미지 컴포넌트 (자동으로 찾음)
     private Color normalColor; // 버튼의 'Normal' 상태 색상
     private Color disabledColor; // 버튼의 'Disabled' 상태 색상
@@ -74,11 +78,13 @@ public class AllySpawner : MonoBehaviour
         {
             // (성공)
             Instantiate(allyPrefab, spawnPoint.position, Quaternion.identity);
+            audioSource.PlayOneShot(spawnSFX);
             Debug.Log("아군이 생성되었습니다!");
         }
         else
         {
             // (실패) -> PlayerStats가 알아서 경고창 띄움
+            audioSource.PlayOneShot(spawnFailedSFX);
             Debug.Log("골드가 부족하여 유닛을 생성할 수 없습니다.");
         }
     }

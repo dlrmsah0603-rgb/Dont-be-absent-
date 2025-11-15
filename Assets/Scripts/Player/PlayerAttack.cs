@@ -5,6 +5,9 @@ public class PlayerAttack : MonoBehaviour
 {
     public static PlayerAttack Instance { get; private set; }
 
+    public AudioClip attackSound;
+    public AudioClip jumpAttackSound;
+
     [Header("연결 필요")]
     public GameObject slashEffectObject;
     public string groundObjectName = "ground";
@@ -70,21 +73,24 @@ public class PlayerAttack : MonoBehaviour
     void Update()
     {
         // ★ 1. (새로 추가!) 죽었으면 아무것도 못하게 즉시 리턴!
-        if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead)
+        if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead == true)
         {
             canControl = false;
+            return;
         }
 
         if (!canControl) return;
 
-        if (isGrounded)
+        if (isGrounded && PlayerStats.Instance.IsDead == false)
         {
-            if (Input.GetKeyDown(KeyCode.S))
+            if (Input.GetKey(KeyCode.S))
             {
+                AudioSource.PlayClipAtPoint(attackSound, transform.position, 3.0f);
                 StartCoroutine(NormalAttackRoutine());
             }
-            else if (Input.GetKeyDown(KeyCode.W))
+            else if (Input.GetKey(KeyCode.W))
             {
+                AudioSource.PlayClipAtPoint(jumpAttackSound, transform.position, 2.0f);
                 StartCoroutine(JumpAttackRoutine());
             }
         }

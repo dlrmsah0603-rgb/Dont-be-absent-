@@ -11,6 +11,7 @@ public class StrongEnemyAI : MonoBehaviour
     // (변수들은 기존과 동일, 수정 없음)
     #region 변수 선언
     public GameObject ParryEFXObject;
+    public AudioClip parrySound;
     [Header("Unit Stats")]
     public int maxHealth = 1000;
     private bool IsDead = false;
@@ -73,6 +74,12 @@ public class StrongEnemyAI : MonoBehaviour
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
+        if (UnitStats.Instance.IsGameCleared == true)
+        {
+            StartCoroutine(Die()); // ★ 사망 처리 시작
+            return; // 게임 끝났으니 타겟 찾기 로직 무시
+        }
+
         // 1. 이미 싸우고 있거나, 움직일 수 없으면
         if (isEngaged || !isMoving)
         {
@@ -253,6 +260,8 @@ public class StrongEnemyAI : MonoBehaviour
     }
     IEnumerator Die()
     {
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = false;
         anim.StopPlayback();
         anim.SetTrigger("die");
         yield return new WaitForSeconds(1.0f);
@@ -285,7 +294,7 @@ public class StrongEnemyAI : MonoBehaviour
     IEnumerator ParrySuccessEffect(float duration, float slowMoFactor)
     {
         // 1. (선택) 여기에 "팅!" 하는 패링 성공 사운드 재생
-        // AudioSource.PlayClipAtPoint(parrySound, transform.position);
+        AudioSource.PlayClipAtPoint(parrySound, transform.position, 3.0f);
 
         // 3. 시간 느리게 (0.1f = 10% 속도, 0.0f = 완전 멈춤)
         Time.timeScale = slowMoFactor;

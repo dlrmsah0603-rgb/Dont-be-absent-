@@ -24,7 +24,7 @@ public class CameraFollow : MonoBehaviour
         Vector3 targetPosition = new Vector3(target.position.x, 0.0f, -10.0f);
         // Vector3.Lerp를 사용해 현재 카메라 위치에서 목표 위치로 부드럽게 이동시킵니다.
         // Time.deltaTime을 곱해 컴퓨터 성능과 상관없이 일정한 속도로 움직이게 합니다.
-        if (0f <= target.position.x && target.position.x <= 43.0f)
+        if (0f <= target.position.x && target.position.x <= 23.0f)
             transform.position = Vector3.Lerp(transform.position, targetPosition, smoothSpeed * Time.deltaTime);
     }
 }

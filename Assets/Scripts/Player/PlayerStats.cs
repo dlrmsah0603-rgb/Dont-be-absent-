@@ -7,9 +7,15 @@ public class PlayerStats : MonoBehaviour
 {
     public static PlayerStats Instance { get; private set; }
 
+    public AudioClip hurtSound;
+
     [Header("Health Stats")]
     public int maxHealth = 1000;
     private int currentHealth;
+
+    [Header("Knockback")]
+    public float knockbackForce = 5f; // 밀려나는 힘
+    private Rigidbody2D rb; // 플레이어의 Rigidbody2D
 
     [Header("Gold Stats")]
     public int initialGold = 0;
@@ -60,11 +66,13 @@ public class PlayerStats : MonoBehaviour
         {
             Debug.LogError("이 오브젝트에 SpriteRenderer가 없습니다!");
         }
+
+        rb = GetComponent<Rigidbody2D>();
     }
 
     void Start()
     {
-        IsDead = false; // ★ 살아있는 상태로 시작
+        PlayerStats.Instance.IsDead = false; // ★ 살아있는 상태로 시작
         currentHealth = maxHealth;
         UpdateHealthUI();
 
@@ -103,11 +111,9 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Transform attackerTransform = null)
     {
-        // ★ 6. 죽었으면 데미지 안 받음
         if (IsDead) return;
-
         if (damage <= 0)
         {
             return;
@@ -119,6 +125,12 @@ public class PlayerStats : MonoBehaviour
         if (currentHealth < 0) currentHealth = 0;
         UpdateHealthUI();
 
+        if (damage >= 100)
+        {
+            AudioSource.PlayClipAtPoint(hurtSound, transform.position);
+        }
+
+        // (깜빡임 로직)
         if (blinkCoroutine != null)
         {
             StopCoroutine(blinkCoroutine);
@@ -127,7 +139,6 @@ public class PlayerStats : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            // ★ 7. Die() 함수 호출 (체력이 0이 됨)
             Die();
         }
     }
@@ -135,12 +146,13 @@ public class PlayerStats : MonoBehaviour
     // ★ 8. Die() 함수 수정 (핵심!)
     void Die()
     {
-        if (IsDead) return; // (두 번 죽지 않도록)
+        if (PlayerStats.Instance.IsDead) return; // (두 번 죽지 않도록)
 
-        IsDead = true; // ★ 사망 상태로 변경
+        PlayerStats.Instance.IsDead = true; // ★ 사망 상태로 변경
+
         Debug.Log("플레이어 사망!");
 
-        // ★ 9. 체력 회복과 골드 획득 코루틴을 중지
+        // ★ 9. 체력 회복 코루틴을 중지
         if (healthRegenCoroutine != null) StopCoroutine(healthRegenCoroutine);
 
         // ★ 10. 게임 오버 패널 페이드인 코루틴 시작

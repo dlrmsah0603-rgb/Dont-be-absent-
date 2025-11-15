@@ -66,7 +66,11 @@ public class UnitStats : MonoBehaviour
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
-        if (UnitStats.Instance.IsGameCleared == true) Die();
+        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true)
+        {
+            Die(); // ★ 사망 처리 시작
+            return; // 게임 끝났으니 타겟 찾기 로직 무시
+        }
 
         // 1. 이미 싸우고 있거나, 타워거나, 움직일 수 없으면
         if (isEngaged || IsTower || autoWalkScript == null)
@@ -218,7 +222,7 @@ public class UnitStats : MonoBehaviour
                 UnitStats unit = currentTargetObject.GetComponent<UnitStats>();
                 StrongEnemyAI strong = currentTargetObject.GetComponent<StrongEnemyAI>();
 
-                if (player != null) { player.TakeDamage(attackDamage); }
+                if (player != null) { player.TakeDamage(attackDamage); ; }
                 else if (unit != null) { unit.TakeDamage(attackDamage); }
                 else if (strong != null) { strong.TakeDamage(attackDamage); }
                 else { break; } // 공격할 스크립트가 없음
@@ -253,7 +257,7 @@ public class UnitStats : MonoBehaviour
         if (IsTower == true)
         {
             Debug.Log("게임 클리어!");
-            IsGameCleared = true;
+            UnitStats.Instance.IsGameCleared = true;
             Collider2D col = GetComponent<Collider2D>();
             if (col != null) col.enabled = false;
             if (attackCoroutine != null) StopCoroutine(attackCoroutine);
