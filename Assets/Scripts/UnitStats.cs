@@ -31,13 +31,13 @@ public class UnitStats : MonoBehaviour
     public bool IsGameCleared { get; private set; } = false;
 
     // --- 내부 변수 ---
-    private int currentHealth;
-    private AutoWalk autoWalkScript;
-    private Rigidbody2D rb;
-    private bool isEngaged = false;
+    protected int currentHealth;
+    protected AutoWalk autoWalkScript;
+    protected Rigidbody2D rb;
+    protected bool isEngaged = false;
 
-    private GameObject currentTargetObject;
-    private Coroutine attackCoroutine;
+    protected GameObject currentTargetObject;
+    protected Coroutine attackCoroutine;
 
     // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
@@ -202,7 +202,7 @@ public class UnitStats : MonoBehaviour
 
 
     // ★ "AttackRoutine" (사거리 체크 로직!)
-    IEnumerator AttackRoutine()
+    virtual protected IEnumerator AttackRoutine()
     {
         while (currentTargetObject != null)
         {
@@ -243,10 +243,22 @@ public class UnitStats : MonoBehaviour
         autoWalkScript.StartMoving();
     }
 
+    public virtual void Heal(int amount)
+    {
+        currentHealth += amount;
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+        UpdateHealthBar(); // UI 업데이트
+    }
+
     // (TakeDamage, Die, FadeInGameClearPanel, UpdateHealthBar, CheckPlayerCollision은 기존과 동일)
     #region 기존 함수들 (수정 없음)
     public void TakeDamage(int damage)
     {
+        if (PlayerStats.Instance.IsDead == true) return;
+
         currentHealth -= damage;
         UpdateHealthBar();
         if (currentHealth <= 0) Die();

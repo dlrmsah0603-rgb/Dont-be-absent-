@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public class GameClearBGM : MonoBehaviour
+public class GameBGM : MonoBehaviour
 {
     // ★ 1. (수정) 'source'는 "게임 클리어 BGM"입니다.
     public AudioSource gameClearBGMSource;
+    public AudioSource gameOverBGMSource;
 
     // ★ 2. (새로 추가!) "메인 BGM"을 끌 수 있도록 연결해야 합니다.
     public AudioSource mainBGMSource;
@@ -36,6 +37,24 @@ public class GameClearBGM : MonoBehaviour
             if (gameClearBGMSource != null)
             {
                 gameClearBGMSource.Play();
+            }
+        }
+
+        if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead == true)
+        {
+            // ★ 6. (새로 추가!) 스위치를 켜서, 이 코드가 "단 한 번만" 실행되게 함!
+            isMusicSwapped = true;
+
+            // ★ 7. (새로 추가!) 메인 BGM 끄기
+            if (mainBGMSource != null)
+            {
+                mainBGMSource.Stop();
+            }
+
+            // ★ 8. (새로 추가!) 게임 클리어 BGM 켜기
+            if (gameOverBGMSource != null)
+            {
+                gameOverBGMSource.Play();
             }
         }
     }

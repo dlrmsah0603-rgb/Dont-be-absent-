@@ -370,7 +370,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
-  maxHealth: 100
+  maxHealth: 250
   attackDamage: 20
   attackInterval: 1
   defence: 0

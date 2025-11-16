@@ -16,8 +16,8 @@ TagManager:
   - Ally
   - Player
   - Enemy
-  - 
-  - 
+  - Ground
+  - attackObject
   - 
   - 
   - 

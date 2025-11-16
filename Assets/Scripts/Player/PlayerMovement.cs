@@ -117,11 +117,11 @@ public class PlayerMovement : MonoBehaviour
         {
             if (moveInput > 0 && isBlockedOnRight)
             {
-                finalMoveInput = 0;
+                finalMoveInput = 0; moveInput = 0;
             }
             if (moveInput < 0 && isBlockedOnLeft)
             {
-                finalMoveInput = 0;
+                finalMoveInput = 0; moveInput = 0;
             }
         }
 

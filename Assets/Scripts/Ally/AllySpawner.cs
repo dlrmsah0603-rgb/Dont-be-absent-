@@ -15,6 +15,7 @@ public class AllySpawner : MonoBehaviour
 
     private Image buttonImage; // 버튼의 이미지 컴포넌트 (자동으로 찾음)
     private Color normalColor; // 버튼의 'Normal' 상태 색상
+    private Color pressedColor;
     private Color disabledColor; // 버튼의 'Disabled' 상태 색상
     private PlayerStats playerStats;
 
@@ -35,11 +36,12 @@ public class AllySpawner : MonoBehaviour
         // 1. 버튼의 'Image' 컴포넌트와 '색상' 정보 가져오기
         buttonImage = spawnButton.GetComponent<Image>();
         normalColor = spawnButton.colors.normalColor;
+        pressedColor = spawnButton.colors.pressedColor;
         disabledColor = spawnButton.colors.disabledColor;
 
         // 2. ★★★ 중요: 버튼의 자동 색상 변경 기능을 끈다 ★★★
         // 이렇게 하면 'interactable'이 true여도 우리가 수동으로 색을 바꿀 수 있습니다.
-        spawnButton.transition = Selectable.Transition.None;
+        //spawnButton.transition = Selectable.Transition.None;
     }
 
     void Update()
