@@ -39,6 +39,8 @@ public class UnitStats : MonoBehaviour
     protected GameObject currentTargetObject;
     protected Coroutine attackCoroutine;
 
+    private Animator anim;
+
     // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
     {
@@ -49,6 +51,7 @@ public class UnitStats : MonoBehaviour
         }
         autoWalkScript = GetComponent<AutoWalk>();
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
     }
 
     void Start()
@@ -61,12 +64,17 @@ public class UnitStats : MonoBehaviour
         }
         currentHealth = maxHealth;
         UpdateHealthBar();
+
+        if (autoWalkScript != null && anim != null)
+        {
+            anim.SetBool("isWalking", true);
+        }
     }
 
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
-        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true)
+        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true && this.gameObject.layer == 8)
         {
             Die(); // ★ 사망 처리 시작
             return; // 게임 끝났으니 타겟 찾기 로직 무시
@@ -84,6 +92,12 @@ public class UnitStats : MonoBehaviour
         // 3. 스캔한 적이 0명이면 무시
         if (hitEnemies.Length == 0)
         {
+            if (isEngaged == false) // (이미 교전 중이 아니었다면)
+            {
+                autoWalkScript.StartMoving();
+                if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
+                if (anim != null) anim.SetBool("isWalking", true); // ★ 걷기 애니 켜기
+            }
             return; // 아무도 없으면 계속 걸어감
         }
 
@@ -181,6 +195,8 @@ public class UnitStats : MonoBehaviour
         autoWalkScript.StopMoving();
         attackCoroutine = StartCoroutine(AttackRoutine());
         if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
+
+        if (anim != null) anim.SetBool("isWalking", false);
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -217,6 +233,11 @@ public class UnitStats : MonoBehaviour
             // ★ 2. 타겟이 "공격 사거리" 안에 있는지 검사
             if (distance <= attackRange)
             {
+                if (anim != null)
+                {
+                    anim.SetTrigger("doAttack");
+                }
+
                 // (사거리 안이면 공격!)
                 PlayerStats player = currentTargetObject.GetComponent<PlayerStats>();
                 UnitStats unit = currentTargetObject.GetComponent<UnitStats>();
@@ -241,6 +262,8 @@ public class UnitStats : MonoBehaviour
         isEngaged = false;
         if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic; // ★ Kinematic 원상복구
         autoWalkScript.StartMoving();
+
+        if (anim != null) anim.SetBool("isWalking", true);
     }
 
     public virtual void Heal(int amount)
@@ -278,12 +301,19 @@ public class UnitStats : MonoBehaviour
         }
         else
         {
+            if (this.gameObject.layer == 8)
+            {
+                PlayerStats.Instance.AddGold(5);
+            }
+
             Destroy(gameObject);
         }
     }
 
     IEnumerator FadeInGameClearPanel()
     {
+        if (gameClearPanelCanvasGroup.interactable == true) yield break;
+
         gameClearPanelCanvasGroup.interactable = true;
         gameClearPanelCanvasGroup.blocksRaycasts = true;
         float fadeDuration = 1.5f;

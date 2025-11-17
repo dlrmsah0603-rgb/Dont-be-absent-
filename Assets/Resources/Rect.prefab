@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7334828865309579378}
   - component: {fileID: 7109614736962493338}
   - component: {fileID: 7434571990424727498}
-  - component: {fileID: 82412085344329188}
   m_Layer: 5
   m_Name: Rect
   m_TagString: Untagged
@@ -76,36 +75,3 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &82412085344329188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3094183345127163213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5779398749a4bf47bca406241a1f41b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AutoSelector
-  sprites:
-  - {fileID: -990165340189083925, guid: e97c3e91eed726e44bc160f8077e19d5, type: 3}
-  - {fileID: -2989669237625470063, guid: 655db6e5a2dfa824bb3f27a20632afc9, type: 3}
-  - {fileID: 1723187566201219397, guid: 025e31b1ccbda1441909c7bafe258533, type: 3}
-  - {fileID: -5605339540002109881, guid: a06582513d83ef040a6e25b02d10f904, type: 3}
-  - {fileID: 1550404258123749292, guid: 0b7f67aba8a928643a917d857f39c69c, type: 3}
-  - {fileID: 4993600237116010571, guid: 46a6980d3a86b3c49b0fbbf7e3829603, type: 3}
-  - {fileID: 2864433545379262464, guid: 4d11d14ba63d41246afee0c840c52208, type: 3}
-  - {fileID: -8761969060079039269, guid: a98973633d58baf4d985c9c2a2f78531, type: 3}
-  - {fileID: 8911126120493467931, guid: 1cef277be82475141902c047d9748c0c, type: 3}
-  - {fileID: 2002851424355896570, guid: c0e05096879fbf44d9491cc6e4eb4f5f, type: 3}
-  - {fileID: 179364935274147706, guid: d9104954a9b99ba41974f8e4d30b90b4, type: 3}
-  - {fileID: 725506127730936093, guid: 78c1d745f6810944b948fd73a477c87c, type: 3}
-  - {fileID: -7666486476862706131, guid: 2b56f297c22d8ff4484dc743e34aac3e, type: 3}
-  - {fileID: -382615245881308682, guid: 152b72928ce00cf4f9d2f2b3c9bd9d6a, type: 3}
-  - {fileID: 5207302758589043364, guid: 539a96cdcb4af974390e6bae8ec9432d, type: 3}
-  - {fileID: 7991604310690586310, guid: 1cc534176f599ca4e8b2480dca4003c6, type: 3}
-  - {fileID: -3252442313764433076, guid: ac729e60ea46113419c0ba8c71b672ce, type: 3}
-  - {fileID: 6944860696127845681, guid: e76802fbc47567d43ab8a65676467042, type: 3}
-  - {fileID: -905518797943009294, guid: 63f32c29cec30fc4087b20a442c7e315, type: 3}
-  - {fileID: 4390034178613506473, guid: 81858a5238ebb20479d4de323e178f42, type: 3}

@@ -35,6 +35,7 @@ public class PlayerStats : MonoBehaviour
     public Slider goldSlider;
     public TextMeshProUGUI goldText;
     public TextMeshProUGUI warningText;
+    public TextMeshProUGUI goldPopupText;
 
     // ★ 1. 게임 오버 패널 연결 (새로 추가)
     [Header("Game Over")]
@@ -47,6 +48,8 @@ public class PlayerStats : MonoBehaviour
     public float blinkDuration = 0.5f;
     public float blinkSpeed = 0.1f;
 
+    public Animator anim;
+
     // ★ 2. 플레이어 사망 상태 변수 (새로 추가)
     public bool IsDead { get; private set; } = false;
     // (PlayerMovement, PlayerAttack 등에서 이 변수를 확인하고 조작을 막아야 함)
@@ -55,11 +58,16 @@ public class PlayerStats : MonoBehaviour
     private Coroutine healthRegenCoroutine;
     private Coroutine goldGenCoroutine;
 
+    private Coroutine goldPopupCoroutine;
+    private RectTransform goldPopupRect; // ★ (Transform -> RectTransform)
+    private Vector2 goldPopupStartAnchoredPos; // ★ (Vector3 -> Vector2)
 
     void Awake()
     {
         if (Instance == null) { Instance = this; }
         else { Destroy(gameObject); }
+
+        anim = GetComponent<Animator>();
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer == null)
@@ -91,6 +99,18 @@ public class PlayerStats : MonoBehaviour
             gameOverPanelCanvasGroup.alpha = 0;
             gameOverPanelCanvasGroup.interactable = false;
             gameOverPanelCanvasGroup.blocksRaycasts = false;
+        }
+
+        if (goldPopupText != null)
+        {
+            // 1. RectTransform 컴포넌트를 가져옴
+            goldPopupRect = goldPopupText.GetComponent<RectTransform>();
+            if (goldPopupRect != null)
+            {
+                // 2. transform.position (월드좌표) 대신 anchoredPosition (UI좌표)를 저장
+                goldPopupStartAnchoredPos = goldPopupRect.anchoredPosition;
+            }
+            goldPopupText.gameObject.SetActive(false); // 3. 끄기
         }
 
         lastDamageTime = Time.time;
@@ -149,6 +169,7 @@ public class PlayerStats : MonoBehaviour
         if (PlayerStats.Instance.IsDead) return; // (두 번 죽지 않도록)
 
         PlayerStats.Instance.IsDead = true; // ★ 사망 상태로 변경
+        anim.SetTrigger("die");
 
         Debug.Log("플레이어 사망!");
 
@@ -273,6 +294,56 @@ public class PlayerStats : MonoBehaviour
             currentGold = maxGold;
         }
         UpdateGoldUI();
+
+        ShowGoldPopup(amount);
+    }
+
+    void ShowGoldPopup(int amount)
+    {
+        if (goldPopupText == null || goldPopupRect == null) return; // ★ RectTransform도 체크
+
+        if (goldPopupCoroutine != null)
+        {
+            StopCoroutine(goldPopupCoroutine);
+        }
+
+        goldPopupCoroutine = StartCoroutine(GoldPopupRoutine(amount));
+    }
+
+    // ★ 6. (수정!) 팝업 텍스트를 위로 올리며 페이드아웃 시키는 코루틴
+    IEnumerator GoldPopupRoutine(int amount)
+    {
+        // 1. 텍스트 설정 및 켜기
+        goldPopupText.text = "+" + amount.ToString();
+        goldPopupText.gameObject.SetActive(true);
+
+        // 2. 위치(anchoredPosition) 및 알파값 리셋
+        goldPopupRect.anchoredPosition = goldPopupStartAnchoredPos;
+        Color startColor = goldPopupText.color;
+        goldPopupText.color = new Color(startColor.r, startColor.g, startColor.b, 1f);
+
+        // 3. 페이드아웃 + 이동
+        float fadeOutTime = 1.0f; // 1초 동안
+        float moveSpeed = 25f;  // 위로 50픽셀/초 속도로
+        float timer = 0;
+
+        while (timer < fadeOutTime)
+        {
+            // ★ (수정!) transform.position (월드좌표) 대신
+            // ★ 'anchoredPosition' (UI좌표)를 "Vector2.up"으로 이동!
+            goldPopupRect.anchoredPosition += Vector2.up * moveSpeed * Time.deltaTime;
+
+            // 알파값(투명도) 변경 (1 -> 0)
+            float alpha = Mathf.Lerp(1f, 0f, timer / fadeOutTime);
+            goldPopupText.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+
+            timer += Time.deltaTime;
+            yield return null; // 1프레임 대기
+        }
+
+        // 4. 끝나면 끄기
+        goldPopupText.gameObject.SetActive(false);
+        goldPopupCoroutine = null; // 코루틴 종료 표시
     }
 
     IEnumerator BlinkEffect()

@@ -6,6 +6,7 @@ public class AllySpawner : MonoBehaviour
     // Inspector 창에서 연결할 변수들
     public GameObject allyPrefab;
     public Transform spawnPoint;
+    public GameObject LockerIcon;
     public int unitCost = 50;
     public Button spawnButton; // 실제 버튼 오브젝트 (필수 연결)
 
@@ -30,6 +31,12 @@ public class AllySpawner : MonoBehaviour
         if (spawnButton == null)
         {
             Debug.LogError("AllySpawner 스크립트에 spawnButton이 연결되지 않았습니다!");
+            return;
+        }
+
+        if (LockerIcon.activeSelf == true)
+        {
+            spawnButton.interactable = false;
             return;
         }
 

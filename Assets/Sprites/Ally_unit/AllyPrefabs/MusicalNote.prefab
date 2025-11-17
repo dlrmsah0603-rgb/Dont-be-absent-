@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 3422393187276759454}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -4.784, y: -1.787, z: 0}
+  m_LocalScale: {x: 6.4510703, y: 6.4510703, z: 6.4510703}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayerID: 1360588291
   m_SortingLayer: -3
   m_SortingOrder: 1
-  m_Sprite: {fileID: 5666561975030431361, guid: 4d736fdbd52faf642a67a016f14878b2, type: 3}
+  m_Sprite: {fileID: 1620598322774269242, guid: 2c4992a54faab474c910fe51becccc1e, type: 3}
   m_Color: {r: 0.97647065, g: 0.77647066, b: 0.011764707, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -127,8 +127,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.28
+  m_Offset: {x: 0.00000003695799, y: 0}
+  m_Radius: 0.034695752
 --- !u!50 &6851048583795486917
 Rigidbody2D:
   serializedVersion: 5
@@ -173,4 +173,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   moveSpeed: 5
-  lifetime: 0.5
+  lifetime: 0.8

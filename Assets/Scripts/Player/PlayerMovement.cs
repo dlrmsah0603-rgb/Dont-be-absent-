@@ -27,10 +27,14 @@ public class PlayerMovement : MonoBehaviour
     private float stepTimer;
     private PlayerAttack playerAttack; // 'isGrounded'를 확인하기 위해
 
+    private Animator anim;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
+        if (anim != null) anim.SetBool("isWalking", false);
 
         // ★ 4. (새로 추가) 필요한 컴포넌트들을 미리 찾아둠
         audioSource = GetComponent<AudioSource>();
@@ -72,6 +76,8 @@ public class PlayerMovement : MonoBehaviour
         // "움직이고 있으면"
         if (moveInput != 0)
         {
+            anim.SetBool("isWalking", true);
+
             // 스텝 타이머를 (리얼타임이 아닌) "게임 시간"으로 감소시킴
             stepTimer -= Time.deltaTime;
 
@@ -119,9 +125,13 @@ public class PlayerMovement : MonoBehaviour
             {
                 finalMoveInput = 0; moveInput = 0;
             }
-            if (moveInput < 0 && isBlockedOnLeft)
+            else if (moveInput < 0 && isBlockedOnLeft)
             {
                 finalMoveInput = 0; moveInput = 0;
+            }
+            else if (moveInput == 0)
+            {
+                anim.SetBool("isWalking", false);
             }
         }
 

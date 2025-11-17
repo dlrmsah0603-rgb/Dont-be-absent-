@@ -82,6 +82,6 @@ public class PauseManager : MonoBehaviour
     {
         Debug.Log("게임 종료");
         Application.Quit(); // (에디터에서는 작동 안 함, 빌드 후 작동)
-        EditorApplication.isPlaying = false;
+        //EditorApplication.isPlaying = false;
     }
 }
