@@ -12,6 +12,12 @@ public class StrongEnemyAI : MonoBehaviour
     #region 변수 선언
     public GameObject ParryEFXObject;
     public AudioClip parrySound;
+    public enum EnemyType
+    {
+        Minotaurs
+    }
+    [Header("Enemy Type Selection")]
+    public EnemyType enemyType; // 여기서 몹 종류를 고르세요!
     [Header("Unit Stats")]
     public int maxHealth = 1000;
     private bool IsDead = false;
@@ -365,17 +371,19 @@ public class StrongEnemyAI : MonoBehaviour
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
 
-            // ★ 2. (수정) MinotaursPatterns.Instance의 "Patterns" 코루틴을 "StartCoroutine"으로 호출!
-            if (MinotaursPatterns.Instance != null)
+            switch (enemyType)
             {
-                yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
-            }
-            else
-            {
-                Debug.LogError("MinotaursPatterns 인스턴스를 찾을 수 없습니다!");
+                case EnemyType.Minotaurs:
+                    if (MinotaursPatterns.Instance != null)
+                    {
+                        yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
+                    }
+                    break;
+                default:
+                    break;
             }
 
-            yield return new WaitForSeconds(1.0f);
+                    yield return new WaitForSeconds(1.0f);
         }
         // (교전 종료 로직)
         currentTarget_Player = null;

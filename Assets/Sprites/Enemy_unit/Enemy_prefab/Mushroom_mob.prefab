@@ -35,7 +35,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -473.9, y: 358.4}
+  m_AnchoredPosition: {x: -467.7, y: 349.9}
   m_SizeDelta: {x: 225.98, y: 60.27}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5861849784184299298
@@ -353,11 +353,11 @@ GameObject:
   - component: {fileID: 6893692142264131965}
   - component: {fileID: -998012279041478895}
   - component: {fileID: -814873845102836018}
+  - component: {fileID: 3862596501910575739}
   - component: {fileID: -3707903731810055319}
-  - component: {fileID: 1256095982990806083}
   - component: {fileID: 2830091051791090565}
   m_Layer: 8
-  m_Name: enemy_mob
+  m_Name: Mushroom_mob
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -372,7 +372,7 @@ Transform:
   m_GameObject: {fileID: 4812541923565380176}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.1144, y: -1.2056, z: 0}
+  m_LocalPosition: {x: 4.088, y: -3.381, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -426,7 +426,7 @@ SpriteRenderer:
   m_SortingLayerID: 1360588291
   m_SortingLayer: -3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 3908245539121852773, guid: 553b335a433b20f4b8e83915d24f6795, type: 3}
+  m_Sprite: {fileID: -3236675104909177313, guid: dd19319bcc9b1a74d88938af31dd3643, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -471,17 +471,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.045348376, y: 0.2317533}
+  m_Offset: {x: 0, y: 0.18}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 0.36, y: 0.47}
+    pivot: {x: 0.5, y: 0.33}
+    oldSize: {x: 1.5, y: 1.5}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.2614689, y: 0.46335062}
+  m_Size: {x: 0.23672864, y: 0.3812583}
   m_EdgeRadius: 0
 --- !u!50 &-814873845102836018
 Rigidbody2D:
@@ -510,6 +510,32 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &3862596501910575739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4812541923565380176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2534266055eb5be4c9655b21bd098f29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MushroomUnitAttack
+  maxHealth: 200
+  attackDamage: 20
+  attackInterval: 1
+  defence: 0
+  attackRange: 1.7
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 192
+  healthSlider: {fileID: 5861849784184299298}
+  IsTower: 0
+  Invincible: 0
+  gameClearPanelCanvasGroup: {fileID: 0}
+  explosionRadius: 1.7
+  sporeEffectPrefab: {fileID: 0}
 --- !u!114 &-3707903731810055319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -523,29 +549,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
   moveSpeed: -1.5
---- !u!114 &1256095982990806083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4812541923565380176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnitStats
-  maxHealth: 250
-  attackDamage: 20
-  attackInterval: 1
-  defence: 0
-  attackRange: 1.7
-  enemyLayerMask:
-    serializedVersion: 2
-    m_Bits: 192
-  healthSlider: {fileID: 5861849784184299298}
-  IsTower: 0
-  gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &2830091051791090565
 Animator:
   serializedVersion: 7

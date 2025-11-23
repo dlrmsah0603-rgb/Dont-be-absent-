@@ -27,6 +27,7 @@ public class UnitStats : MonoBehaviour
 
     [Header("Tower Settings")]
     public bool IsTower = false;
+    public bool Invincible = false;
     public CanvasGroup gameClearPanelCanvasGroup;
     public bool IsGameCleared { get; private set; } = false;
 
@@ -39,7 +40,7 @@ public class UnitStats : MonoBehaviour
     protected GameObject currentTargetObject;
     protected Coroutine attackCoroutine;
 
-    private Animator anim;
+    protected Animator anim;
 
     // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
@@ -284,7 +285,13 @@ public class UnitStats : MonoBehaviour
 
         currentHealth -= damage;
         UpdateHealthBar();
-        if (currentHealth <= 0) Die();
+        if (currentHealth <= 0)
+        {
+            if (Invincible == true)
+                currentHealth = maxHealth;
+            else
+                Die();
+        }
     }
 
     void Die()

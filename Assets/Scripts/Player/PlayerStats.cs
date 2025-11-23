@@ -27,6 +27,7 @@ public class PlayerStats : MonoBehaviour
     public float regenDelay = 5.0f;
     public int healthRegenAmount = 10;
     public float regenCheckInterval = 1.0f;
+    public bool invincible = false;
     private float lastDamageTime;
 
     // --- UI 연결 ---
@@ -159,7 +160,13 @@ public class PlayerStats : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            Die();
+            if (invincible == true)
+            {
+                currentHealth = maxHealth;
+                TriggerWarning("사망하였습니다.");
+            }
+            else
+                Die();
         }
     }
 

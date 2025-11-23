@@ -93,4 +93,11 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.25
+    functionName: DestroyMe
+    data: 
+    objectReferenceParameter: {fileID: 7582380546152145158, guid: dc61d99886f094f4a94c99dce9cfef81, type: 3}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0

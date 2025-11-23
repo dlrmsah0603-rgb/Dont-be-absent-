@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5005423434552786262}
   - component: {fileID: 4601348492173796351}
   - component: {fileID: 7564271149849453900}
+  - component: {fileID: 5498844593163938614}
   m_Layer: 0
   m_Name: ExplosionEffect
   m_TagString: Untagged
@@ -77,9 +78,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1360588291
+  m_SortingLayer: -3
+  m_SortingOrder: 5
   m_Sprite: {fileID: 764962799398289840, guid: 8b35b1c1e41703b4781c5062d64ae2c0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -113,3 +114,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5498844593163938614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7582380546152145158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a144919dbda8f14498e7bc91e8d656a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroySelf
