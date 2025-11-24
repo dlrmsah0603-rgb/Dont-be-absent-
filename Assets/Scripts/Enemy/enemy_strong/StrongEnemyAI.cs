@@ -14,7 +14,8 @@ public class StrongEnemyAI : MonoBehaviour
     public AudioClip parrySound;
     public enum EnemyType
     {
-        Minotaurs
+        Minotaurs,
+        Bringer
     }
     [Header("Enemy Type Selection")]
     public EnemyType enemyType; // 여기서 몹 종류를 고르세요!
@@ -206,15 +207,17 @@ public class StrongEnemyAI : MonoBehaviour
             }
         }
     }
-
-    // (DealDamage, TakeDamage, Die, UpdateHealthBar, CheckPlayerCollision, TurnOffParryEffect
-    //  ... 이 함수들은 1:00 AM 버전과 동일!)
-    #region 기존 함수들 (수정 없음)
     public void DealDamage()
     {
+        // 내 주변 적들을 찾아서 -> ApplyDamageToTargets에 넘김
         Collider2D[] hitAllies = Physics2D.OverlapCircleAll(transform.position, attackRange, alliedLayerMask);
+        ApplyDamageToTargets(hitAllies);
+    }
+    public void ApplyDamageToTargets(Collider2D[] targets)
+    {
+        // A. 패링 체크
         bool attackWasParried = false;
-        foreach (Collider2D hit in hitAllies)
+        foreach (Collider2D hit in targets)
         {
             PlayerParry playerParry = hit.GetComponent<PlayerParry>();
             if (playerParry != null && playerParry.IsInParryWindow)
@@ -223,6 +226,8 @@ public class StrongEnemyAI : MonoBehaviour
                 break;
             }
         }
+
+        // B. 패링 성공 시 (이펙트 + 데미지 무효)
         if (attackWasParried)
         {
             StartCoroutine(ParrySuccessEffect(0.5f, 0f));// (0.5초 동안 멈춤)
@@ -235,7 +240,7 @@ public class StrongEnemyAI : MonoBehaviour
 
             return;
         }
-        foreach (Collider2D hit in hitAllies)
+        foreach (Collider2D hit in targets)
         {
             PlayerStats player = hit.GetComponent<PlayerStats>();
             if (player != null)
@@ -250,6 +255,7 @@ public class StrongEnemyAI : MonoBehaviour
             }
         }
     }
+
     public void TakeDamage(int damage)
     {
         currentHealth -= (damage - defence);
@@ -301,6 +307,8 @@ public class StrongEnemyAI : MonoBehaviour
     }
     IEnumerator ParrySuccessEffect(float duration, float slowMoFactor)
     {
+        ParryEFXObject.SetActive(false);
+
         // 1. (선택) 여기에 "팅!" 하는 패링 성공 사운드 재생
         AudioSource.PlayClipAtPoint(parrySound, transform.position, 3.0f);
 
@@ -319,7 +327,7 @@ public class StrongEnemyAI : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
             ParryEFXObject.SetActive(true);
             yield return new WaitForSeconds(0.1f);
-            PlayerAttack.Instance.PerformAttack(100);
+            TakeDamage(100);//PlayerAttack.Instance.PerformAttack(100);
         }
     }
     public void TurnOffParryEffect()
@@ -330,7 +338,6 @@ public class StrongEnemyAI : MonoBehaviour
             ParryEFXObject.SetActive(false);
         }
     }
-    #endregion
 
     // ★★★ 여기가 수정되었습니다! (AttackPattern) ★★★
     // (사거리 체크 로직을 'aggroRange' -> 'attackRange'로 통일!)
@@ -343,15 +350,25 @@ public class StrongEnemyAI : MonoBehaviour
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
 
-            // ★ 2. (수정) MinotaursPatterns.Instance의 "Patterns" 코루틴을 "StartCoroutine"으로 호출!
-            //    "yield return"을 붙여서 이 코루틴이 "끝날 때까지" 기다립니다.
-            if (MinotaursPatterns.Instance != null)
+            switch (enemyType)
             {
-                yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
-            }
-            else
-            {
-                Debug.LogError("MinotaursPatterns 인스턴스를 찾을 수 없습니다!");
+                case EnemyType.Minotaurs:
+                    // (기존 코드)
+                    if (MinotaursPatterns.Instance != null)
+                        yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
+                    break;
+
+                case EnemyType.Bringer: // ★ 추가!
+                    if (BringerPatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
+                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
+                    }
+                    break;
+
+                    // ... (Golem 등)
             }
 
             yield return new WaitForSeconds(1.0f);
@@ -377,6 +394,13 @@ public class StrongEnemyAI : MonoBehaviour
                     if (MinotaursPatterns.Instance != null)
                     {
                         yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
+                    }
+                    break;
+                case EnemyType.Bringer: // ★ 추가!
+                    if (BringerPatterns.Instance != null)
+                    {
+                        Transform playerTR = currentTarget_Player.transform; // 현재 타겟인 플레이어
+                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
                     }
                     break;
                 default:

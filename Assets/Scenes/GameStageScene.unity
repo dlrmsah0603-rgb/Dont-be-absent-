@@ -1435,6 +1435,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3613667635968544b30ac341931336e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveScene
+  warningText: {fileID: 0}
+  stageNum: 0
   destination: 2
 --- !u!114 &236002754
 MonoBehaviour:
@@ -3528,6 +3530,7 @@ MonoBehaviour:
     m_Bits: 0
   healthSlider: {fileID: 0}
   IsTower: 0
+  Invincible: 0
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!50 &384392313
 Rigidbody2D:
@@ -5056,6 +5059,7 @@ MonoBehaviour:
     m_Bits: 0
   healthSlider: {fileID: 755920177}
   IsTower: 1
+  Invincible: 0
   gameClearPanelCanvasGroup: {fileID: 1003330339}
 --- !u!50 &472820112
 Rigidbody2D:
@@ -5790,13 +5794,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9251f539a54b43645bab6609ad971b20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
-  strongEnemyPrefab: {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
+  stageConfigs:
+  - stageName: Stage 1
+    spawnInterval: 5
+    enemies:
+    - enemyName: Skeleton
+      enemyPrefab: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
+      spawnWeight: 1
+    - enemyName: FlyingEye
+      enemyPrefab: {fileID: 4812541923565380176, guid: 89900bc3c8a041e4c9ccbfb1fb3517e4, type: 3}
+      spawnWeight: 0
+    - enemyName: Mushroom
+      enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
+      spawnWeight: 0
+    strongEnemyPrefabs:
+    - {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
+    strongEnemySpawnTime: 15
+    bossPrefab: {fileID: 0}
   spawnPoint: {fileID: 1601395307}
-  initialDelay: 5
-  spawnInterval: 7
-  initialDelayStrongEnemy: 15
-  spawnIntervalStrongEnemy: 90
 --- !u!1 &547618273
 GameObject:
   m_ObjectHideFlags: 0
@@ -6176,6 +6191,7 @@ MonoBehaviour:
   regenDelay: 5
   healthRegenAmount: 10
   regenCheckInterval: 1
+  invincible: 0
   healthSlider: {fileID: 968955152}
   healthText: {fileID: 1234647430}
   goldSlider: {fileID: 1223758363}

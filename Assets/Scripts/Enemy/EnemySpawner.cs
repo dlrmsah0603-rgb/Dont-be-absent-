@@ -3,72 +3,74 @@ using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
-    // ★ 1. "스테이지별 설정"을 담을 클래스 정의
-    [System.Serializable]
-    public class StageData
-    {
-        public string stageName;        // 에디터 구분용 이름 (예: "Stage 1")
-        public float spawnInterval;     // 이 스테이지의 스폰 속도
-        public List<EnemyEntry> enemies; // 이 스테이지에 나올 적 목록
-        public GameObject BossPrefab; // 이 스테이지의 보스
-        public float strongEnemySpawnTime; // 보스 등장 시간
-    }
+    public static EnemySpawner Instance; // (싱글톤 추가: 타워에서 접근하기 위해)
 
-    // (기존 EnemyEntry 클래스는 그대로 사용)
     [System.Serializable]
     public class EnemyEntry
     {
         public string enemyName;
         public GameObject enemyPrefab;
-        [Range(0f, 100f)] public float spawnWeight;
+        [Range(0f, 100f)] public float spawnWeight; // 가중치 (확률)
     }
 
-    // ★ 2. 스테이지 데이터들의 리스트 (인스펙터에서 1스테이지, 2스테이지... 설정 가능)
+    [System.Serializable]
+    public class StageData
+    {
+        public string stageName;
+        public float spawnInterval;
+        public List<EnemyEntry> enemies; // 일반 적 목록 (가중치 적용)
+
+        // ★ 1. 강화 적을 "리스트"로 변경 (2종류 이상 넣을 수 있게)
+        public List<GameObject> strongEnemyPrefabs;
+        public float strongEnemySpawnTime; // 강화 적 등장 주기 (초)
+
+        // ★ 2. 보스 프리팹 추가
+        public GameObject bossPrefab;
+    }
+
     public List<StageData> stageConfigs;
-
-    // (현재 적용된 설정값들을 담을 변수들)
-    private float currentSpawnInterval;
-    private List<EnemyEntry> currentEnemies;
-    private GameObject currentStrongEnemy;
-
     public Transform spawnPoint;
+
+    // (현재 스테이지 정보)
+    private List<EnemyEntry> currentEnemies;
+    private List<GameObject> currentStrongEnemies;
+    private GameObject currentBoss;
+
+    void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+    }
 
     void Start()
     {
-        // ★ 3. GameManager에서 현재 스테이지 번호를 가져옴
-        // (인덱스는 0부터 시작하므로 '1스테이지'면 '0번' 데이터를 가져오게 -1 함)
         int stageIndex = 0;
         if (GameManager.Instance != null)
         {
-            stageIndex = GameManager.Instance.currentStageIndex - 1;
+            stageIndex = GameManager.Instance.currentStageNum - 1;
         }
 
-        // ★ 4. 해당 스테이지의 데이터가 있는지 확인하고 적용!
-        if (stageIndex >= 0 && stageIndex < stageConfigs.Count)
+        if (stageConfigs != null && stageIndex >= 0 && stageIndex < stageConfigs.Count)
         {
             StageData data = stageConfigs[stageIndex];
 
-            // 데이터 적용
-            currentSpawnInterval = data.spawnInterval;
             currentEnemies = data.enemies;
-            currentStrongEnemy = data.strongEnemyPrefab;
+            currentStrongEnemies = data.strongEnemyPrefabs; // 강화 적 리스트 저장
+            currentBoss = data.bossPrefab; // 보스 저장
 
-            // 스폰 시작
-            InvokeRepeating("SpawnRandomEnemy", 1f, currentSpawnInterval);
+            // 일반 적 스폰 시작
+            InvokeRepeating("SpawnRandomEnemy", 1f, data.spawnInterval);
 
-            // 보스 스폰 예약 (시간도 데이터에서 가져옴)
-            Invoke("SpawnStrongEnemy", data.strongEnemySpawnTime);
-        }
-        else
-        {
-            Debug.LogError("해당 스테이지(" + (stageIndex + 1) + ")의 설정 데이터가 없습니다!");
+            // ★ 3. 강화 적 스폰 시작 (Repeating으로 주기적 소환)
+            // (첫 소환은 strongEnemySpawnTime 후, 그 뒤로도 같은 간격으로 계속 나옴)
+            InvokeRepeating("SpawnRandomStrongEnemy", data.strongEnemySpawnTime, data.strongEnemySpawnTime);
         }
     }
 
+    // 일반 적 (가중치 랜덤)
     void SpawnRandomEnemy()
     {
-        // (기존 로직에서 'enemies' 대신 'currentEnemies' 사용)
-        if (currentEnemies == null || currentEnemies.Count == 0 || spawnPoint == null) return;
+        if (currentEnemies == null || currentEnemies.Count == 0) return;
 
         float totalWeight = 0f;
         foreach (var enemy in currentEnemies) totalWeight += enemy.spawnWeight;
@@ -79,19 +81,47 @@ public class EnemySpawner : MonoBehaviour
         {
             if (randomValue <= enemy.spawnWeight)
             {
-                Instantiate(enemy.enemyPrefab, spawnPoint.position, Quaternion.identity);
+                if (enemy.enemyPrefab != null)
+                    Instantiate(enemy.enemyPrefab, spawnPoint.position, Quaternion.identity);
                 return;
             }
             randomValue -= enemy.spawnWeight;
         }
     }
 
-    void SpawnStrongEnemy()
+    // ★ 4. 강화 적 (완전 랜덤)
+    void SpawnRandomStrongEnemy()
     {
-        // (데이터에서 가져온 보스 프리팹 사용)
-        if (currentStrongEnemy != null && spawnPoint != null)
+        if (currentStrongEnemies == null || currentStrongEnemies.Count == 0) return;
+
+        // 리스트에서 랜덤하게 하나 뽑기
+        int randomIndex = Random.Range(0, currentStrongEnemies.Count);
+        GameObject selectedPrefab = currentStrongEnemies[randomIndex];
+
+        if (selectedPrefab != null && spawnPoint != null)
         {
-            Instantiate(currentStrongEnemy, spawnPoint.position, Quaternion.identity);
+            Instantiate(selectedPrefab, spawnPoint.position, Quaternion.identity);
+        }
+    }
+
+    // ★ 5. 보스 소환 함수 (외부에서 호출)
+    public void SpawnBoss()
+    {
+        Debug.Log("적 타워 파괴! 보스 등장!");
+
+        // (선택) 보스 나올 땐 잡몹 스폰 멈추기?
+        // CancelInvoke("SpawnRandomEnemy"); 
+        // CancelInvoke("SpawnRandomStrongEnemy");
+
+        if (currentBoss != null && spawnPoint != null)
+        {
+            Instantiate(currentBoss, spawnPoint.position, Quaternion.identity);
+        }
+        else
+        {
+            Debug.LogWarning("보스 프리팹이 설정되지 않았습니다!");
+            // 보스가 없으면 그냥 게임 클리어 처리?
+            //if (UnitStats.Instance != null) UnitStats.Instance.ForceGameClear();
         }
     }
 }
