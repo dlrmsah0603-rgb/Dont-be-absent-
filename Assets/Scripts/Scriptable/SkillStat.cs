@@ -5,6 +5,7 @@ public enum SkillType
 {
     PowerUp,
     DefenseUp,
+    CoolDown,
     Skill,
 }
 
@@ -16,6 +17,10 @@ public class SkillStatData
 
     public SkillType type;
     public float weight;
+
+    public float atk;
+    public float def;
+    public float cd;
 }
 
 [CreateAssetMenu(fileName = "SkillStat", menuName = "Scriptable Objects/SkillStat")]

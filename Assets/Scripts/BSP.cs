@@ -150,7 +150,8 @@ public static class UnitySpawner
 public class BSPTree
 {
     // 만약에 스킬트리가 화면크기에 안맞는다 하면 이 함수에다가 원하는 스킬트리의 전체 크기 입력하시면됩니다.
-    static private Vector2Int SKILLTREE_SCREEN_SIZE = new Vector2Int(992, 416); // origin: (992, 416)
+    static private Vector2Int SKILLTREE_SCREEN_SIZE = new Vector2Int(1920, 1080); // origin: (992, 416)
+    static private float CONSTANT_SCALE = 2.5F; // UI 크기 늘리기
     // ================================================================================================================
     // ================================================================================================================
     // ================================================================================================================
@@ -174,6 +175,10 @@ public class BSPTree
             node.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
         node.one.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
         node.two.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
+
+        node.one.visitMode = 2;
+        node.two.visitMode = 2;
+        node.visitMode = 2;
     }
 
     public void CreateRootNode(ref BSPNode root)
@@ -300,6 +305,7 @@ public class BSPTree
         }
 
         node.nodeObject = UnitySpawner.Spawn(node.parent != null ? cachedRect : cachedRoot, nodeParent.transform);
+        node.nodeObject.transform.localScale = new Vector3(CONSTANT_SCALE, CONSTANT_SCALE, CONSTANT_SCALE);
 
         node.material = node.nodeObject.GetComponent<Image>();
         Transform child = node.nodeObject.transform.Find("Button");
@@ -346,6 +352,8 @@ public class BSPTree
             float theta = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
             GameObject clone = UnitySpawner.Spawn(cachedLine, lineParent.transform);
+            clone.transform.localScale = new Vector3(clone.transform.localScale.x, clone.transform.localScale.y * CONSTANT_SCALE, clone.transform.localScale.z);
+
             GameObject child = clone.transform.Find("Bar").gameObject;
             node.lmaterial = clone.GetComponent<Image>();
             node.lcmaterial = child.GetComponent<Image>();
@@ -378,6 +386,8 @@ public class BSPTree
             float theta = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
             GameObject clone = UnitySpawner.Spawn(cachedLine, lineParent.transform);
+            clone.transform.localScale = new Vector3(clone.transform.localScale.x, clone.transform.localScale.y * CONSTANT_SCALE, clone.transform.localScale.z);
+
             GameObject child = clone.transform.Find("Bar").gameObject;
             node.rmaterial = clone.GetComponent<Image>();
             node.rcmaterial = child.GetComponent<Image>();

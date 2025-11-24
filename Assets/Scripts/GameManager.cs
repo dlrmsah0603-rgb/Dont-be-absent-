@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
     public int currentStageIndex = 1;
     public int unlockedStage = 1;
 
+    // 플레이어 스탯 상태
+    public SkillStatData playerSkillStat = new SkillStatData();
+
     void Awake()
     {
         if (Instance == null)
@@ -18,6 +21,21 @@ public class GameManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void Start()
+    {
+        playerSkillStat.atk = 0.0F;
+        playerSkillStat.def = 0.0F;
+        playerSkillStat.cd = 0.0F;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
         }
     }
 }

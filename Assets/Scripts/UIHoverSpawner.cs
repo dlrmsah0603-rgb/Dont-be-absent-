@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static System.Net.Mime.MediaTypeNames;
 
 public class UIHoverSpawner : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class UIHoverSpawner : MonoBehaviour
     List<string> texts = new List<string>();
     int cnt = 0;
     private TMP_Text text;
+
+    private SkillStatData cachedSkillStats;
 
     void Start()
     {
@@ -56,13 +59,14 @@ public class UIHoverSpawner : MonoBehaviour
                     if(text == null)
                         text = currentTempUI.transform.Find("Text").GetComponent<TMP_Text>();
 
-                    text.text = obj.transform.Find("Button").GetComponent<AutoSelector>().skillStat.name;
-                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 40.0F);
+                    cachedSkillStats = obj.transform.Find("Button").GetComponent<AutoSelector>().skillStat;
+                    text.text = $"DEF ▲ +{cachedSkillStats.def}%\nCoolTime ▼ -{cachedSkillStats.cd}s\n{cachedSkillStats.name}";
+                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 110.0F);
                 }
                 else
                 {
                     // 마우스 따라 움직이게
-                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 40.0F);
+                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 110.0F);
                 }
             }
             else

@@ -10,6 +10,11 @@ public class GradientAnimator : MonoBehaviour
     public Image lineShaderOuterImage;
     public Image lineShaderInnerImage;
 
+    private Material nodeOuterMat;
+    private Material nodeInnerMat;
+    private Material lineOuterMat;
+    private Material lineInnerMat;
+
     // CB
     public int visitMode = 0;
     public Vector3 dir;
@@ -19,10 +24,26 @@ public class GradientAnimator : MonoBehaviour
     private float currTime = 1.0F;
     private float proceed = 0.0F;
 
+    // Stat System
+    public SkillStatData skillStat;
+
     void Start()
     {
-        Material myMaterial = new Material(nodeShaderOuterImage.material);
-        nodeShaderOuterImage.material = myMaterial;
+        // Stat System
+        skillStat = GetComponent<AutoSelector>().skillStat;
+
+        // Mat
+        nodeOuterMat = new Material(nodeShaderOuterImage.material);
+        nodeShaderOuterImage.material = nodeOuterMat;
+
+        nodeInnerMat = new Material(nodeShaderInnerImage.material);
+        nodeShaderInnerImage.material = nodeInnerMat;
+
+        lineOuterMat = new Material(lineShaderOuterImage.material);
+        lineShaderOuterImage.material = lineOuterMat;
+
+        lineInnerMat = new Material(lineShaderInnerImage.material);
+        lineShaderInnerImage.material = lineInnerMat;
     }
 
     private void Update()
@@ -36,6 +57,11 @@ public class GradientAnimator : MonoBehaviour
             currTime += Time.deltaTime;
             proceed = currTime / maxTime;
 
+            // 이게 왜 안되는진 모르겠네요..
+            //MaterialInstanceUtility.BindMaterialInstanceFloat(ref nodeShaderOuterImage, ref nodeOuterMat, "_proceed", proceed);
+            //MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderOuterImage, ref lineOuterMat, "_proceed", proceed);
+            //MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderInnerImage, ref lineInnerMat, "_proceed", proceed);
+
             nodeShaderOuterImage.material.SetFloat("_proceed", proceed);
             lineShaderOuterImage.material.SetFloat("_proceed", proceed);
             lineShaderInnerImage.material.SetFloat("_proceed", proceed);
@@ -48,21 +74,36 @@ public class GradientAnimator : MonoBehaviour
             return;
 
         currTime = 0.0F;
-        nodeShaderOuterImage.material.SetInteger("_visitMode", 1);
-        nodeShaderInnerImage.material.SetInteger("_visitMode", 2);
-        lineShaderOuterImage.material.SetInteger("_visitMode", 1);
-        lineShaderInnerImage.material.SetInteger("_visitMode", 1);
+
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", 1);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", 2);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderOuterImage, ref lineOuterMat, "_visitMode", 1);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", 1);
+
+        // Stat System
+        if (skillStat.type == SkillType.PowerUp)
+        {
+            GameManager.Instance.playerSkillStat.atk += skillStat.atk;
+        }
+        else if (skillStat.type == SkillType.DefenseUp)
+        {
+            GameManager.Instance.playerSkillStat.def += skillStat.def;
+        }
+        else if (skillStat.type == SkillType.CoolDown)
+        {
+            GameManager.Instance.playerSkillStat.cd += skillStat.cd;
+        }
     }
 
     public void ConvertOn(int visitMode)
     {
-        nodeShaderOuterImage.material.SetFloat("_proceed", 1.0F);
-        lineShaderOuterImage.material.SetFloat("_proceed", 1.0F);
-        lineShaderInnerImage.material.SetFloat("_proceed", 1.0F);
+        MaterialInstanceUtility.BindMaterialInstanceFloat(ref nodeShaderOuterImage, ref nodeOuterMat, "_proceed", 1.0F);
+        MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderOuterImage, ref lineOuterMat, "_proceed", 1.0F);
+        MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderInnerImage, ref lineInnerMat, "_proceed", 1.0F);
 
-        nodeShaderOuterImage.material.SetInteger("_visitMode", visitMode);
-        nodeShaderInnerImage.material.SetInteger("_visitMode", visitMode);
-        lineShaderOuterImage.material.SetInteger("_visitMode", visitMode);
-        lineShaderInnerImage.material.SetInteger("_visitMode", visitMode);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", visitMode);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", visitMode);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderOuterImage, ref lineOuterMat, "_visitMode", visitMode);
+        MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", visitMode);
     }
 }
