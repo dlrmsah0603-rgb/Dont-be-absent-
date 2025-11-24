@@ -42,10 +42,11 @@ public class UIHoverSpawner : MonoBehaviour
     {
         // 마우스 위치 가져오기
         Vector2 mousePos = Input.mousePosition;
-
+        
         if (IsPointerOverUI())
         {
             GameObject obj = GetUIObjectUnderMouse();
+            
             if (obj != null && obj.name == "Rect(Clone)")
             {
                 if (currentTempUI == null)
@@ -55,14 +56,18 @@ public class UIHoverSpawner : MonoBehaviour
                     if(text == null)
                         text = currentTempUI.transform.Find("Text").GetComponent<TMP_Text>();
 
-                    text.text = texts[cnt];
-                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 100.0F);
+                    text.text = obj.transform.Find("Button").GetComponent<AutoSelector>().skillStat.name;
+                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 40.0F);
                 }
                 else
                 {
                     // 마우스 따라 움직이게
-                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 100.0F);
+                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 40.0F);
                 }
+            }
+            else
+            {
+                Destroy(currentTempUI);
             }
         }
         else

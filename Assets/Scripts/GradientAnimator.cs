@@ -31,7 +31,7 @@ public class GradientAnimator : MonoBehaviour
         {
 
         }
-        else
+        else if(proceed < 1.0F)
         {
             currTime += Time.deltaTime;
             proceed = currTime / maxTime;
@@ -52,5 +52,17 @@ public class GradientAnimator : MonoBehaviour
         nodeShaderInnerImage.material.SetInteger("_visitMode", 2);
         lineShaderOuterImage.material.SetInteger("_visitMode", 1);
         lineShaderInnerImage.material.SetInteger("_visitMode", 1);
+    }
+
+    public void ConvertOn(int visitMode)
+    {
+        nodeShaderOuterImage.material.SetFloat("_proceed", 1.0F);
+        lineShaderOuterImage.material.SetFloat("_proceed", 1.0F);
+        lineShaderInnerImage.material.SetFloat("_proceed", 1.0F);
+
+        nodeShaderOuterImage.material.SetInteger("_visitMode", visitMode);
+        nodeShaderInnerImage.material.SetInteger("_visitMode", visitMode);
+        lineShaderOuterImage.material.SetInteger("_visitMode", visitMode);
+        lineShaderInnerImage.material.SetInteger("_visitMode", visitMode);
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -148,6 +149,12 @@ public static class UnitySpawner
 
 public class BSPTree
 {
+    // 만약에 스킬트리가 화면크기에 안맞는다 하면 이 함수에다가 원하는 스킬트리의 전체 크기 입력하시면됩니다.
+    static private Vector2Int SKILLTREE_SCREEN_SIZE = new Vector2Int(992, 416); // origin: (992, 416)
+    // ================================================================================================================
+    // ================================================================================================================
+    // ================================================================================================================
+
     public List<SkillStatData> skillList;
     private int cnt = 0;
 
@@ -163,9 +170,10 @@ public class BSPTree
 
     public void ResetVisitMode(ref BSPNode node)
     {
-        node.visitMode = 2;
-        node.one.visitMode = 2;
-        node.two.visitMode = 2;
+        if (node.nodeObject.transform.Find("Button") != null)
+            node.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
+        node.one.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
+        node.two.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
     }
 
     public void CreateRootNode(ref BSPNode root)
@@ -176,7 +184,7 @@ public class BSPTree
         root.two = null;
 
         root.point = Vector2Int.zero;
-        root.size = new Vector2Int(992, 416);
+        root.size = SKILLTREE_SCREEN_SIZE;
         root.origin = root.size / 2 - root.point;
         root.type = false;
 
