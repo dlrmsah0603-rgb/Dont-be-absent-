@@ -1,125 +1,361 @@
 using System.Collections;
+using System.Numerics;
 using UnityEngine;
-using UnityEngine.UI; // UI 관련 기능을 사용하려면 이 줄을 꼭 추가해야 합니다!
+using UnityEngine.UI;
 
 [RequireComponent(typeof(AutoWalk))]
 public class UnitStats : MonoBehaviour
 {
-    // --- 유닛 능력치 ---
+    // ★ 1. "Instance" 변수 (선샌니 요청!)
+    public static UnitStats Instance { get; private set; }
+
+    [Header("Stats")]
     public int maxHealth = 100;
     public int attackDamage = 20;
     public float attackInterval = 1f;
+    public int defence = 0;
 
-    // --- UI 연결 ---
-    public Slider healthSlider; // 체력 바 슬라이더를 연결할 변수
+    // ★ 2. "사거리" 변수 (선샌니 요청!)
+    // (이 범위 안에 있어야 "공격"을 합니다)
+    public float attackRange = 1.5f;
+
+    // ★ 4. (새로 추가!) 공격할 대상 레이어
+    public LayerMask enemyLayerMask; // (인스펙터에서 Player, Enemy, StrongEnemy 등 선택)
+
+    [Header("UI")]
+    public Slider healthSlider;
+
+    [Header("Tower Settings")]
+    public bool IsTower = false;
+    public bool Invincible = false;
+    public CanvasGroup gameClearPanelCanvasGroup;
+    public bool IsGameCleared { get; private set; } = false;
 
     // --- 내부 변수 ---
-    private int currentHealth;
-    private AutoWalk autoWalkScript;
-    private UnitStats currentTarget;
-    private Coroutine attackCoroutine;
+    protected int currentHealth;
+    protected AutoWalk autoWalkScript;
+    protected Rigidbody2D rb;
+    protected bool isEngaged = false;
 
+    protected GameObject currentTargetObject;
+    protected Coroutine attackCoroutine;
+
+    protected Animator anim;
+
+    // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
     {
+        if (IsTower)
+        {
+            if (Instance == null) { Instance = this; }
+            else { Destroy(gameObject); return; }
+        }
         autoWalkScript = GetComponent<AutoWalk>();
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
     }
 
     void Start()
     {
+        if (gameClearPanelCanvasGroup != null)
+        {
+            gameClearPanelCanvasGroup.alpha = 0;
+            gameClearPanelCanvasGroup.interactable = false;
+            gameClearPanelCanvasGroup.blocksRaycasts = false;
+        }
         currentHealth = maxHealth;
-        // 체력 바의 값을 100%로 초기화 (1)
         UpdateHealthBar();
+
+        if (autoWalkScript != null && anim != null)
+        {
+            anim.SetBool("isWalking", true);
+        }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    // ★★★ 여기가 수정되었습니다! (Update) ★★★
+    void Update()
     {
-        // 충돌한 상대가 적인지 확인 (UnitStats를 가졌는지)
-        UnitStats opponent = collision.gameObject.GetComponent<UnitStats>();
-        if (opponent != null && currentTarget == null)
+        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true && this.gameObject.layer == 8)
         {
-            autoWalkScript.StopMoving();
-            currentTarget = opponent;
-            attackCoroutine = StartCoroutine(AttackRoutine());
+            Die(); // ★ 사망 처리 시작
+            return; // 게임 끝났으니 타겟 찾기 로직 무시
         }
 
-        // 충돌한 상대가 플레이어인지 확인
+        // 1. 이미 싸우고 있거나, 타워거나, 움직일 수 없으면
+        if (isEngaged || IsTower || autoWalkScript == null)
+        {
+            return; // Update 종료 (새 타겟 안 찾음)
+        }
+
+        // 2. (새 로직) "어그로 범위" 안에 있는 모든 적을 스캔
+        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayerMask);
+
+        // 3. 스캔한 적이 0명이면 무시
+        if (hitEnemies.Length == 0)
+        {
+            if (isEngaged == false) // (이미 교전 중이 아니었다면)
+            {
+                autoWalkScript.StartMoving();
+                if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
+                if (anim != null) anim.SetBool("isWalking", true); // ★ 걷기 애니 켜기
+            }
+            return; // 아무도 없으면 계속 걸어감
+        }
+
+        // 4. (타겟 우선순위 적용!)
+        GameObject bestTarget = FindBestTarget(hitEnemies);
+
+        // 5. 타겟을 찾았으면 교전 시작!
+        if (bestTarget != null)
+        {
+            Debug.Log(gameObject.name + "가 " + bestTarget.name + "를 발견! 교전 시작!");
+
+            currentTargetObject = bestTarget;
+            isEngaged = true;
+            autoWalkScript.StopMoving();
+            attackCoroutine = StartCoroutine(AttackRoutine());
+
+            // ★ (수정!) Kinematic으로 변경 (물리 충돌은 유지하되, 밀려나지 않게)
+            if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
+        }
+    }
+
+    // ★ (새로 추가!) 타겟 우선순위 함수
+    GameObject FindBestTarget(Collider2D[] targets)
+    {
+        GameObject unitTarget = null;
+        GameObject strongTarget = null;
+        GameObject playerTarget = null;
+
+        foreach (Collider2D target in targets)
+        {
+            // 1순위: UnitStats (아군이 적 유닛을, 적군이 아군 유닛을)
+            if (target.GetComponent<UnitStats>() != null)
+            {
+                unitTarget = target.gameObject;
+                break; // 1순위 찾았으니 바로 종료
+            }
+            // 2순위: StrongEnemyAI
+            if (strongTarget == null && target.GetComponent<StrongEnemyAI>() != null)
+            {
+                strongTarget = target.gameObject;
+            }
+            // 3순위: PlayerStats
+            if (playerTarget == null && target.GetComponent<PlayerStats>() != null)
+            {
+                playerTarget = target.gameObject;
+            }
+        }
+
+        if (unitTarget != null) return unitTarget;
+        if (strongTarget != null) return strongTarget;
+        if (playerTarget != null) return playerTarget;
+        return null; // (아무도 못 찾음)
+    }
+
+
+    // ★★★ OnCollision 함수들 (이제 방어용으로만 씀) ★★★
+
+    // (Update에서 타겟을 못 찾고 부딪혔을 때를 대비한 '백업' 로직)
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // 1. (플레이어 길막은 항상 확인)
+        CheckPlayerCollision(collision, true);
+
+        // 2. (Update에서 이미 교전이 시작됐으면 무시)
+        if (isEngaged) return;
+
+        // (Update에서 미처 감지 못하고 부딪혔을 때의 로직)
+        UnitStats opponentUnit = collision.gameObject.GetComponent<UnitStats>();
+        if (opponentUnit != null)
+        {
+            EngageTarget(collision.gameObject);
+            return;
+        }
+        StrongEnemyAI opponentStrong = collision.gameObject.GetComponent<StrongEnemyAI>();
+        if (opponentStrong != null)
+        {
+            EngageTarget(collision.gameObject);
+            return;
+        }
         PlayerMovement player = collision.gameObject.GetComponent<PlayerMovement>();
         if (player != null)
         {
-            // 내가 플레이어의 오른쪽에 있으면, 플레이어의 오른쪽 이동을 막음
-            if (transform.position.x > player.transform.position.x)
-            {
-                player.isBlockedOnRight = true;
-            }
-            // 내가 플레이어의 왼쪽에 있으면, 플레이어의 왼쪽 이동을 막음
-            else
-            {
-                player.isBlockedOnLeft = true;
-            }
-            // 나 자신도 멈춤
-            autoWalkScript.StopMoving();
+            EngageTarget(collision.gameObject);
         }
+    }
+
+    // (새로 추가!) 교전 시작 함수 (중복 제거)
+    void EngageTarget(GameObject target)
+    {
+        // (타겟 우선순위 로직을 여기에 더 넣을 수 있지만, 일단은 부딪힌 놈을 공격)
+        Debug.Log(gameObject.name + "가 " + target.name + "와 '충돌'하여 교전 시작!");
+
+        currentTargetObject = target;
+        isEngaged = true;
+        autoWalkScript.StopMoving();
+        attackCoroutine = StartCoroutine(AttackRoutine());
+        if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
+
+        if (anim != null) anim.SetBool("isWalking", false);
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        // 충돌에서 벗어난 상대가 플레이어라면, 막았던 것을 풀어줌
-        PlayerMovement player = collision.gameObject.GetComponent<PlayerMovement>();
-        if (player != null)
-        {
-            player.isBlockedOnRight = false;
-            player.isBlockedOnLeft = false;
+        // (플레이어 길막 해제 로직은 여전히 필요)
+        CheckPlayerCollision(collision, false);
 
-            // 만약 내가 공격 중인 상대가 없다면 다시 움직임
-            if (currentTarget == null)
-            {
-                autoWalkScript.StartMoving();
-            }
+        // (플레이어가 도망갔을 때의 로직도 여전히 필요)
+        PlayerMovement player = collision.gameObject.GetComponent<PlayerMovement>();
+        if (player != null && currentTargetObject != null && collision.gameObject == currentTargetObject)
+        {
+            if (attackCoroutine != null) StopCoroutine(attackCoroutine);
+            currentTargetObject = null;
+            isEngaged = false;
+            if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
+            autoWalkScript.StartMoving();
         }
     }
 
-    // 공격을 처리하는 코루틴
-    IEnumerator AttackRoutine()
-    {
-        // 타겟이 살아있는 동안 계속 반복합니다.
-        while (currentTarget != null)
-        {
-            Debug.Log(gameObject.name + " attacks " + currentTarget.name);
-            currentTarget.TakeDamage(attackDamage);
 
-            // attackInterval 만큼 기다립니다. (예: 1초)
+    // ★ "AttackRoutine" (사거리 체크 로직!)
+    virtual protected IEnumerator AttackRoutine()
+    {
+        while (currentTargetObject != null)
+        {
+            float distance = Mathf.Abs(transform.position.x - currentTargetObject.transform.position.x);
+            // ★ 1. (중요!) 타겟이 "어그로 범위" 밖으로 나갔는지 검사
+            if (distance > attackRange)
+            {
+                Debug.Log(currentTargetObject.name + "가 어그로 범위 밖으로 벗어남! 교전 중지!");
+                break; // while 루프 탈출
+            }
+
+            // ★ 2. 타겟이 "공격 사거리" 안에 있는지 검사
+            if (distance <= attackRange)
+            {
+                if (anim != null)
+                {
+                    anim.SetTrigger("doAttack");
+                }
+
+                // (사거리 안이면 공격!)
+                PlayerStats player = currentTargetObject.GetComponent<PlayerStats>();
+                UnitStats unit = currentTargetObject.GetComponent<UnitStats>();
+                StrongEnemyAI strong = currentTargetObject.GetComponent<StrongEnemyAI>();
+
+                if (player != null) { player.TakeDamage(attackDamage); ; }
+                else if (unit != null) { unit.TakeDamage(attackDamage); }
+                else if (strong != null) { strong.TakeDamage(attackDamage); }
+                else { break; } // 공격할 스크립트가 없음
+            }
+            else
+            {
+                // (사거리 밖, 어그로 범위 안 -> 대기)
+                // (이때 autoWalkScript.StartMoving()을 호출하면 타겟을 쫓아갈 수도 있음!)
+            }
+
             yield return new WaitForSeconds(attackInterval);
         }
 
-        // 타겟이 죽어서 while문이 끝나면, 다시 움직이기 시작합니다.
+        // 3. 타겟이 죽거나 "어그로 범위 밖으로" 벗어나면
+        currentTargetObject = null;
+        isEngaged = false;
+        if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic; // ★ Kinematic 원상복구
         autoWalkScript.StartMoving();
+
+        if (anim != null) anim.SetBool("isWalking", true);
     }
 
+    public virtual void Heal(int amount)
+    {
+        currentHealth += amount;
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+        UpdateHealthBar(); // UI 업데이트
+    }
+
+    // (TakeDamage, Die, FadeInGameClearPanel, UpdateHealthBar, CheckPlayerCollision은 기존과 동일)
+    #region 기존 함수들 (수정 없음)
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
-        UpdateHealthBar(); // 체력이 변할 때마다 체력 바 업데이트
+        if (PlayerStats.Instance.IsDead == true) return;
 
+        currentHealth -= damage;
+        UpdateHealthBar();
         if (currentHealth <= 0)
         {
-            Die();
+            if (Invincible == true)
+                currentHealth = maxHealth;
+            else
+                Die();
         }
     }
 
-    // 사망 처리 함수
     void Die()
     {
-        Destroy(gameObject);
+        if (IsTower == true)
+        {
+            Debug.Log("게임 클리어!");
+            UnitStats.Instance.IsGameCleared = true;
+            Collider2D col = GetComponent<Collider2D>();
+            if (col != null) col.enabled = false;
+            if (attackCoroutine != null) StopCoroutine(attackCoroutine);
+            if (gameClearPanelCanvasGroup != null)
+                StartCoroutine(FadeInGameClearPanel());
+        }
+        else
+        {
+            if (this.gameObject.layer == 8)
+            {
+                PlayerStats.Instance.AddGold(5);
+            }
+
+            Destroy(gameObject);
+        }
     }
 
-    // 체력 바 UI를 업데이트하는 함수
+    IEnumerator FadeInGameClearPanel()
+    {
+        if (gameClearPanelCanvasGroup.interactable == true) yield break;
+
+        gameClearPanelCanvasGroup.interactable = true;
+        gameClearPanelCanvasGroup.blocksRaycasts = true;
+        float fadeDuration = 1.5f;
+        float timer = 0;
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            gameClearPanelCanvasGroup.alpha = Mathf.Lerp(0, 1, timer / fadeDuration);
+            yield return null;
+        }
+        gameClearPanelCanvasGroup.alpha = 1;
+    }
+
     void UpdateHealthBar()
     {
         if (healthSlider != null)
-        {
-            // 현재 체력의 비율을 계산하여 슬라이더 값에 적용
-            // (float)을 붙여서 정수 나눗셈이 되는 것을 방지
             healthSlider.value = (float)currentHealth / maxHealth;
+    }
+
+    void CheckPlayerCollision(Collision2D collision, bool isEntering)
+    {
+        PlayerMovement player = collision.gameObject.GetComponent<PlayerMovement>();
+        if (player == null) return;
+        if (isEntering)
+        {
+            if (transform.position.x > player.transform.position.x)
+                player.isBlockedOnRight = true;
+            else
+                player.isBlockedOnLeft = true;
+        }
+        else
+        {
+            player.isBlockedOnRight = false;
+            player.isBlockedOnLeft = false;
         }
     }
+    #endregion
 }

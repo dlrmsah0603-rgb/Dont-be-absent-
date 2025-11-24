@@ -200,9 +200,9 @@ TextureImporter:
       name: Pixel Buttom_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 480
-        width: 64
+        width: 32
         height: 32
       alignment: 0
       pivot: {x: 0.5, y: 0.5}

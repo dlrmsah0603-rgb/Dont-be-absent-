@@ -1,9 +1,17 @@
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
+using System.Collections;
 
 public class MoveScene : MonoBehaviour
 {
+    public TextMeshProUGUI warningText;
+    private Coroutine warningCoroutine;
+
+    public int stageNum = 0;
+
     public enum scene { 
         MainMenuScene,
         OptionScene,
@@ -35,11 +43,55 @@ public class MoveScene : MonoBehaviour
             destinationScene = "Skill_Tree";
 
         else if (destination == scene.GameStageScene)
-            destinationScene = "GameStageScene";
+        {
+            if (stageNum <= GameManager.Instance.unlockedStage)
+            {
+                destinationScene = "GameStageScene";
+            }
+            else
+            {
+                TriggerWarning("이전 스테이지를 먼저 클리어해주십시오.");
+                return;
+            }
+        }
 
         else if (destination == scene.CreditsScene)
             destinationScene = "CreditsScene";
 
         SceneManager.LoadScene(destinationScene);
+    }
+
+    public void TriggerWarning(string message)
+    {
+        if (warningText == null) return;
+        if (warningCoroutine != null)
+        {
+            StopCoroutine(warningCoroutine);
+        }
+        warningCoroutine = StartCoroutine(ShowWarningText(message));
+    }
+
+    IEnumerator ShowWarningText(string message)
+    {
+        warningText.gameObject.SetActive(true);
+        warningText.text = message;
+        warningText.color = new Color(warningText.color.r, warningText.color.g, warningText.color.b, 1);
+
+        yield return new WaitForSeconds(1.0f);
+
+        float fadeDuration = 1f;
+        float timer = 0f;
+        Color startColor = warningText.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(1f, 0f, timer / fadeDuration);
+            warningText.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+            yield return null;
+        }
+
+        warningText.text = "";
+        warningText.gameObject.SetActive(false);
     }
 }
