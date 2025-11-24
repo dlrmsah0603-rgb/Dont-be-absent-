@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,21 +10,17 @@ public class AutoSelector : MonoBehaviour
     private Image myImage;
     private Material myMaterial;
 
-    private SkillStatData skillStat;
+    public SkillStatData skillStat;
 
     void Start()
     {
         myImage = GetComponent<Image>();
 
-        //int idx = Random.Range(0, sprites.Length);
-        //myImage.sprite = sprites[idx];
-
         int idx = Random.Range(0, sprites.Length);
         myMaterial = new Material(myImage.material);
-
         myMaterial.SetTexture("_BaseMap", sprites[idx].texture);
 
-        myImage.material = myMaterial;
+        myMaterial = myImage.material;
     }
 
     public void UploadSprite(SkillStatData stat)
@@ -32,11 +29,6 @@ public class AutoSelector : MonoBehaviour
             myImage = GetComponent<Image>();
 
         skillStat = stat;
-
-        myMaterial = new Material(myImage.material);
-
-        myMaterial.SetTexture("_BaseMap", skillStat.sprite.texture);
-
-        myImage.material = myMaterial;
+        myImage.material.SetTexture("_BaseMap", skillStat.sprite.texture);
     }
 }

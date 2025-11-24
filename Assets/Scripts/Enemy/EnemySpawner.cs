@@ -51,7 +51,7 @@ public class EnemySpawner : MonoBehaviour
             // 데이터 적용
             currentSpawnInterval = data.spawnInterval;
             currentEnemies = data.enemies;
-            currentStrongEnemy = data.strongEnemyPrefab;
+            currentStrongEnemy = data.BossPrefab;
 
             // 스폰 시작
             InvokeRepeating("SpawnRandomEnemy", 1f, currentSpawnInterval);
