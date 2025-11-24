@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject); // 씬이 바껴도 파괴되지 않음!
+            DontDestroyOnLoad(gameObject); // 씬이 바껴도 파괴되지 않음
         }
         else
         {

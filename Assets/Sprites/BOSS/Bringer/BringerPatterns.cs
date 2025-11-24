@@ -53,7 +53,7 @@ public class BringerPatterns : MonoBehaviour
 
                 case 3:
                     yield return StartCoroutine(Pattern_SpellOrbit(anim, playerTransform, bossTransform));
-                    yield return new WaitForSeconds(7.0f);
+                    yield return new WaitForSeconds(5.0f);
                     break;
 
                 case 4:
