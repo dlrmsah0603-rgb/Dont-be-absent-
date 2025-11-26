@@ -15,7 +15,8 @@ public class StrongEnemyAI : MonoBehaviour
     public enum EnemyType
     {
         Minotaurs,
-        Bringer
+        Bringer,
+        EvilWizard
     }
     [Header("Enemy Type Selection")]
     public EnemyType enemyType; // 여기서 몹 종류를 고르세요!
@@ -272,6 +273,8 @@ public class StrongEnemyAI : MonoBehaviour
     }
     IEnumerator Die()
     {
+        Debug.Log($"{gameObject.name}이(가) 죽어서 Die() 함수가 실행됨! 체력: {currentHealth}");
+
         PlayerStats.Instance.AddGold(20);
 
         Collider2D col = GetComponent<Collider2D>();
@@ -327,7 +330,8 @@ public class StrongEnemyAI : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
             ParryEFXObject.SetActive(true);
             yield return new WaitForSeconds(0.1f);
-            TakeDamage(100);//PlayerAttack.Instance.PerformAttack(100);
+            TakeDamage(100);
+            PlayerAttack.Instance.PerformAttack(100);
         }
     }
     public void TurnOffParryEffect()
@@ -368,7 +372,14 @@ public class StrongEnemyAI : MonoBehaviour
                     }
                     break;
 
-                    // ... (Golem 등)
+                case EnemyType.EvilWizard: // ★ 추가!
+                    if (EvilWizardPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
+                    }
+                    break;
             }
 
             yield return new WaitForSeconds(1.0f);
@@ -401,6 +412,14 @@ public class StrongEnemyAI : MonoBehaviour
                     {
                         Transform playerTR = currentTarget_Player.transform; // 현재 타겟인 플레이어
                         yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
+                    }
+                    break;
+                case EnemyType.EvilWizard: // ★ 추가!
+                    if (EvilWizardPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 default:

@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsUnitAttack
   maxHealth: 80
-  attackDamage: 10
+  attackDamage: 20
   attackInterval: 1
   defence: 0
   attackRange: 3
@@ -204,6 +204,7 @@ MonoBehaviour:
     m_Bits: 256
   healthSlider: {fileID: 532550847025154931}
   IsTower: 0
+  Invincible: 0
   gameClearPanelCanvasGroup: {fileID: 0}
   applePrefab: {fileID: 2365625603375735858, guid: d2d52b551b385894488cb5f9c0f087ce, type: 3}
   spawnHeightOffset: 4

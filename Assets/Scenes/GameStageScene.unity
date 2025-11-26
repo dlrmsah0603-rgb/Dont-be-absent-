@@ -3991,7 +3991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpawner
   allyPrefab: {fileID: 1148342568413357030, guid: 1b292fa56a33f604aad50b3b41d033b1, type: 3}
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 2003847359}
   LockerIcon: {fileID: 2139241154}
   unitCost: 40
   spawnButton: {fileID: 344601653}
@@ -5555,7 +5555,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpawner
   allyPrefab: {fileID: 1148342568413357030, guid: dcfb284cbd6a1304bbdcd229430adc48, type: 3}
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 2003847359}
   LockerIcon: {fileID: 1068802792}
   unitCost: 20
   spawnButton: {fileID: 732067226}
@@ -5654,7 +5654,7 @@ Transform:
   m_GameObject: {fileID: 605279667}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.32, y: -3, z: 0}
+  m_LocalPosition: {x: -5.8, y: -2.78, z: 0}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -5739,11 +5739,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   hurtSound: {fileID: 8300000, guid: de612c3c528e2224c8ecf0d325e845d9, type: 3}
-  maxHealth: 500
+  maxHealth: 800
   knockbackForce: 5
   initialGold: 100
   maxGold: 200
-  addGoldTime: 1
+  addGoldTime: 0.75
   regenDelay: 5
   healthRegenAmount: 10
   regenCheckInterval: 1
@@ -8097,7 +8097,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpawner
   allyPrefab: {fileID: 1148342568413357030, guid: 08ac34f2d37c4344dbb5b122b7deea46, type: 3}
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 2003847359}
   LockerIcon: {fileID: 510018098}
   unitCost: 15
   spawnButton: {fileID: 1185135774}
@@ -11977,7 +11977,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpawner
   allyPrefab: {fileID: 1148342568413357030, guid: ba53f878c7f598c4092a64bf9b2fded9, type: 3}
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 2003847359}
   LockerIcon: {fileID: 1270347399}
   unitCost: 10
   spawnButton: {fileID: 387467261}
@@ -14122,7 +14122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpawner
   allyPrefab: {fileID: 1148342568413357030, guid: 2182db20c0ac5b34eb5be0f5decc1e44, type: 3}
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 2003847359}
   LockerIcon: {fileID: 1644646748}
   unitCost: 25
   spawnButton: {fileID: 1901254640}
@@ -15208,7 +15208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AllySpawner
   allyPrefab: {fileID: 1148342568413357030, guid: 5ab06788e513e9d469c789eda8794a34, type: 3}
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 2003847359}
   LockerIcon: {fileID: 170788248}
   unitCost: 30
   spawnButton: {fileID: 1402358861}

@@ -491,7 +491,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6346964949616009756}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -522,16 +522,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f1290b82ca8d0c4eb995b1a1c68e677, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrongEnemyAI
-  ParryEFXObject: {fileID: 6346964949616009756}
+  ParryEFXObject: {fileID: 7333052435138734951}
   parrySound: {fileID: 8300000, guid: dac1d16b95a6f094ba6fffbdc401c941, type: 3}
-  enemyType: 0
+  enemyType: 2
   maxHealth: 8000
   attackDamage: 400
   defence: 0
-  moveSpeed: -1.5
+  moveSpeed: -0.5
   healthSlider: {fileID: 345287778020717307}
   healthText: {fileID: 0}
-  attackRange: 2
+  attackRange: 5
   alliedLayerMask:
     serializedVersion: 2
     m_Bits: 192

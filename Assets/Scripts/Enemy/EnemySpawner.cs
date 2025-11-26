@@ -63,7 +63,7 @@ public class EnemySpawner : MonoBehaviour
 
             // ★ 3. 강화 적 스폰 시작 (Repeating으로 주기적 소환)
             // (첫 소환은 strongEnemySpawnTime 후, 그 뒤로도 같은 간격으로 계속 나옴)
-            InvokeRepeating("SpawnRandomStrongEnemy", data.strongEnemySpawnTime, data.strongEnemySpawnTime);
+            InvokeRepeating("SpawnRandomStrongEnemy", 10.0f, data.strongEnemySpawnTime);
         }
     }
 

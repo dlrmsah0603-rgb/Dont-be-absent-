@@ -77,6 +77,8 @@ public class BringerPatterns : MonoBehaviour
             }
            while (previousPattern == dice);
 
+            previousPattern = dice;
+
             if (dice == 1)
             {
                 Collider2D hit = Physics2D.OverlapCircle(bossTransform.position, meleeRange, targetLayers);
@@ -88,7 +90,6 @@ public class BringerPatterns : MonoBehaviour
             }
             else
             {
-                previousPattern = dice;
                 return dice;
             }
         }
