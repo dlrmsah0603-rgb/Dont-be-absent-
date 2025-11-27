@@ -81,7 +81,7 @@ public class PlayerAttack : MonoBehaviour
 
         if (!canControl) return;
 
-        if (isGrounded && PlayerStats.Instance.IsDead == false && false) //기능 제거
+        if (false && isGrounded && PlayerStats.Instance.IsDead == false) //기능 제거
         {
             if (Input.GetKey(KeyCode.S))
             {

@@ -3555,71 +3555,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 465840231}
   m_CullTransparentMesh: 1
---- !u!1001 &495270059
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 758735260156072329, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 758735260156072329, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3.9701552
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.020808
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3803608927417276291, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6346964949616009756, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
-      propertyPath: m_Name
-      value: EvilWizardPrefab
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
 --- !u!1 &544309448
 GameObject:
   m_ObjectHideFlags: 0
@@ -6312,6 +6247,8 @@ GameObject:
   - component: {fileID: 871619132}
   - component: {fileID: 871619134}
   - component: {fileID: 871619135}
+  - component: {fileID: 871619137}
+  - component: {fileID: 871619136}
   m_Layer: 0
   m_Name: StrongEnemyPatternManager
   m_TagString: Untagged
@@ -6392,8 +6329,45 @@ MonoBehaviour:
   animFall: doFall
   animLand: doLand
   jumpHeight: 8
-  jumpSpeed: 1
+  jumpSpeed: 2
   fallSpeed: 0.3
+--- !u!114 &871619136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871619131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f9eff900d1b1643b2b54deb36bad2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GorgonPatterns
+  poisonProjectilePrefab: {fileID: 3636431972876060109, guid: 64606c2b6c4906e48b5c449f2baf9524, type: 3}
+  poisonSpawnPoint: {fileID: 4696770232112552503, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
+  triggerSpinAttack: doAttack1
+  triggerTailAttack: doAttack2
+  triggerSnakeBite: doAttack3
+  triggerSpecial: doSpecial
+--- !u!114 &871619137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871619131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 809fd371d70a8db4c8adf89b17ca919c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WerewolfPatterns
+  triggerAttack1: doAttack1
+  triggerAttack2: doAttack2
+  triggerAttack3: doAttack3
+  triggerJump: doJump
+  triggerRunAttack: doRunAttack
+  jumpPower: 15
+  jumpForwardForce: 10
 --- !u!1 &909184131
 GameObject:
   m_ObjectHideFlags: 0
@@ -13830,4 +13804,3 @@ SceneRoots:
   - {fileID: 147053096}
   - {fileID: 208766095}
   - {fileID: 1117081814}
-  - {fileID: 495270059}

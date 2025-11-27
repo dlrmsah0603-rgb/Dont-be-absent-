@@ -15,6 +15,8 @@ public class StrongEnemyAI : MonoBehaviour
     public enum EnemyType
     {
         Minotaurs,
+        Werewolf,
+        Gorgon,
         Bringer,
         EvilWizard
     }
@@ -176,7 +178,7 @@ public class StrongEnemyAI : MonoBehaviour
 
         currentTarget_Unit = target.GetComponent<UnitStats>();
         currentTarget_Player = target.GetComponent<PlayerStats>();
-
+        
         if (currentTarget_Unit != null)
         {
             attackPatternCoroutine = StartCoroutine(StrongAttackPattern_Unit());
@@ -361,7 +363,22 @@ public class StrongEnemyAI : MonoBehaviour
                     if (MinotaursPatterns.Instance != null)
                         yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
                     break;
-
+                case EnemyType.Werewolf: // ★ 추가!
+                    if (WerewolfPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(WerewolfPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
+                    }                        
+                    break;
+                case EnemyType.Gorgon: // ★ 추가!
+                    if (GorgonPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(GorgonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
+                    }
+                    break;
                 case EnemyType.Bringer: // ★ 추가!
                     if (BringerPatterns.Instance != null)
                     {
@@ -371,7 +388,6 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
                     }
                     break;
-
                 case EnemyType.EvilWizard: // ★ 추가!
                     if (EvilWizardPatterns.Instance != null)
                     {
@@ -379,6 +395,8 @@ public class StrongEnemyAI : MonoBehaviour
                         Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
+                    break;
+                default:
                     break;
             }
 
@@ -398,13 +416,29 @@ public class StrongEnemyAI : MonoBehaviour
         {
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
-
+            
             switch (enemyType)
             {
                 case EnemyType.Minotaurs:
                     if (MinotaursPatterns.Instance != null)
                     {
                         yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
+                    }
+                    break;
+                case EnemyType.Werewolf: // ★ 추가!
+                    if (WerewolfPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(WerewolfPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
+                    }
+                    break;
+                case EnemyType.Gorgon: // ★ 추가!
+                    if (GorgonPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(GorgonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.Bringer: // ★ 추가!
