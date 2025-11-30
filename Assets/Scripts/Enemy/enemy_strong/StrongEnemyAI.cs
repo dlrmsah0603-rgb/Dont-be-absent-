@@ -8,6 +8,8 @@ using NUnit.Framework.Constraints;
 [RequireComponent(typeof(Animator))]
 public class StrongEnemyAI : MonoBehaviour
 {
+    public static string bossName { get; private set; }
+
     // (변수들은 기존과 동일, 수정 없음)
     #region 변수 선언
     public GameObject ParryEFXObject;
@@ -28,6 +30,7 @@ public class StrongEnemyAI : MonoBehaviour
     public int attackDamage = 80;
     public int defence = 0;
     public float moveSpeed = 2f;
+    public int strongEnemyKillBonus = 50;
     [Header("UI")]
     public Slider healthSlider;
     public TextMeshProUGUI healthText;
@@ -46,6 +49,8 @@ public class StrongEnemyAI : MonoBehaviour
     private UnitStats currentTarget_Unit;
     private PlayerStats currentTarget_Player;
     private Coroutine attackPatternCoroutine;
+
+    public bool boss = false;
     #endregion
 
     // (Awake, Start, FixedUpdate는 기존과 동일)
@@ -61,6 +66,7 @@ public class StrongEnemyAI : MonoBehaviour
         currentHealth = maxHealth;
         UpdateHealthBar();
         isMoving = true;
+        if (boss == true) bossName = enemyType.ToString();
         if (anim != null) anim.SetBool("isWalking", true);
         if (ParryEFXObject != null) ParryEFXObject.SetActive(false);
     }
@@ -84,9 +90,9 @@ public class StrongEnemyAI : MonoBehaviour
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
-        if (UnitStats.Instance.IsGameCleared == true)
+        if (UnitStats.Instance.IsGameCleared == true || (UnitStats.Instance.IsBossSpawned == true && boss == false))
         {
-            StartCoroutine(Die()); // ★ 사망 처리 시작
+            Destroy(gameObject); //StartCoroutine(Die()); // ★ 사망 처리 시작
             return; // 게임 끝났으니 타겟 찾기 로직 무시
         }
 
@@ -178,7 +184,7 @@ public class StrongEnemyAI : MonoBehaviour
 
         currentTarget_Unit = target.GetComponent<UnitStats>();
         currentTarget_Player = target.GetComponent<PlayerStats>();
-        
+
         if (currentTarget_Unit != null)
         {
             attackPatternCoroutine = StartCoroutine(StrongAttackPattern_Unit());
@@ -275,15 +281,20 @@ public class StrongEnemyAI : MonoBehaviour
     }
     IEnumerator Die()
     {
-        Debug.Log($"{gameObject.name}이(가) 죽어서 Die() 함수가 실행됨! 체력: {currentHealth}");
-
-        PlayerStats.Instance.AddGold(20);
+        PlayerStats.Instance.AddGold(strongEnemyKillBonus);
 
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.enabled = false;
         anim.StopPlayback();
         anim.SetTrigger("die");
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(1.5f);
+
+        if (boss == true)
+        {
+            Debug.Log("게임 클리어!");
+            UnitStats.Instance.IsGameCleared = true;
+        }
+
         Destroy(gameObject);
     }
     void UpdateHealthBar()
@@ -369,7 +380,7 @@ public class StrongEnemyAI : MonoBehaviour
                         // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
                         Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(WerewolfPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
-                    }                        
+                    }
                     break;
                 case EnemyType.Gorgon: // ★ 추가!
                     if (GorgonPatterns.Instance != null)
@@ -416,7 +427,7 @@ public class StrongEnemyAI : MonoBehaviour
         {
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
-            
+
             switch (enemyType)
             {
                 case EnemyType.Minotaurs:
@@ -460,7 +471,7 @@ public class StrongEnemyAI : MonoBehaviour
                     break;
             }
 
-                    yield return new WaitForSeconds(1.0f);
+            yield return new WaitForSeconds(1.0f);
         }
         // (교전 종료 로직)
         currentTarget_Player = null;

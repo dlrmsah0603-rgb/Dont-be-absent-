@@ -24,6 +24,8 @@ public class PauseManager : MonoBehaviour
     // 4. 매 프레임 ESC 키 입력을 감지
     void Update()
     {
+        if (UnitStats.Instance.IsGameCleared == true) return;
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isPaused)

@@ -134,7 +134,7 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(int damage, Transform attackerTransform = null)
     {
-        if (IsDead) return;
+        if (IsDead || UnitStats.Instance.IsGameCleared) return;
         if (damage <= 0)
         {
             return;

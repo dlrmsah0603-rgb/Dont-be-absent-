@@ -19,12 +19,18 @@ public class CameraFollow : MonoBehaviour
             return;
         }
 
+        float cameraMax;
+        if (UnitStats.Instance != null && UnitStats.Instance.IsBossSpawned) cameraMax = 43.0f;
+        else cameraMax = 23.0f;
+
         // 카메라가 따라가야 할 목표 위치를 계산합니다.
         // X축은 캐릭터의 위치를 따라가고, Y축과 Z축은 현재 카메라의 위치를 그대로 유지합니다.
         Vector3 targetPosition = new Vector3(target.position.x, 0.0f, -10.0f);
+        if (0f > target.position.x) targetPosition = new Vector3(0f, 0f, -10.0f);
+        if (target.position.x > cameraMax) targetPosition = new Vector3(0f, cameraMax, -10.0f);
+
         // Vector3.Lerp를 사용해 현재 카메라 위치에서 목표 위치로 부드럽게 이동시킵니다.
         // Time.deltaTime을 곱해 컴퓨터 성능과 상관없이 일정한 속도로 움직이게 합니다.
-        if (0f <= target.position.x && target.position.x <= 23.0f)
-            transform.position = Vector3.Lerp(transform.position, targetPosition, smoothSpeed * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position, targetPosition, smoothSpeed * Time.deltaTime);
     }
 }

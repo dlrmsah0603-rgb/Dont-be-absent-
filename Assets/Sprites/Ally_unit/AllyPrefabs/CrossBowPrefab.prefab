@@ -195,16 +195,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
   maxHealth: 70
-  attackDamage: 70
+  attackDamage: 50
   attackInterval: 1
   defence: 0
-  attackRange: 6
+  enemyKillBounus: 5
+  attackRange: 5
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 256
   healthSlider: {fileID: 532550847025154931}
   IsTower: 0
   Invincible: 0
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 2.5
+  crumbleSinkDistance: 3
+  crumbleShakeIntensity: 0.2
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &1965601401904100332
 Animator:

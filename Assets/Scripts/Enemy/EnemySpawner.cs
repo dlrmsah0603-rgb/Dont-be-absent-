@@ -22,7 +22,7 @@ public class EnemySpawner : MonoBehaviour
 
         // ★ 1. 강화 적을 "리스트"로 변경 (2종류 이상 넣을 수 있게)
         public List<GameObject> strongEnemyPrefabs;
-        public float strongEnemySpawnTime; // 강화 적 등장 주기 (초)
+        public float strongEnemySpawnInterval; // 강화 적 등장 주기 (초)
 
         // ★ 2. 보스 프리팹 추가
         public GameObject bossPrefab;
@@ -30,11 +30,14 @@ public class EnemySpawner : MonoBehaviour
 
     public List<StageData> stageConfigs;
     public Transform spawnPoint;
+    public Transform bossSpawnPoint;
 
     // (현재 스테이지 정보)
     private List<EnemyEntry> currentEnemies;
     private List<GameObject> currentStrongEnemies;
     private GameObject currentBoss;
+    [HideInInspector]
+    public StageData data;
 
     void Awake()
     {
@@ -52,7 +55,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (stageConfigs != null && stageIndex >= 0 && stageIndex < stageConfigs.Count)
         {
-            StageData data = stageConfigs[stageIndex];
+            data = stageConfigs[stageIndex];
 
             currentEnemies = data.enemies;
             currentStrongEnemies = data.strongEnemyPrefabs; // 강화 적 리스트 저장
@@ -63,7 +66,7 @@ public class EnemySpawner : MonoBehaviour
 
             // ★ 3. 강화 적 스폰 시작 (Repeating으로 주기적 소환)
             // (첫 소환은 strongEnemySpawnTime 후, 그 뒤로도 같은 간격으로 계속 나옴)
-            InvokeRepeating("SpawnRandomStrongEnemy", 10.0f, data.strongEnemySpawnTime);
+            InvokeRepeating("SpawnRandomStrongEnemy", 30.0f, data.strongEnemySpawnInterval);
         }
     }
 
@@ -74,7 +77,7 @@ public class EnemySpawner : MonoBehaviour
 
         float totalWeight = 0f;
         foreach (var enemy in currentEnemies) totalWeight += enemy.spawnWeight;
-
+        Debug.Log(totalWeight);
         float randomValue = Random.Range(0, totalWeight);
 
         foreach (var enemy in currentEnemies)
@@ -110,12 +113,12 @@ public class EnemySpawner : MonoBehaviour
         Debug.Log("적 타워 파괴! 보스 등장!");
 
         // (선택) 보스 나올 땐 잡몹 스폰 멈추기?
-        // CancelInvoke("SpawnRandomEnemy"); 
-        // CancelInvoke("SpawnRandomStrongEnemy");
+        CancelInvoke("SpawnRandomEnemy"); 
+        CancelInvoke("SpawnRandomStrongEnemy");
 
-        if (currentBoss != null && spawnPoint != null)
+        if (currentBoss != null && bossSpawnPoint != null)
         {
-            Instantiate(currentBoss, spawnPoint.position, Quaternion.identity);
+            Instantiate(currentBoss, bossSpawnPoint.position, Quaternion.identity);
         }
         else
         {

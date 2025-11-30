@@ -27,7 +27,6 @@ public class WerewolfPatterns : MonoBehaviour
     {
         // 50% 확률로 패턴 선택
         int patternSelect = Random.Range(0, 2);
-        Debug.Log("엄2");
         switch (patternSelect)
         {
             case 0: // 패턴 A: 광폭 3단 콤보
@@ -70,7 +69,7 @@ public class WerewolfPatterns : MonoBehaviour
 
         // 순간적으로 물리 힘을 가해 도약 (위쪽 + 플레이어 방향)
         // (StrongEnemyAI가 이동을 잠시 멈추는 구간에 실행되어야 자연스러움)
-        bossRB.linearVelocity = Vector2.zero; // 기존 속도 초기화
+        //bossRB.linearVelocity = Vector2.zero; // 기존 속도 초기화
         bossRB.AddForce(new Vector2(dirX * jumpForwardForce, jumpPower), ForceMode2D.Impulse);
 
         // 2. 공중에 떠 있는 동안 대기 (착지할 때까지)
