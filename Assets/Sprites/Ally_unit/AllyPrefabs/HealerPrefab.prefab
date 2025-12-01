@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
-  moveSpeed: 2
+  moveSpeed: 1.2
 --- !u!114 &-2201255021167823571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,15 +196,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicUnitAttack
   maxHealth: 50
-  attackDamage: 15
+  attackDamage: 30
   attackInterval: 3
   defence: 0
+  enemyKillBounus: 5
   attackRange: 5
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 256
   healthSlider: {fileID: 532550847025154931}
   IsTower: 0
+  Invincible: 0
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 2.5
+  crumbleSinkDistance: 3
+  crumbleShakeIntensity: 0.2
   gameClearPanelCanvasGroup: {fileID: 0}
   musicalNotePrefab: {fileID: 3422393187276759454, guid: 2d3dfb804bdf8574ca41de308f837968, type: 3}
   shootPoint: {fileID: 7619159429579154137}

@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Numerics;
+//using System.Numerics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +14,7 @@ public class UnitStats : MonoBehaviour
     public int attackDamage = 20;
     public float attackInterval = 1f;
     public int defence = 0;
+    public int enemyKillBounus = 5;
 
     // ★ 2. "사거리" 변수 (선샌니 요청!)
     // (이 범위 안에 있어야 "공격"을 합니다)
@@ -28,8 +29,14 @@ public class UnitStats : MonoBehaviour
     [Header("Tower Settings")]
     public bool IsTower = false;
     public bool Invincible = false;
-    public CanvasGroup gameClearPanelCanvasGroup;
-    public bool IsGameCleared { get; private set; } = false;
+    [HideInInspector]
+    public bool IsBossSpawned = false;
+    [HideInInspector]
+    public bool IsGameCleared = false;
+    [Header("Tower Crumble Settings")]
+    public float crumbleDuration = 250.0f; // 무너지는 데 걸리는 시간
+    public float crumbleSinkDistance = 300.0f; // 아래로 꺼지는 깊이
+    public float crumbleShakeIntensity = 0.2f; // 흔들림 강도
 
     // --- 내부 변수 ---
     protected int currentHealth;
@@ -39,15 +46,16 @@ public class UnitStats : MonoBehaviour
 
     protected GameObject currentTargetObject;
     protected Coroutine attackCoroutine;
+    public CanvasGroup gameClearPanelCanvasGroup;
 
     protected Animator anim;
 
     // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
     {
-        if (IsTower)
+        if (IsTower && gameObject.layer == 8)
         {
-            if (Instance == null) { Instance = this; }
+            if (Instance == null) { Instance = this; StartCoroutine(checkEnemyTower()); }
             else { Destroy(gameObject); return; }
         }
         autoWalkScript = GetComponent<AutoWalk>();
@@ -63,10 +71,11 @@ public class UnitStats : MonoBehaviour
             gameClearPanelCanvasGroup.interactable = false;
             gameClearPanelCanvasGroup.blocksRaycasts = false;
         }
+
         currentHealth = maxHealth;
         UpdateHealthBar();
 
-        if (autoWalkScript != null && anim != null)
+        if (autoWalkScript != null && anim != null && !IsTower)
         {
             anim.SetBool("isWalking", true);
         }
@@ -75,6 +84,12 @@ public class UnitStats : MonoBehaviour
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
+        if (IsGameCleared == true)
+        {
+            if (UnitStats.Instance.gameClearPanelCanvasGroup != null)
+                StartCoroutine(FadeInGameClearPanel());
+        }
+
         if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true && this.gameObject.layer == 8)
         {
             Die(); // ★ 사망 처리 시작
@@ -117,6 +132,21 @@ public class UnitStats : MonoBehaviour
 
             // ★ (수정!) Kinematic으로 변경 (물리 충돌은 유지하되, 밀려나지 않게)
             if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
+        }
+    }
+
+    IEnumerator checkEnemyTower()
+    {
+        while (true)
+        {
+            if (UnitStats.Instance == null) yield return null;
+            if (UnitStats.Instance.currentHealth <= UnitStats.Instance.maxHealth * (2.0f / 3.0f))
+            {
+                EnemySpawner.Instance.data.spawnInterval -= 1.0f;
+                EnemySpawner.Instance.data.strongEnemySpawnInterval -= 5.0f;
+                yield break;
+            }
+            yield return null;
         }
     }
 
@@ -296,31 +326,102 @@ public class UnitStats : MonoBehaviour
 
     void Die()
     {
+        Destroy(gameObject);
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null)
+        {
+            Debug.Log("asd");
+            col.enabled = false;
+        }
+
         if (IsTower == true)
         {
-            Debug.Log("게임 클리어!");
-            UnitStats.Instance.IsGameCleared = true;
-            Collider2D col = GetComponent<Collider2D>();
-            if (col != null) col.enabled = false;
-            if (attackCoroutine != null) StopCoroutine(attackCoroutine);
-            if (gameClearPanelCanvasGroup != null)
-                StartCoroutine(FadeInGameClearPanel());
+            if (gameObject.layer == 8) //적
+            {
+                Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
+
+                // EnemySpawner의 싱글톤 인스턴스를 찾아서 SpawnBoss() 호출
+                if (IsBossSpawned == false)
+                {
+                    if (EnemySpawner.Instance != null)
+                    {
+                        Debug.Log("적 타워 파괴 연출 시작!");
+
+                        // A. 체력바 UI 즉시 숨기기
+                        if (healthSlider != null) healthSlider.gameObject.SetActive(false);
+
+                        StartCoroutine(CrumbleRoutine());
+
+                        if (BossWarningManager.Instance != null)
+                        {
+                            // 보스 이름은 나중에 데이터에서 가져오거나 직접 입력하세요.
+                            BossWarningManager.Instance.StartBossSequence();
+                        }
+                        else
+                        {
+                            // 매니저가 없으면 그냥 바로 보스 스폰 (안전장치)
+                            Debug.LogError("BossWarningManager가 없습니다! 연출 스킵하고 바로 스폰합니다.");
+                            if (EnemySpawner.Instance != null) EnemySpawner.Instance.SpawnBoss();
+                        }
+                        IsBossSpawned = true;
+                    }
+                    else
+                    {
+                        Debug.LogError("EnemySpawner를 찾을 수 없습니다! 보스 소환 실패!");
+                    }
+                }
+            }
+            else if (gameObject.layer == 6) //아군
+            {
+                PlayerStats.Instance.Die();
+            }
         }
         else
         {
             if (this.gameObject.layer == 8)
             {
-                PlayerStats.Instance.AddGold(5);
+                PlayerStats.Instance.AddGold(enemyKillBounus);
             }
 
             Destroy(gameObject);
         }
+    
     }
 
-    IEnumerator FadeInGameClearPanel()
+    IEnumerator CrumbleRoutine()
+    {
+        anim.SetTrigger("die");
+
+        Vector3 startPos = transform.position;
+        // 목표 위치: 현재 위치에서 아래로 sinkDistance만큼 내려간 곳
+        Vector3 endPos = startPos + Vector3.down * crumbleSinkDistance;
+        float elapsed = 0f;
+
+        while (elapsed < crumbleDuration)
+        {
+            float t = elapsed / crumbleDuration;
+
+            // 1. 서서히 아래로 내려가기 (Lerp)
+            Vector3 currentBasePos = Vector3.Lerp(startPos, endPos, t);
+
+            // 2. 마구 흔들기 (Random 지터링 추가)
+            // insideUnitCircle은 반지름 1짜리 원 안의 랜덤한 점을 반환합니다.
+            Vector3 shakeOffset = (Vector3)(Random.insideUnitCircle * crumbleShakeIntensity);
+
+            // 최종 위치 적용
+            transform.position = currentBasePos + shakeOffset;
+
+            elapsed += Time.deltaTime;
+            yield return null; // 다음 프레임까지 대기
+        }
+
+        // 연출 끝난 후 위치 확실하게 고정
+        transform.position = endPos;
+    }
+
+    public IEnumerator FadeInGameClearPanel()
     {
         if (gameClearPanelCanvasGroup.interactable == true) yield break;
-
         gameClearPanelCanvasGroup.interactable = true;
         gameClearPanelCanvasGroup.blocksRaycasts = true;
         float fadeDuration = 1.5f;

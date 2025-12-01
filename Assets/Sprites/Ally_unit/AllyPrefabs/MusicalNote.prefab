@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faacf67e2799219449a9cd54de6d39eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicalNote
-  healAmount: 15
+  healAmount: 30
   allyLayerMask:
     serializedVersion: 2
     m_Bits: 192

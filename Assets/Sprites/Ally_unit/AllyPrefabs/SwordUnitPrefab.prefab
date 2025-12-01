@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
   maxHealth: 150
-  attackDamage: 15
+  attackDamage: 20
   attackInterval: 1
   defence: 0
   attackRange: 1.5
@@ -204,6 +204,7 @@ MonoBehaviour:
     m_Bits: 256
   healthSlider: {fileID: 532550847025154931}
   IsTower: 0
+  Invincible: 0
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &1100730317424593376
 Animator:

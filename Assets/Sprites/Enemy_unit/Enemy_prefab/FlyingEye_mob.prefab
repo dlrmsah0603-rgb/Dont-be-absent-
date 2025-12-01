@@ -522,7 +522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
-  moveSpeed: -1.5
+  moveSpeed: -1.2
 --- !u!114 &1256095982990806083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,13 +539,19 @@ MonoBehaviour:
   attackDamage: 30
   attackInterval: 1
   defence: 0
-  attackRange: 5
+  enemyKillBounus: 5
+  attackRange: 3
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 192
   healthSlider: {fileID: 5861849784184299298}
   IsTower: 0
   Invincible: 0
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 2.5
+  crumbleSinkDistance: 3
+  crumbleShakeIntensity: 0.2
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &2830091051791090565
 Animator:

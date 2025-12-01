@@ -134,7 +134,7 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(int damage, Transform attackerTransform = null)
     {
-        if (IsDead) return;
+        if (IsDead || UnitStats.Instance.IsGameCleared) return;
         if (damage <= 0)
         {
             return;
@@ -171,7 +171,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     // ★ 8. Die() 함수 수정 (핵심!)
-    void Die()
+    public void Die()
     {
         if (PlayerStats.Instance.IsDead) return; // (두 번 죽지 않도록)
 

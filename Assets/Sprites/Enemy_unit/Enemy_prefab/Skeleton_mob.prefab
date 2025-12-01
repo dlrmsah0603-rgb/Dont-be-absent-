@@ -539,12 +539,19 @@ MonoBehaviour:
   attackDamage: 20
   attackInterval: 1
   defence: 0
+  enemyKillBounus: 5
   attackRange: 1.7
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 192
   healthSlider: {fileID: 5861849784184299298}
   IsTower: 0
+  Invincible: 0
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 2.5
+  crumbleSinkDistance: 3
+  crumbleShakeIntensity: 0.2
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &2830091051791090565
 Animator:
@@ -556,7 +563,7 @@ Animator:
   m_GameObject: {fileID: 4812541923565380176}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3c3120fde3c53465ab4af234b80565de, type: 2}
+  m_Controller: {fileID: 9100000, guid: ddaffd1c712614f41881972db9869aef, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
