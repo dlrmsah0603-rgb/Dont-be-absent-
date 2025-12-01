@@ -181,7 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
-  moveSpeed: 2
+  moveSpeed: 1.5
 --- !u!114 &3024434247455324479
 MonoBehaviour:
   m_ObjectHideFlags: 0

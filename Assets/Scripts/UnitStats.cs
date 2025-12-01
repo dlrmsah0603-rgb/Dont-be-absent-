@@ -328,53 +328,61 @@ public class UnitStats : MonoBehaviour
     {
         if (IsTower == true)
         {
-            Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
-
-            Collider2D col = GetComponent<Collider2D>();
-            if (col != null)
+            if (gameObejct.layer == 8) //적
             {
-                col.enabled = false;
-            }
+                Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
 
-            // EnemySpawner의 싱글톤 인스턴스를 찾아서 SpawnBoss() 호출
-            if (IsBossSpawned == false)
-            {
-                if (EnemySpawner.Instance != null)
+                Collider2D col = GetComponent<Collider2D>();
+                if (col != null)
                 {
-                    Debug.Log("적 타워 파괴 연출 시작!");
+                    col.enabled = false;
+                }
 
-                    // A. 체력바 UI 즉시 숨기기
-                    if (healthSlider != null) healthSlider.gameObject.SetActive(false);
-
-                    StartCoroutine(CrumbleRoutine());
-
-                    if (BossWarningManager.Instance != null)
+                // EnemySpawner의 싱글톤 인스턴스를 찾아서 SpawnBoss() 호출
+                if (IsBossSpawned == false)
+                {
+                    if (EnemySpawner.Instance != null)
                     {
-                        // 보스 이름은 나중에 데이터에서 가져오거나 직접 입력하세요.
-                        BossWarningManager.Instance.StartBossSequence();
+                        Debug.Log("적 타워 파괴 연출 시작!");
+
+                        // A. 체력바 UI 즉시 숨기기
+                        if (healthSlider != null) healthSlider.gameObject.SetActive(false);
+
+                        StartCoroutine(CrumbleRoutine());
+
+                        if (BossWarningManager.Instance != null)
+                        {
+                            // 보스 이름은 나중에 데이터에서 가져오거나 직접 입력하세요.
+                            BossWarningManager.Instance.StartBossSequence();
+                        }
+                        else
+                        {
+                            // 매니저가 없으면 그냥 바로 보스 스폰 (안전장치)
+                            Debug.LogError("BossWarningManager가 없습니다! 연출 스킵하고 바로 스폰합니다.");
+                            if (EnemySpawner.Instance != null) EnemySpawner.Instance.SpawnBoss();
+                        }
+                        IsBossSpawned = true;
                     }
                     else
                     {
-                        // 매니저가 없으면 그냥 바로 보스 스폰 (안전장치)
-                        Debug.LogError("BossWarningManager가 없습니다! 연출 스킵하고 바로 스폰합니다.");
-                        if (EnemySpawner.Instance != null) EnemySpawner.Instance.SpawnBoss();
+                        Debug.LogError("EnemySpawner를 찾을 수 없습니다! 보스 소환 실패!");
                     }
-                    IsBossSpawned = true;
                 }
-                else
+            }
+            else
+            {
+                if (this.gameObject.layer == 8)
                 {
-                    Debug.LogError("EnemySpawner를 찾을 수 없습니다! 보스 소환 실패!");
+                    PlayerStats.Instance.AddGold(enemyKillBounus);
                 }
+
+                Destroy(gameObject);
             }
         }
-        else
-        {
-            if (this.gameObject.layer == 8)
-            {
-                PlayerStats.Instance.AddGold(enemyKillBounus);
-            }
 
-            Destroy(gameObject);
+        else if (gameObject.layer == 6) //아군
+        {
+            PlayerStats.Instance.die();
         }
     }
 
