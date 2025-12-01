@@ -1,4 +1,27 @@
+using System.Collections;
+using System.Runtime;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.UI;
+
+public class SkillData
+{
+    public SkillType type;
+    public Sprite sprite;
+    public int cost;
+}
+
+public class PlayerStatData
+{
+    public static int SkillCount = 3;
+
+    public float atk = 0.0F;
+    public float def = 0.0F;
+    public float cd = 0.0F;
+
+    //public bool[] availableSkills = new bool[(int)(SkillType.Count)];
+    public SkillData[] currentSkills = new SkillData[SkillCount];
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -9,7 +32,17 @@ public class GameManager : MonoBehaviour
     public int unlockedStage = 1;
 
     // 플레이어 스탯 상태
-    public SkillStatData playerSkillStat = new SkillStatData();
+    public PlayerStatData playerSkillStat = new PlayerStatData();
+
+    [SerializeField]
+    private GameObject playerObject;
+    public PlayerStats playerStats;
+
+    [SerializeField]
+    private GameObject[] skObjects;
+    private Image[] skImages;
+
+    private GaugeManager gaugeManager;
 
     void Awake()
     {
@@ -21,6 +54,17 @@ public class GameManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+
+        gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
+
+        playerStats = playerObject.GetComponent<PlayerStats>();
+        skImages = new Image[skObjects.Length];
+
+        for (int i = 0; i < skObjects.Length; i++)
+        {
+            skImages[i] = skObjects[i].GetComponent<Image>();
+            playerSkillStat.currentSkills[i] = new SkillData();
         }
     }
 
@@ -36,6 +80,182 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             Application.Quit();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)
+        {
+            gaugeManager.SubCount(playerSkillStat.currentSkills[0].cost);
+            Debug.Log("스킬Q 발동");
+            ExecuteSkill(playerSkillStat.currentSkills[0].type);
+        }
+        else if (Input.GetKeyDown(KeyCode.W) && playerSkillStat.currentSkills[1].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[1].cost)
+        {
+            gaugeManager.SubCount(playerSkillStat.currentSkills[1].cost);
+            Debug.Log("스킬W 발동");
+            ExecuteSkill(playerSkillStat.currentSkills[0].type);
+        }
+        else if (Input.GetKeyDown(KeyCode.E) && playerSkillStat.currentSkills[2].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[2].cost)
+        {
+            gaugeManager.SubCount(playerSkillStat.currentSkills[2].cost);
+            Debug.Log("스킬E 발동");
+            ExecuteSkill(playerSkillStat.currentSkills[0].type);
+        }
+    }
+
+    private void ExecuteSkill(SkillType type)
+    {
+        if (type == SkillType.Shockwave_Slash)
+        {
+            float radius = 2.0F;
+            Vector2 center = playerObject.transform.position;
+
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
+
+            bool hitFlag = false;
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Enemy"))
+                {
+                    hitFlag = true;
+
+                    hit.GetComponent<StrongEnemyAI>().ApplyStunAndDamage(3.0F, 200);
+                }
+            }
+
+            if (hitFlag)
+            {
+                GameObject go = (GameObject)Instantiate(Resources.Load("AttackFx"), playerObject.transform.position, Quaternion.identity);
+                Destroy(go, 0.4F);
+
+                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5초 동안 멈춤)
+
+                if (CameraShake.Instance != null)
+                {
+                    CameraShake.Instance.Shake(0.01f, 0.05f);
+                }
+            }
+        }
+        else if (type == SkillType.Sanctuary_Pulse)
+        {
+            GameObject go = (GameObject)Instantiate(Resources.Load("HealFx"), playerObject.transform.position, Quaternion.identity);
+            Destroy(go, 0.4F);
+
+            float radius = 6.0F;
+            Vector2 center = playerObject.transform.position;
+
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Ally"))
+                {
+                    UnitStats stat = hit.GetComponent<UnitStats>();
+                    if (stat != null)
+                    {
+                        hit.GetComponent<UnitStats>().Heal(80);
+                    }
+                }
+            }
+        }
+        else if (type == SkillType.Parry_Chain_Breaker)
+        {
+            float radius = 2.0F;
+            Vector2 center = playerObject.transform.position;
+
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
+
+            bool hitFlag = false;
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Enemy"))
+                {
+                    hitFlag = true;
+
+                    hit.GetComponent<StrongEnemyAI>().ApplyStunAndDamage(3.0F, 200);
+                }
+            }
+
+            if (hitFlag)
+            {
+                GameObject go = (GameObject)Instantiate(Resources.Load("AttackFx"), playerObject.transform.position, Quaternion.identity);
+                Destroy(go, 0.4F);
+
+                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5초 동안 멈춤)
+
+                if (CameraShake.Instance != null)
+                {
+                    CameraShake.Instance.Shake(0.01f, 0.05f);
+                }
+            }
+        }
+    }
+
+    private void UpdateImage()
+    {
+        for (int i = 0; i < PlayerStatData.SkillCount; ++i)
+        {
+            if (playerSkillStat.currentSkills[i].type == SkillType.None)
+            {
+                skObjects[i].SetActive(false);
+            }
+            else
+            {
+                skObjects[i].SetActive(true);
+                skImages[i].sprite = playerSkillStat.currentSkills[i].sprite;
+            }
+        }
+    }
+
+    public void Enqueue(SkillType skillType, Sprite sprite, int cost)
+    {
+        for (int i = 0; i < PlayerStatData.SkillCount; ++i)
+        {
+            if (playerSkillStat.currentSkills[i].type == skillType)
+            {
+                return;
+            }
+        }
+
+        int idx = PlayerStatData.SkillCount;
+        for (int i = PlayerStatData.SkillCount - 1; i >= 0; --i)
+        {
+            if (playerSkillStat.currentSkills[i].type == SkillType.None)
+            {
+                idx = i;
+            }
+        }
+
+        if (idx < PlayerStatData.SkillCount)
+        {
+            playerSkillStat.currentSkills[idx].type = skillType;
+            playerSkillStat.currentSkills[idx].sprite = sprite;
+            playerSkillStat.currentSkills[idx].cost = cost;
+        }
+        else
+        {
+            for (int i = 0; i < PlayerStatData.SkillCount - 1; ++i)
+            {
+                playerSkillStat.currentSkills[i + 1] = playerSkillStat.currentSkills[i];
+            }
+
+            playerSkillStat.currentSkills[0].type = skillType;
+            playerSkillStat.currentSkills[0].sprite = sprite;
+            playerSkillStat.currentSkills[0].cost = cost;
+        }
+
+        UpdateImage();
+    }
+
+    IEnumerator HitSuccessEffect(float duration, float slowMoFactor)
+    {
+        Time.timeScale = slowMoFactor;
+
+        yield return new WaitForSecondsRealtime(duration);
+
+        Time.timeScale = 1.0f;
+
+        //if (ParryEFXObject != null)
+        {
+
         }
     }
 }

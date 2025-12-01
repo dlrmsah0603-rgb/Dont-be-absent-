@@ -73,6 +73,11 @@ public class GradientAnimator : MonoBehaviour
         if (nodeShaderOuterImage == null || nodeShaderInnerImage == null || lineShaderOuterImage == null || lineShaderInnerImage == null)
             return;
 
+        if (skillStat.money > GameManager.Instance.playerStats.currentGold)
+            return;
+
+        GameManager.Instance.playerStats.SpendGold(skillStat.money);
+
         currTime = 0.0F;
 
         MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", 1);
@@ -81,17 +86,22 @@ public class GradientAnimator : MonoBehaviour
         MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", 1);
 
         // Stat System
-        if (skillStat.type == SkillType.PowerUp)
+        if (skillStat.type == SkillNodeType.PowerUp)
         {
             GameManager.Instance.playerSkillStat.atk += skillStat.atk;
         }
-        else if (skillStat.type == SkillType.DefenseUp)
+        else if (skillStat.type == SkillNodeType.DefenseUp)
         {
             GameManager.Instance.playerSkillStat.def += skillStat.def;
         }
-        else if (skillStat.type == SkillType.CoolDown)
+        else if (skillStat.type == SkillNodeType.CoolDown)
         {
             GameManager.Instance.playerSkillStat.cd += skillStat.cd;
+        }
+        else if (skillStat.type == SkillNodeType.Skill)
+        {
+            //GameManager.Instance.playerSkillStat.availableSkills[(int)(skillStat.skillType)] = true;
+            GameManager.Instance.Enqueue(skillStat.skillType, skillStat.sprite, skillStat.cost);
         }
     }
 

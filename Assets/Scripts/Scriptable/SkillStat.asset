@@ -13,27 +13,39 @@ MonoBehaviour:
   m_Name: SkillStat
   m_EditorClassIdentifier: Assembly-CSharp::SkillStat
   skills:
-  - name: Power1
+  - name: "Lv.1 \u2013 Force Infusion"
     sprite: {fileID: -990165340189083925, guid: e97c3e91eed726e44bc160f8077e19d5, type: 3}
     type: 0
     weight: 0.9
     atk: 10
     def: 0
     cd: 0
-  - name: Defense1
+    description: 
+    skillType: 0
+    money: 10
+    cost: 0
+  - name: "Lv.1 \u2013 \u201CIron Skin\u201D"
     sprite: {fileID: -382615245881308682, guid: 152b72928ce00cf4f9d2f2b3c9bd9d6a, type: 3}
     type: 1
     weight: 0.9
     atk: 0
     def: 10
     cd: 0
-  - name: CoolDown1
+    description: 
+    skillType: 0
+    money: 10
+    cost: 0
+  - name: "Lv.1 \u2013 \u201CQuick Reset\u201D"
     sprite: {fileID: 1359400890718279532, guid: 1bc15d9d4e6e64148a998009f79b6dc8, type: 3}
     type: 2
     weight: 0.1
     atk: 0
     def: 0
     cd: 0.035
+    description: 
+    skillType: 0
+    money: 10
+    cost: 0
   - name: Power2
     sprite: {fileID: -5316846689097000937, guid: bcede9d8997679c4694d13c0aa10dbd6, type: 3}
     type: 0
@@ -41,38 +53,84 @@ MonoBehaviour:
     atk: 20
     def: 0
     cd: 0
-  - name: Power3
+    description: 
+    skillType: 0
+    money: 0
+    cost: 0
+  - name: "Lv.3 \u2013 \u201COverlimit Strike\u201D"
     sprite: {fileID: 9122773147390894802, guid: 0b27a85e986395f4db04ce3a4baf5171, type: 3}
     type: 0
     weight: 0.3
     atk: 30
     def: 0
     cd: 0
-  - name: Defense2
+    description: 
+    skillType: 0
+    money: 30
+    cost: 0
+  - name: "Lv.2 \u2013 \u201CGuardian Shell\u201D"
     sprite: {fileID: -5316846689097000937, guid: bcede9d8997679c4694d13c0aa10dbd6, type: 3}
     type: 1
     weight: 0.6
     atk: 0
     def: 15
     cd: 0
-  - name: CoolDown2
+    description: 
+    skillType: 0
+    money: 20
+    cost: 0
+  - name: "Lv.2 \u2013 \u201CSwift Cycle\u201D"
     sprite: {fileID: 4390034178613506473, guid: 81858a5238ebb20479d4de323e178f42, type: 3}
     type: 2
     weight: 0.6
     atk: 0
     def: 0
     cd: 0.05
-  - name: CoolDown3
+    description: 
+    skillType: 0
+    money: 20
+    cost: 0
+  - name: "Lv.3 \u2013 \u201CTime Breaker\u201D"
     sprite: {fileID: 9122773147390894802, guid: 0b27a85e986395f4db04ce3a4baf5171, type: 3}
     type: 2
     weight: 0.3
     atk: 0
     def: 0
     cd: 0.1
-  - name: CoolDown3
-    sprite: {fileID: 9122773147390894802, guid: 0b27a85e986395f4db04ce3a4baf5171, type: 3}
-    type: 2
-    weight: 0.3
+    description: 
+    skillType: 0
+    money: 30
+    cost: 0
+  - name: Shockwave Slash
+    sprite: {fileID: 3199706069076383378, guid: 6c1ff228406b964478f0ce25c6de07fb, type: 3}
+    type: 3
+    weight: 0.1
     atk: 0
     def: 0
-    cd: 0.1
+    cd: 0
+    description: Strikes in a wide arc and stuns enemies.
+    skillType: 1
+    money: 40
+    cost: 3
+  - name: Sanctuary Pulse
+    sprite: {fileID: 1359400890718279532, guid: 1bc15d9d4e6e64148a998009f79b6dc8, type: 3}
+    type: 3
+    weight: 0.1
+    atk: 0
+    def: 0
+    cd: 0
+    description: Heals nearby allied units.
+    skillType: 2
+    money: 40
+    cost: 2
+  - name: Parry Chain Breaker
+    sprite: {fileID: 9122773147390894802, guid: 0b27a85e986395f4db04ce3a4baf5171, type: 3}
+    type: 3
+    weight: 0.1
+    atk: 0
+    def: 0
+    cd: 0
+    description: Successful parry triggers a combo with increasing damage.
+    skillType: 3
+    money: 45
+    cost: 4

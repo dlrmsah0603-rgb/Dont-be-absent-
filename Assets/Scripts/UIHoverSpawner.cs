@@ -2,8 +2,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
-using static System.Net.Mime.MediaTypeNames;
 
 public class UIHoverSpawner : MonoBehaviour
 {
@@ -13,18 +11,12 @@ public class UIHoverSpawner : MonoBehaviour
     private GameObject currentTempUI;
 
     // HARD CODE
-    List<string> texts = new List<string>();
-    int cnt = 0;
     private TMP_Text text;
 
     private SkillStatData cachedSkillStats;
 
     void Start()
     {
-        texts.Add("ATK бу +14%\r\nArmor бу +0%\r\nRiposte Breaker");
-        texts.Add("ATK бу +0%\r\nArmor бу +10%\r\nGuarded Parry");
-        texts.Add("ATK бу +9%\r\nArmor бу +0%\r\nTwin Edge Parry");
-        texts.Add("ATK бу +0%\r\nArmor бу +7%\r\nSilent Deflect");
     }
 
     public GameObject GetUIObjectUnderMouse()
@@ -60,7 +52,23 @@ public class UIHoverSpawner : MonoBehaviour
                         text = currentTempUI.transform.Find("Text").GetComponent<TMP_Text>();
 
                     cachedSkillStats = obj.transform.Find("Button").GetComponent<AutoSelector>().skillStat;
-                    text.text = $"DEF бу +{cachedSkillStats.def}%\nCoolTime бх -{cachedSkillStats.cd}s\n{cachedSkillStats.name}";
+                    if (cachedSkillStats.type == SkillNodeType.DefenseUp)
+                    {
+                        text.text = $"{cachedSkillStats.name}\nDEF бу +{cachedSkillStats.def}%\nMoney {cachedSkillStats.money}$";
+                    }
+                    else if (cachedSkillStats.type == SkillNodeType.PowerUp)
+                    {
+                        text.text = $"{cachedSkillStats.name}\nATK бу +{cachedSkillStats.atk}%\nMoney {cachedSkillStats.money}$";
+                    }
+                    else if (cachedSkillStats.type == SkillNodeType.CoolDown)
+                    {
+                        text.text = $"{cachedSkillStats.name}\nCTM бх -{cachedSkillStats.cd}s\nMoney {cachedSkillStats.money}$";
+                    }
+                    else if (cachedSkillStats.type == SkillNodeType.Skill)
+                    {
+                        text.text = $"{cachedSkillStats.name}\n{cachedSkillStats.description}\nMoney {cachedSkillStats.money}$\nCost {cachedSkillStats.cost}";
+                    }
+
                     currentTempUI.transform.position = mousePos + new Vector2(0.0F, 110.0F);
                 }
                 else
@@ -79,8 +87,6 @@ public class UIHoverSpawner : MonoBehaviour
             if (currentTempUI != null)
             {
                 Destroy(currentTempUI);
-                text = null;
-                cnt = (cnt + 1) % texts.Count;
             }
         }
     }

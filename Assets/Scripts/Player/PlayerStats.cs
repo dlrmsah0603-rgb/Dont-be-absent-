@@ -20,7 +20,7 @@ public class PlayerStats : MonoBehaviour
     [Header("Gold Stats")]
     public int initialGold = 0;
     public int maxGold = 200;
-    private int currentGold;
+    public int currentGold;
     public float addGoldTime = 1.0f;
 
     [Header("Health Regen")]
