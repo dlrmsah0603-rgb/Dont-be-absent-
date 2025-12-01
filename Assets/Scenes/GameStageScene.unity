@@ -7136,7 +7136,7 @@ MonoBehaviour:
   hurtSound: {fileID: 8300000, guid: de612c3c528e2224c8ecf0d325e845d9, type: 3}
   maxHealth: 500
   knockbackForce: 5
-  initialGold: 100
+  initialGold: 150
   maxGold: 200
   currentGold: 0
   addGoldTime: 1
@@ -13051,7 +13051,7 @@ MonoBehaviour:
   - {fileID: 1808983919}
   - {fileID: 1762068003}
   - {fileID: 966169181}
-  gaugeBarCount: 10
+  gaugeBarCount: 0
 --- !u!4 &1258250007
 Transform:
   m_ObjectHideFlags: 0
