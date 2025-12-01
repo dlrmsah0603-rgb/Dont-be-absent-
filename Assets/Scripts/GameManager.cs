@@ -46,15 +46,14 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject); // 씬이 바껴도 파괴되지 않음!
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+
+        // 인스턴스 지정 및 유지
+        Instance = this;
 
         gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
 
@@ -65,6 +64,7 @@ public class GameManager : MonoBehaviour
         {
             skImages[i] = skObjects[i].GetComponent<Image>();
             playerSkillStat.currentSkills[i] = new SkillData();
+            playerSkillStat.currentSkills[i].type = SkillType.None;
         }
     }
 
