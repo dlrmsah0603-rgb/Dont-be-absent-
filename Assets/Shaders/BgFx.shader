@@ -68,7 +68,7 @@ Shader "Custom/BgFx"
                 half4 color2 = SAMPLE_TEXTURE2D(_newTex, sampler_newTex, uv) * _BaseColor;
                 half3 final = color1.rgb * color2.rgb * 0.6F;
 
-                return float4(final, 1.0F);
+                return float4(final, 0.7F);
             }
             ENDHLSL
         }

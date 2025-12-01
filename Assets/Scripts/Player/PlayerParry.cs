@@ -8,6 +8,8 @@ public class PlayerParry : MonoBehaviour
     public GameObject shieldObject;
     private bool canParry = true;
 
+    private float parryCooltime = 0.5F;
+
     void Start()
     {
         if (shieldObject != null)
@@ -49,7 +51,7 @@ public class PlayerParry : MonoBehaviour
         if (shieldObject != null) shieldObject.SetActive(false);
         Debug.Log("패링 비활성화!");
 
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(Mathf.Max(parryCooltime - GameManager.Instance.playerSkillStat.cd, 0.02F));
 
         canParry = true;
         playerMovement.enabled = true;

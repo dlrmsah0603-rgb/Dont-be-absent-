@@ -46,11 +46,14 @@ public class StrongEnemyAI : MonoBehaviour
     private Animator anim;
     private bool isEngaged = false;
     private bool isMoving = true;
+    private bool isStunned = false;
     private UnitStats currentTarget_Unit;
     private PlayerStats currentTarget_Player;
     private Coroutine attackPatternCoroutine;
 
     public bool boss = false;
+
+    private GaugeManager gaugeManger;
     #endregion
 
     // (Awake, Start, FixedUpdate는 기존과 동일)
@@ -59,6 +62,7 @@ public class StrongEnemyAI : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        gaugeManger = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
     }
 
     void Start()
@@ -97,7 +101,7 @@ public class StrongEnemyAI : MonoBehaviour
         }
 
         // 1. 이미 싸우고 있거나, 움직일 수 없으면
-        if (isEngaged || !isMoving)
+        if (isEngaged || !isMoving || isStunned)
         {
             return; // Update 종료 (새 타겟 안 찾음)
         }
@@ -176,7 +180,7 @@ public class StrongEnemyAI : MonoBehaviour
     // (새로 추가!) 교전 시작 함수 (중복 제거)
     void EngageTarget(GameObject target)
     {
-        Debug.Log(gameObject.name + "가 " + target.name + "와 '충돌/감지'하여 교전 시작!");
+        // Debug.Log(gameObject.name + "가 " + target.name + "와 '충돌/감지'하여 교전 시작!");
 
         isEngaged = true;
         isMoving = false;
@@ -239,6 +243,10 @@ public class StrongEnemyAI : MonoBehaviour
         // B. 패링 성공 시 (이펙트 + 데미지 무효)
         if (attackWasParried)
         {
+            // 패링성공시 게이지바 축적
+            gaugeManger.AddCount(1);
+
+            // 기존 코드
             StartCoroutine(ParrySuccessEffect(0.5f, 0f));// (0.5초 동안 멈춤)
 
             // ★ 2. (추가!) 카메라 쉐이크 호출
@@ -478,5 +486,23 @@ public class StrongEnemyAI : MonoBehaviour
         isEngaged = false;
         isMoving = true;
         if (anim != null) anim.SetBool("isWalking", true);
+    }
+
+
+    public void ApplyStunAndDamage(float time, int damage)
+    {
+        TakeDamage(damage);
+        StartCoroutine(StunRoutine(time));
+    }
+
+    IEnumerator StunRoutine(float time)
+    {
+        isStunned = true;
+
+        yield return new WaitForSeconds(time);
+
+        isStunned = false;
+
+        yield return null;
     }
 }

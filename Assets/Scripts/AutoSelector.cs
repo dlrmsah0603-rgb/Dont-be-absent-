@@ -29,6 +29,7 @@ public class AutoSelector : MonoBehaviour
             myImage = GetComponent<Image>();
 
         skillStat = stat;
-        myImage.material.SetTexture("_BaseMap", skillStat.sprite.texture);
+
+        MaterialInstanceUtility.BindMaterialInstanceTexture(ref myImage, ref myMaterial, "_BaseMap", skillStat.sprite.texture);
     }
 }
