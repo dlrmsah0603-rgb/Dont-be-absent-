@@ -130,7 +130,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -168,6 +168,11 @@ MonoBehaviour:
   - {fileID: 6944860696127845681, guid: e76802fbc47567d43ab8a65676467042, type: 3}
   - {fileID: -905518797943009294, guid: 63f32c29cec30fc4087b20a442c7e315, type: 3}
   - {fileID: 4390034178613506473, guid: 81858a5238ebb20479d4de323e178f42, type: 3}
+  skillStat:
+    name: 
+    sprite: {fileID: 0}
+    type: 0
+    weight: 0
 --- !u!114 &412228293117048902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,6 +201,9 @@ MonoBehaviour:
   nodeShaderInnerImage: {fileID: 0}
   lineShaderOuterImage: {fileID: 0}
   lineShaderInnerImage: {fileID: 0}
+  visitMode: 0
+  dir: {x: 0, y: 0, z: 0}
+  center: {x: 0, y: 0, z: 0}
 --- !u!1 &2024868144444553973
 GameObject:
   m_ObjectHideFlags: 0
