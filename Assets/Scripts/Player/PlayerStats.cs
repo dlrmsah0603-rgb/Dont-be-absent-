@@ -171,7 +171,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     // ★ 8. Die() 함수 수정 (핵심!)
-    void Die()
+    public void Die()
     {
         if (PlayerStats.Instance.IsDead) return; // (두 번 죽지 않도록)
 

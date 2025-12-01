@@ -140,7 +140,7 @@ public class UnitStats : MonoBehaviour
         while (true)
         {
             if (UnitStats.Instance == null) yield return null;
-            if (UnitStats.Instance.currentHealth <= UnitStats.Instance.maxHealth / 2.0f)
+            if (UnitStats.Instance.currentHealth <= UnitStats.Instance.maxHealth * (2.0f / 3.0f))
             {
                 EnemySpawner.Instance.data.spawnInterval -= 1.0f;
                 EnemySpawner.Instance.data.strongEnemySpawnInterval -= 5.0f;
@@ -328,7 +328,7 @@ public class UnitStats : MonoBehaviour
     {
         if (IsTower == true)
         {
-            if (gameObejct.layer == 8) //적
+            if (this.gameObject.layer == 8) //적
             {
                 Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
 
@@ -369,20 +369,19 @@ public class UnitStats : MonoBehaviour
                     }
                 }
             }
-            else
+            else if (gameObject.layer == 6) //아군
             {
-                if (this.gameObject.layer == 8)
-                {
-                    PlayerStats.Instance.AddGold(enemyKillBounus);
-                }
-
-                Destroy(gameObject);
+                PlayerStats.Instance.Die();
             }
         }
-
-        else if (gameObject.layer == 6) //아군
+        else
         {
-            PlayerStats.Instance.die();
+            if (this.gameObject.layer == 8)
+            {
+                PlayerStats.Instance.AddGold(enemyKillBounus);
+            }
+
+            Destroy(gameObject);
         }
     }
 
