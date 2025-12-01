@@ -73,7 +73,7 @@ public class BringerPatterns : MonoBehaviour
 
             do
             {
-                dice = Random.Range(1, 5);
+                dice = Random.Range(1, 4);
             }
            while (previousPattern == dice);
 

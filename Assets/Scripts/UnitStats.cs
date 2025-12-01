@@ -326,17 +326,19 @@ public class UnitStats : MonoBehaviour
 
     void Die()
     {
+        Destroy(gameObject);
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null)
+        {
+            Debug.Log("asd");
+            col.enabled = false;
+        }
+
         if (IsTower == true)
         {
-            if (this.gameObject.layer == 8) //적
+            if (gameObject.layer == 8) //적
             {
                 Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
-
-                Collider2D col = GetComponent<Collider2D>();
-                if (col != null)
-                {
-                    col.enabled = false;
-                }
 
                 // EnemySpawner의 싱글톤 인스턴스를 찾아서 SpawnBoss() 호출
                 if (IsBossSpawned == false)
@@ -383,6 +385,7 @@ public class UnitStats : MonoBehaviour
 
             Destroy(gameObject);
         }
+    
     }
 
     IEnumerator CrumbleRoutine()
