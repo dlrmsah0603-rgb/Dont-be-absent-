@@ -27,6 +27,7 @@ public class SkillTreeButtonEvent : MonoBehaviour
                 for (int i = 0; i < _nodeObjects.Length; i++)
                 {
                     _nodeObjects[i].SetActive(true);
+                    Time.timeScale = 0f;
                 }
             }
             else
@@ -34,6 +35,7 @@ public class SkillTreeButtonEvent : MonoBehaviour
                 for (int i = 0; i < _nodeObjects.Length; i++)
                 {
                     _nodeObjects[i].SetActive(false);
+                    Time.timeScale = 1f;
                 }
             }
         }

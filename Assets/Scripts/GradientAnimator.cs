@@ -54,7 +54,7 @@ public class GradientAnimator : MonoBehaviour
         }
         else if(proceed < 1.0F)
         {
-            currTime += Time.deltaTime;
+            currTime += Time.unscaledDeltaTime;
             proceed = currTime / maxTime;
 
             // 이게 왜 안되는진 모르겠네요..
