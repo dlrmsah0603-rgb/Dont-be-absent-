@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(AutoWalk))]
 public class UnitStats : MonoBehaviour
 {
-    // ★ 1. "Instance" 변수 (선샌니 요청!)
+    // ★ 1. "Instance" 변수
     public static UnitStats Instance { get; private set; }
 
     [Header("Stats")]
@@ -16,7 +16,7 @@ public class UnitStats : MonoBehaviour
     public int defence = 0;
     public int enemyKillBounus = 5;
 
-    // ★ 2. "사거리" 변수 (선샌니 요청!)
+    // ★ 2. "사거리" 변수
     // (이 범위 안에 있어야 "공격"을 합니다)
     public float attackRange = 1.5f;
 
