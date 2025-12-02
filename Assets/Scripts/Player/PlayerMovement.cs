@@ -57,10 +57,12 @@ public class PlayerMovement : MonoBehaviour
         else if (canMove && PlayerStats.Instance != null && !PlayerStats.Instance.IsDead)
         {
             moveInput = Input.GetAxisRaw("Horizontal");
+            anim.SetBool("isWalking", true);
         }
         else
         {
             moveInput = 0;
+            anim.SetBool("isWalking", false);
         }
     }
 
