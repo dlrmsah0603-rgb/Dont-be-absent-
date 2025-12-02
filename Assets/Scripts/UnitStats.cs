@@ -139,13 +139,34 @@ public class UnitStats : MonoBehaviour
     {
         while (true)
         {
-            if (UnitStats.Instance == null) yield return null;
+            // 1. UnitStats.Instance가 안전한지 확인
+            if (UnitStats.Instance == null)
+            {
+                yield return null;
+                continue; // 아래 코드 실행하지 않고 루프 처음으로 돌아감
+            }
+
+            // 2. 체력 조건 확인
             if (UnitStats.Instance.currentHealth <= UnitStats.Instance.maxHealth * (2.0f / 3.0f))
             {
-                EnemySpawner.Instance.data.spawnInterval -= 1.0f;
-                EnemySpawner.Instance.data.strongEnemySpawnInterval -= 5.0f;
+                // ★★★ 안전장치 추가! EnemySpawner와 data가 모두 있는지 확인 ★★★
+                if (EnemySpawner.Instance != null && EnemySpawner.Instance.data != null)
+                {
+                    Debug.Log("적 타워 체력 2/3 이하! 스폰 간격 단축!");
+                    EnemySpawner.Instance.data.spawnInterval -= 1.0f;
+                    EnemySpawner.Instance.data.strongEnemySpawnInterval -= 5.0f;
+                }
+                else
+                {
+                    // 만약 EnemySpawner나 data가 없으면 경고 로그를 띄워줍니다.
+                    //Debug.LogWarning("EnemySpawner.Instance 또는 EnemySpawner.Instance.data가 비어있습니다! 스폰 간격을 조절할 수 없습니다.");
+                }
+
+                // 조건을 한 번 만족했으므로 코루틴을 완전히 종료합니다.
                 yield break;
             }
+
+            // 매 프레임 대기
             yield return null;
         }
     }
@@ -326,11 +347,9 @@ public class UnitStats : MonoBehaviour
 
     void Die()
     {
-        Destroy(gameObject);
         Collider2D col = GetComponent<Collider2D>();
         if (col != null)
         {
-            Debug.Log("asd");
             col.enabled = false;
         }
 
@@ -390,7 +409,7 @@ public class UnitStats : MonoBehaviour
 
     IEnumerator CrumbleRoutine()
     {
-        anim.SetTrigger("die");
+        //anim.SetTrigger("die");
 
         Vector3 startPos = transform.position;
         // 목표 위치: 현재 위치에서 아래로 sinkDistance만큼 내려간 곳

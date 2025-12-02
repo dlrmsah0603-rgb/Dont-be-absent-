@@ -2216,8 +2216,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u2190"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bff39add8f55e4946bdc666606380613, type: 2}
+  m_sharedMaterial: {fileID: 7318505969996740807, guid: bff39add8f55e4946bdc666606380613, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2649,8 +2649,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd8997e326fe51f4192fffb50623fe4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  currentStageIndex: 1
+  currentStageNum: 1
   unlockedStage: 1
+  playerObject: {fileID: 0}
+  playerStats: {fileID: 0}
+  skObjects: []
 --- !u!4 &1303090795
 Transform:
   m_ObjectHideFlags: 0
