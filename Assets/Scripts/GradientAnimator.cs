@@ -73,6 +73,9 @@ public class GradientAnimator : MonoBehaviour
         if (nodeShaderOuterImage == null || nodeShaderInnerImage == null || lineShaderOuterImage == null || lineShaderInnerImage == null)
             return;
 
+        Debug.Log($"1. {skillStat == null}");
+        Debug.Log($"2. {GameManager.Instance.playerStats == null}");
+
         if (skillStat.money > GameManager.Instance.playerStats.currentGold)
             return;
 
