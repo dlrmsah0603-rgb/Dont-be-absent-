@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class AutoWalk : MonoBehaviour
 {
+    [Header("데이터 연결")]
+    public CharacterData myData;
+
     public float moveSpeed = 2f;
 
     private Rigidbody2D rb;
@@ -12,6 +15,8 @@ public class AutoWalk : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         FlipSprite(); // 처음 생성될 때 방향 설정
+
+        if (myData != null) moveSpeed = myData.moveSpeed;
     }
 
     // 물리 업데이트는 FixedUpdate에서 처리하는 것이 안정적입니다.

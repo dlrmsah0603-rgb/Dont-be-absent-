@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 758735260156072329}
   - component: {fileID: 6142091834795038809}
   - component: {fileID: 8103413011864844909}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6353634495130978609}
   - component: {fileID: 345287778020717307}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: HPBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175,7 +175,7 @@ GameObject:
   - component: {fileID: 7392944282707564325}
   - component: {fileID: 7820356966359481771}
   - component: {fileID: 4193133435604536312}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -251,7 +251,7 @@ GameObject:
   - component: {fileID: 8076108794806321691}
   - component: {fileID: 8552580474832982743}
   - component: {fileID: 849235082317192118}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -351,13 +351,13 @@ GameObject:
   m_Component:
   - component: {fileID: 3803608927417276291}
   - component: {fileID: 4056211206244363470}
+  - component: {fileID: 4969971809188334986}
   - component: {fileID: 1081665259007073470}
   - component: {fileID: 1489894875605595193}
-  - component: {fileID: 4969971809188334986}
   - component: {fileID: 4317659995380995867}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EvilWizardPrefab
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -423,8 +423,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1360588291
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: 4723107735738678597, guid: 7d5a4342fc597474ea04350f79ac92a1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -437,6 +437,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4969971809188334986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6346964949616009756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f1290b82ca8d0c4eb995b1a1c68e677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrongEnemyAI
+  ParryEFXObject: {fileID: 7333052435138734951}
+  parrySound: {fileID: 8300000, guid: dac1d16b95a6f094ba6fffbdc401c941, type: 3}
+  enemyType: 4
+  maxHealth: 8000
+  attackDamage: 400
+  defence: 0
+  moveSpeed: -0.5
+  strongEnemyKillBonus: 50
+  healthSlider: {fileID: 345287778020717307}
+  healthText: {fileID: 0}
+  attackRange: 5
+  alliedLayerMask:
+    serializedVersion: 2
+    m_Bits: 192
+  boss: 1
 --- !u!61 &1081665259007073470
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -510,31 +537,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &4969971809188334986
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6346964949616009756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f1290b82ca8d0c4eb995b1a1c68e677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StrongEnemyAI
-  ParryEFXObject: {fileID: 7333052435138734951}
-  parrySound: {fileID: 8300000, guid: dac1d16b95a6f094ba6fffbdc401c941, type: 3}
-  enemyType: 2
-  maxHealth: 8000
-  attackDamage: 400
-  defence: 0
-  moveSpeed: -0.5
-  healthSlider: {fileID: 345287778020717307}
-  healthText: {fileID: 0}
-  attackRange: 5
-  alliedLayerMask:
-    serializedVersion: 2
-    m_Bits: 192
 --- !u!95 &4317659995380995867
 Animator:
   serializedVersion: 7
@@ -568,7 +570,7 @@ GameObject:
   - component: {fileID: 3690077226111235510}
   - component: {fileID: 8393805286514794068}
   - component: {fileID: 965816899262165637}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ParryEFXObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -679,7 +681,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1226598894034404001}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}

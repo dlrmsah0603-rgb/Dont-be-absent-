@@ -500,10 +500,10 @@ GameObject:
   m_Component:
   - component: {fileID: 3657511832423863626}
   - component: {fileID: 7167189968848435556}
+  - component: {fileID: 8243276824374219494}
   - component: {fileID: 11634616804528917}
   - component: {fileID: 383779027635098153}
   - component: {fileID: 5521548206037052332}
-  - component: {fileID: 8243276824374219494}
   m_Layer: 8
   m_Name: BringerofDeathPrefab
   m_TagString: Enemy
@@ -572,8 +572,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1360588291
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: -750047184722822154, guid: b0b94e614c919a44daa47b9e6616f53b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -586,6 +586,33 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8243276824374219494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8903807935356460888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f1290b82ca8d0c4eb995b1a1c68e677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrongEnemyAI
+  ParryEFXObject: {fileID: 6523702015608628316}
+  parrySound: {fileID: 8300000, guid: dac1d16b95a6f094ba6fffbdc401c941, type: 3}
+  enemyType: 3
+  maxHealth: 10000
+  attackDamage: 300
+  defence: 0
+  moveSpeed: -0.5
+  strongEnemyKillBonus: 50
+  healthSlider: {fileID: 3182474398783345313}
+  healthText: {fileID: 0}
+  attackRange: 5
+  alliedLayerMask:
+    serializedVersion: 2
+    m_Bits: 192
+  boss: 1
 --- !u!95 &11634616804528917
 Animator:
   serializedVersion: 7
@@ -681,30 +708,3 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &8243276824374219494
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8903807935356460888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f1290b82ca8d0c4eb995b1a1c68e677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StrongEnemyAI
-  ParryEFXObject: {fileID: 6523702015608628316}
-  parrySound: {fileID: 8300000, guid: dac1d16b95a6f094ba6fffbdc401c941, type: 3}
-  enemyType: 3
-  maxHealth: 10000
-  attackDamage: 300
-  defence: 0
-  moveSpeed: -0.5
-  strongEnemyKillBonus: 50
-  healthSlider: {fileID: 3182474398783345313}
-  healthText: {fileID: 0}
-  attackRange: 5
-  alliedLayerMask:
-    serializedVersion: 2
-    m_Bits: 192
-  boss: 1

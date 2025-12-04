@@ -8,6 +8,8 @@ public class UnitStats : MonoBehaviour
 {
     // ★ 1. "Instance" 변수
     public static UnitStats Instance { get; private set; }
+    [Header("데이터 연결")]
+    public CharacterData myData;
 
     [Header("Stats")]
     public int maxHealth = 100;
@@ -53,6 +55,13 @@ public class UnitStats : MonoBehaviour
     // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
     {
+        if (myData != null)
+        {
+            int maxHealth = myData.maxHealth;
+            int attackDamage = myData.power;
+            float attackInterval = myData.attackSpeed;
+        }
+
         if (IsTower && gameObject.layer == 8)
         {
             if (Instance == null) { Instance = this; StartCoroutine(checkEnemyTower()); }

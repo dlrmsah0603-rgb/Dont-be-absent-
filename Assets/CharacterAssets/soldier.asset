@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b9548488bbe4eb49536393ff6aafb9, type: 3}
+  m_Name: soldier
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  id: soldier
+  displayName: SOLDIER
+  portrait: {fileID: 8174098430123861899, guid: 2daf0e6c9176c5946b65227412b9410c, type: 3}
+  maxHealth: 150
+  power: 20
+  attackSpeed: 1
+  moveSpeed: 2
+  description: 

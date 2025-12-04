@@ -9,6 +9,8 @@ public class PlayerStats : MonoBehaviour
 
     public AudioClip hurtSound;
 
+    public int gem = 1;
+
     [Header("Health Stats")]
     public int maxHealth = 1000;
     private int currentHealth;

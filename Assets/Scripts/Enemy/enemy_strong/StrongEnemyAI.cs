@@ -20,7 +20,8 @@ public class StrongEnemyAI : MonoBehaviour
         Werewolf,
         Gorgon,
         Bringer,
-        EvilWizard
+        EvilWizard,
+        Betrayer
     }
     [Header("Enemy Type Selection")]
     public EnemyType enemyType; // 여기서 몹 종류를 고르세요!
@@ -180,7 +181,7 @@ public class StrongEnemyAI : MonoBehaviour
     // (새로 추가!) 교전 시작 함수 (중복 제거)
     void EngageTarget(GameObject target)
     {
-        // Debug.Log(gameObject.name + "가 " + target.name + "와 '충돌/감지'하여 교전 시작!");
+        //Debug.Log(gameObject.name + "가 " + target.name + "와 '충돌/감지'하여 교전 시작!");
 
         isEngaged = true;
         isMoving = false;
@@ -245,14 +246,14 @@ public class StrongEnemyAI : MonoBehaviour
         {
             // 패링성공시 게이지바 축적
             gaugeManger.AddCount(1);
-
+            
             // 기존 코드
             StartCoroutine(ParrySuccessEffect(0.5f, 0f));// (0.5초 동안 멈춤)
 
             // ★ 2. (추가!) 카메라 쉐이크 호출
             if (CameraShake.Instance != null)
             {
-                CameraShake.Instance.Shake(0.01f, 0.05f);
+                CameraShake.Instance.Shake(0.05f, 0.05f);
             }
 
             return;
@@ -415,6 +416,14 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
+                case EnemyType.Betrayer: // ★ 추가!
+                    if (BetrayerPatterns.Instance != null)
+                    {
+                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
+                    }
+                    break;
                 default:
                     break;
             }
@@ -435,14 +444,13 @@ public class StrongEnemyAI : MonoBehaviour
         {
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
-
+            
             switch (enemyType)
             {
                 case EnemyType.Minotaurs:
+                    // (기존 코드)
                     if (MinotaursPatterns.Instance != null)
-                    {
                         yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
-                    }
                     break;
                 case EnemyType.Werewolf: // ★ 추가!
                     if (WerewolfPatterns.Instance != null)
@@ -463,16 +471,26 @@ public class StrongEnemyAI : MonoBehaviour
                 case EnemyType.Bringer: // ★ 추가!
                     if (BringerPatterns.Instance != null)
                     {
-                        Transform playerTR = currentTarget_Player.transform; // 현재 타겟인 플레이어
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
                         yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
                     }
                     break;
                 case EnemyType.EvilWizard: // ★ 추가!
                     if (EvilWizardPatterns.Instance != null)
                     {
-                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
-                        yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                    }
+                    break;
+                case EnemyType.Betrayer: // ★ 추가!
+                    if (BetrayerPatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
                 default:
