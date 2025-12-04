@@ -19,6 +19,7 @@ public class StrongEnemyAI : MonoBehaviour
         Minotaurs,
         Werewolf,
         Gorgon,
+        KingSkeleton,
         Bringer,
         EvilWizard,
         Betrayer
@@ -468,13 +469,21 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(GorgonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
+                case EnemyType.KingSkeleton: // ★ 추가!
+                    if (KingSkeletonPatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
+                        yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                    }
+                    break;
                 case EnemyType.Bringer: // ★ 추가!
                     if (BringerPatterns.Instance != null)
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
                         Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
-                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
+                        yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
                 case EnemyType.EvilWizard: // ★ 추가!
