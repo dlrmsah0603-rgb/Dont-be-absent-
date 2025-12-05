@@ -18,6 +18,7 @@ public class CharacterSelectionUI : MonoBehaviour
     public TMP_Text levelText;
 
     public TMP_Text gemText;       // <-- GEM UI TEXT
+    public TMP_Text gemCostText;
 
     public Button leftButton;
     public Button rightButton;
@@ -41,7 +42,7 @@ public class CharacterSelectionUI : MonoBehaviour
         for (int i = 0; i < levels.Length; i++)
             levels[i] = 1;
 
-        gems = GameManager.Instance.playerStats.gem;
+        gems = 1;// GameManager.Instance.playerStats.gem;
 
         // Button listeners
         leftButton.onClick.AddListener(PreviousCharacter);
@@ -62,6 +63,22 @@ public class CharacterSelectionUI : MonoBehaviour
         int level = levels[currentIndex];
 
         // ---- APPLY UPGRADE SCALING FORMULAS ----
+        upgradeCost = level;
+        switch (currentIndex)
+        {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            case 3:
+            case 4:
+            case 5:
+                upgradeCost += 2;
+                break;
+            default:
+                break;
+        }
+
         int health = Mathf.RoundToInt(data.maxHealth * (1f + 0.10f * (level - 1)));
         int power = data.power + (2 * (level - 1));
         float attackSpeed = data.attackSpeed - (0.1f * (level - 1));
@@ -71,6 +88,7 @@ public class CharacterSelectionUI : MonoBehaviour
         portraitImage.sprite = data.portrait;
         nameText.text = data.displayName;
 
+        gemCostText.text = "비용: " + upgradeCost;
         healthText.text = health.ToString();
         powerText.text = power.ToString();
         attackSpeedText.text = attackSpeed.ToString("0.00");
@@ -103,6 +121,8 @@ public class CharacterSelectionUI : MonoBehaviour
     {
         if (gemText != null)
             gemText.text = "Gems: " + gems;
+        if (gemCostText != null)
+            gemCostText.text = "비용: " + upgradeCost;
     }
 
     public void NextCharacter()

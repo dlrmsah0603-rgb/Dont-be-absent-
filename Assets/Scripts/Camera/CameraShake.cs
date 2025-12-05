@@ -26,9 +26,10 @@ public class CameraShake : MonoBehaviour
     {
         StartCoroutine(DoShake(duration, magnitude, zoomAmount));
     }
+
     IEnumerator DoShake(float duration, float magnitude, float zoomAmount)
     {
-        float elapsed = 0.0f; Debug.Log("카메라 쉐이크 코루틴안까지는 들어옴");
+        float elapsed = 0.0f;
         originalPos = transform.localPosition;
 
         // ★ 1. (수정) 줌 값을 "미리" 설정 (예: 줌인 기준)

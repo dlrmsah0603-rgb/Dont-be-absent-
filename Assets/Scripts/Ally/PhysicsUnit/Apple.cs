@@ -35,7 +35,7 @@ public class Apple : MonoBehaviour
 
     void Explode()
     {
-        Debug.Log("사과 폭발!");
+        //Debug.Log("사과 폭발!");
 
         // (선택) 폭발 이펙트 생성
         if (explosionEffect != null)

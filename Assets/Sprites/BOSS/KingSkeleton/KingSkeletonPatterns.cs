@@ -8,8 +8,8 @@ public class KingSkeletonPatterns : MonoBehaviour
     [Header("Prefabs & Points")]
     [Tooltip("발사할 화살 프리팹")]
     public GameObject arrowPrefab;
-    [Tooltip("활을 쏠 때 화살이 생성될 위치 (활 시위 부근)")]
-    public Transform bowFirePoint;
+    
+    private Transform bowFirePoint;
 
     [Header("Melee Settings")]
     [Tooltip("근접 공격 발동 가능한 최대 사거리")]
@@ -35,10 +35,16 @@ public class KingSkeletonPatterns : MonoBehaviour
     // ==================================================================================
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform targetTR)
     {
+        bowFirePoint = bossTR;
+
         // 타겟이 없으면 패턴 중단
         if (targetTR == null) yield break;
 
-        int patternSelect = Random.Range(0, 3);
+        int patternSelect;
+        do
+        {
+            patternSelect = Random.Range(0, 3);
+        } while (patternSelect == 0 && !IsTargetInMeleeRange(bossTR, targetTR));
 
         switch (patternSelect)
         {
@@ -64,46 +70,30 @@ public class KingSkeletonPatterns : MonoBehaviour
     // --- 패턴 A: 왕의 검술 (조건부 근접 3단 콤보) ---
     IEnumerator Pattern_RoyalBladework(Animator anim, Transform bossTR, Transform targetTR)
     {
-        FaceTarget(bossTR, targetTR);
+        // 사거리 내에 있으면 화려한 3단 검술 콤보
+        // 1. 횡베기
+        anim.SetTrigger(animAttack1);
+        yield return new WaitForSeconds(1.2f); // 애니메이션 길이에 맞춰 조절
 
-        // ★ 근접 사거리 체크 ★
-        if (IsTargetInMeleeRange(bossTR, targetTR))
-        {
-            // 사거리 내에 있으면 화려한 3단 검술 콤보
-            // 1. 횡베기
-            anim.SetTrigger(animAttack1);
-            yield return new WaitForSeconds(0.8f); // 애니메이션 길이에 맞춰 조절
+        // 2. 찌르기
+        anim.SetTrigger(animAttack2);
+        yield return new WaitForSeconds(1.0f);
 
-            // 콤보 중에도 타겟 방향 계속 바라보기
-            FaceTarget(bossTR, targetTR);
-
-            // 2. 찌르기
-            anim.SetTrigger(animAttack2);
-            yield return new WaitForSeconds(0.8f);
-
-            FaceTarget(bossTR, targetTR);
-
-            // 3. 올려치기 마무리
-            anim.SetTrigger(animAttack3);
-            yield return new WaitForSeconds(1.0f);
-        }
-        else
-        {
-            // 사거리 밖이면 아쉬운대로 서서 활 한발 발사
-            yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 0.5f));
-        }
+        // 3. 올려치기 마무리
+        anim.SetTrigger(animAttack3);
+        yield return new WaitForSeconds(1.2f);
     }
 
     // --- 패턴 B: 궁수의 저격 (원거리 집중) ---
     IEnumerator Pattern_ArchersSnipe(Animator anim, Transform bossTR, Transform targetTR)
     {
         // 1. 서서 쏴 (Shot1)
-        yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 0.5f));
+        yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 1.2f));
 
         yield return new WaitForSeconds(0.5f); // 사격 간 딜레이
 
         // 2. 무릎 쏴 (Shot2) - 좀 더 신중한 사격 느낌
-        yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot2, 0.7f));
+        yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot2, 1.2f));
 
         yield return new WaitForSeconds(0.5f);
     }
@@ -112,23 +102,21 @@ public class KingSkeletonPatterns : MonoBehaviour
     IEnumerator Pattern_KingsAdvance(Animator anim, Transform bossTR, Transform targetTR)
     {
         // 1. 먼저 안정적인 무릎 쏴(Shot2)로 견제
-        yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot2, 0.7f));
+        yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot2, 1.2f));
 
         yield return new WaitForSeconds(1.0f); // 다음 행동 전 대기
-
-        FaceTarget(bossTR, targetTR);
 
         // 2. 상황 판단: 적이 그새 가까워졌는가?
         if (IsTargetInMeleeRange(bossTR, targetTR))
         {
             // 가까워졌으면 강력한 올려치기(Attack3)로 응징
             anim.SetTrigger(animAttack3);
-            yield return new WaitForSeconds(1.0f);
+            yield return new WaitForSeconds(1.2f);
         }
         else
         {
             // 여전히 멀다면 서서 쏴(Shot1)로 추가 견제
-            yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 0.5f));
+            yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 1.2f));
         }
     }
 
@@ -146,10 +134,10 @@ public class KingSkeletonPatterns : MonoBehaviour
         return distance <= meleeRange;
     }
 
+    Vector3 point;
     // 원거리 공격 수행 코루틴 (애니메이션 재생 -> 대기 -> 화살 발사)
     IEnumerator PerformRangedAttack(Animator anim, Transform bossTR, Transform targetTR, string triggerName, float fireDelay)
     {
-        FaceTarget(bossTR, targetTR);
         anim.SetTrigger(triggerName);
 
         // 애니메이션에서 활 시위를 놓고 화살이 나가는 순간까지 대기
@@ -159,7 +147,8 @@ public class KingSkeletonPatterns : MonoBehaviour
         if (targetTR != null)
         {
             // 타겟 방향 계산
-            Vector2 direction = (targetTR.position - bowFirePoint.position).normalized;
+            point = bowFirePoint.position + new Vector3(-1.0f, 2.0f, 0f);Debug.Log(bowFirePoint.position.x.ToString() + " " + bowFirePoint.position.y);
+            Vector2 direction = (targetTR.position - point).normalized;
             FireArrow(bossTR.GetComponent<StrongEnemyAI>(), direction);
         }
 
@@ -172,24 +161,12 @@ public class KingSkeletonPatterns : MonoBehaviour
     {
         if (arrowPrefab == null || bowFirePoint == null) return;
 
-        GameObject arrowObj = Instantiate(arrowPrefab, bowFirePoint.position, Quaternion.identity);
+        GameObject arrowObj = Instantiate(arrowPrefab, point, Quaternion.identity);
         ArrowProjectile arrowScript = arrowObj.GetComponent<ArrowProjectile>();
 
         if (arrowScript != null && bossAI != null)
         {
             arrowScript.Initialize(bossAI, direction);
         }
-    }
-
-    // 타겟 방향 바라보기 함수
-    private void FaceTarget(Transform bossTR, Transform targetTR)
-    {
-        if (targetTR == null) return;
-        // 타겟이 오른쪽에 있으면
-        if (targetTR.position.x > bossTR.position.x)
-            bossTR.localScale = new Vector3(Mathf.Abs(bossTR.localScale.x), bossTR.localScale.y, bossTR.localScale.z);
-        // 타겟이 왼쪽에 있으면 (X 스케일 반전)
-        else
-            bossTR.localScale = new Vector3(-Mathf.Abs(bossTR.localScale.x), bossTR.localScale.y, bossTR.localScale.z);
     }
 }

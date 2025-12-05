@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4852873807535105412}
   - component: {fileID: 8760574151528965153}
   - component: {fileID: 9223148360217182127}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: KingSkeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118,7 +118,7 @@ MonoBehaviour:
   strongEnemyKillBonus: 50
   healthSlider: {fileID: 6328289346124586950}
   healthText: {fileID: 0}
-  attackRange: 4
+  attackRange: 6
   alliedLayerMask:
     serializedVersion: 2
     m_Bits: 192

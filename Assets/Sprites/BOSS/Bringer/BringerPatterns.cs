@@ -32,7 +32,7 @@ public class BringerPatterns : MonoBehaviour
 
     public IEnumerator Patterns(Animator anim, Transform bossTransform, Transform playerTransform)
     {
-        anim.SetTrigger(tauntTrigger);
+        anim.SetTrigger(tauntTrigger); Debug.Log("123");
         yield return new WaitForSeconds(0.5f);
 
         while (true)

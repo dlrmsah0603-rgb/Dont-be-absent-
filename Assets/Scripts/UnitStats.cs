@@ -132,7 +132,7 @@ public class UnitStats : MonoBehaviour
         // 5. 타겟을 찾았으면 교전 시작!
         if (bestTarget != null)
         {
-            Debug.Log(gameObject.name + "가 " + bestTarget.name + "를 발견! 교전 시작!");
+            //Debug.Log(gameObject.name + "가 " + bestTarget.name + "를 발견! 교전 시작!");
 
             currentTargetObject = bestTarget;
             isEngaged = true;
@@ -287,7 +287,7 @@ public class UnitStats : MonoBehaviour
             // ★ 1. (중요!) 타겟이 "어그로 범위" 밖으로 나갔는지 검사
             if (distance > attackRange)
             {
-                Debug.Log(currentTargetObject.name + "가 어그로 범위 밖으로 벗어남! 교전 중지!");
+                //Debug.Log(currentTargetObject.name + "가 어그로 범위 밖으로 벗어남! 교전 중지!");
                 break; // while 루프 탈출
             }
 
@@ -364,6 +364,7 @@ public class UnitStats : MonoBehaviour
 
         if (IsTower == true)
         {
+            if (IsGameCleared || IsBossSpawned) return;
             if (gameObject.layer == 8) //적
             {
                 Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");

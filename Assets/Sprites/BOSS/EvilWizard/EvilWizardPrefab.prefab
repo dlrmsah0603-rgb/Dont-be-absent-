@@ -451,7 +451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StrongEnemyAI
   ParryEFXObject: {fileID: 7333052435138734951}
   parrySound: {fileID: 8300000, guid: dac1d16b95a6f094ba6fffbdc401c941, type: 3}
-  enemyType: 4
+  enemyType: 5
   maxHealth: 8000
   attackDamage: 400
   defence: 0

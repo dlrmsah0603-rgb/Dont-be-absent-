@@ -25,6 +25,7 @@ public class PauseManager : MonoBehaviour
     void Update()
     {
         if (UnitStats.Instance.IsGameCleared == true) return;
+        if (isPaused) Time.timeScale = 0f;
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {

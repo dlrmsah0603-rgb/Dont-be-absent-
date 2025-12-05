@@ -805,11 +805,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4427654866828510891, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4427654866828510891, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_Name
@@ -817,7 +817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6786114304044672446, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6431,11 +6431,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4427654866828510891, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4427654866828510891, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_Name
@@ -6443,7 +6443,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6786114304044672446, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6774,13 +6774,29 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 547362106}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9251f539a54b43645bab6609ad971b20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   stageConfigs:
-  - stageName: test
+  - stageName: Stage 1
+    spawnInterval: 7
+    enemies:
+    - enemyName: Skeleton
+      enemyPrefab: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
+      spawnWeight: 3
+    - enemyName: Mushroom
+      enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
+      spawnWeight: 0
+    - enemyName: FlyingEye
+      enemyPrefab: {fileID: 598810572025022438, guid: 7e1181f6016c1224fa54f8f7db7c1301, type: 3}
+      spawnWeight: 0
+    strongEnemyPrefabs:
+    - {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
+    strongEnemySpawnInterval: 45
+    bossPrefab: {fileID: 982534378734794805, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
+  - stageName: Stage 2
     spawnInterval: 7
     enemies:
     - enemyName: Skeleton
@@ -6789,9 +6805,59 @@ MonoBehaviour:
     - enemyName: Mushroom
       enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
       spawnWeight: 1
+    strongEnemyPrefabs:
+    - {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
+    - {fileID: 8039964233948161679, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
+    strongEnemySpawnInterval: 45
+    bossPrefab: {fileID: 6346964949616009756, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
+  - stageName: Stage 3
+    spawnInterval: 7
+    enemies:
+    - enemyName: Skeleton
+      enemyPrefab: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
+      spawnWeight: 5
+    - enemyName: Mushroom
+      enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
+      spawnWeight: 3
     - enemyName: FlyingEye
       enemyPrefab: {fileID: 598810572025022438, guid: 7e1181f6016c1224fa54f8f7db7c1301, type: 3}
       spawnWeight: 1
+    strongEnemyPrefabs:
+    - {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
+    - {fileID: 8039964233948161679, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
+    - {fileID: 1156781688994369979, guid: d88aa3e0822b0eb48a1cc541eee2ab92, type: 3}
+    strongEnemySpawnInterval: 45
+    bossPrefab: {fileID: 8903807935356460888, guid: c015fa7f294c0d041ba52bd05cf396b5, type: 3}
+  - stageName: Stage 4
+    spawnInterval: 7
+    enemies:
+    - enemyName: Skeleton
+      enemyPrefab: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
+      spawnWeight: 2
+    - enemyName: Mushroom
+      enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
+      spawnWeight: 2
+    - enemyName: FlyingEye
+      enemyPrefab: {fileID: 598810572025022438, guid: 7e1181f6016c1224fa54f8f7db7c1301, type: 3}
+      spawnWeight: 2
+    strongEnemyPrefabs:
+    - {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
+    - {fileID: 8039964233948161679, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
+    - {fileID: 1156781688994369979, guid: d88aa3e0822b0eb48a1cc541eee2ab92, type: 3}
+    strongEnemySpawnInterval: 45
+    bossPrefab: {fileID: 8764060636355053170, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+  - stageName: Stage 5
+    spawnInterval: 7
+    enemies:
+    - enemyName: Skeleton
+      enemyPrefab: {fileID: 4812541923565380176, guid: e499cf28cd58b9e4d8f6e6d570125ee7, type: 3}
+      spawnWeight: 1
+    - enemyName: Mushroom
+      enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
+      spawnWeight: 3
+    - enemyName: FlyingEye
+      enemyPrefab: {fileID: 598810572025022438, guid: 7e1181f6016c1224fa54f8f7db7c1301, type: 3}
+      spawnWeight: 2
     strongEnemyPrefabs:
     - {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
     - {fileID: 8039964233948161679, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
@@ -6807,6 +6873,8 @@ MonoBehaviour:
     strongEnemyPrefabs: []
     strongEnemySpawnInterval: 0
     bossPrefab: {fileID: 0}
+  changeStage: 0
+  stageNum: 0
 --- !u!1 &547618273
 GameObject:
   m_ObjectHideFlags: 0
@@ -7300,11 +7368,11 @@ GameObject:
   m_Component:
   - component: {fileID: 605279671}
   - component: {fileID: 605279670}
+  - component: {fileID: 605279677}
   - component: {fileID: 605279679}
   - component: {fileID: 605279673}
   - component: {fileID: 605279672}
   - component: {fileID: 605279675}
-  - component: {fileID: 605279677}
   - component: {fileID: 605279678}
   - component: {fileID: 605279681}
   - component: {fileID: 605279680}
@@ -16085,10 +16153,10 @@ GameObject:
   - component: {fileID: 1578058383}
   - component: {fileID: 1578058387}
   - component: {fileID: 1578058386}
+  - component: {fileID: 1578058390}
   - component: {fileID: 1578058385}
   - component: {fileID: 1578058389}
   - component: {fileID: 1578058388}
-  - component: {fileID: 1578058390}
   m_Layer: 0
   m_Name: StrongEnemyPatternManager
   m_TagString: Untagged
@@ -16246,8 +16314,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KingSkeletonPatterns
   arrowPrefab: {fileID: 3105284050082693332, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-  bowFirePoint: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-  meleeRange: 2
+  meleeRange: 2.5
   animAttack1: doAttack1
   animAttack2: doAttack2
   animAttack3: doAttack3
@@ -18721,7 +18788,6 @@ GameObject:
   - component: {fileID: 1799511364}
   - component: {fileID: 1799511363}
   - component: {fileID: 1799511362}
-  - component: {fileID: 1799511365}
   m_Layer: 5
   m_Name: TimerCanvas
   m_TagString: Untagged
@@ -18812,27 +18878,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &1799511365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1799511360}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a09e3e5e34ea29d44ae2e2341e90fea9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BringerPatterns
-  spellPrefab: {fileID: 0}
-  summonPrefabs: []
-  meleeRange: 2.5
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  tauntTrigger: doTaunt
-  meleeTrigger: doMelee
-  castTrigger: doCast
 --- !u!1 &1807875876
 GameObject:
   m_ObjectHideFlags: 0
@@ -21244,128 +21289,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1001 &3241541707766221159
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 982534378734794805, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_Name
-      value: KingSkeleton
-      objectReference: {fileID: 0}
-    - target: {fileID: 1614411650278670613, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1614411650278670613, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.29
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2198358471801015847, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9dff412e4978eac458d42323efd75cc3, type: 3}
---- !u!1001 &8665567665207589844
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3105284050082693332, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_Name
-      value: Arrow
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.33
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.13
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8199560689799345527, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c2dfede93a3e54347a48379958c0ddf4, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -21389,5 +21312,3 @@ SceneRoots:
   - {fileID: 109315816}
   - {fileID: 66014049}
   - {fileID: 1258250007}
-  - {fileID: 3241541707766221159}
-  - {fileID: 8665567665207589844}
