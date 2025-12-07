@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1b9548488bbe4eb49536393ff6aafb9, type: 3}
   m_Name: healer
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  id: healer
+  id: 6
   displayName: HEALER
   portrait: {fileID: -8958617834977694253, guid: dcf674bc8c210b547967affe654cd360, type: 3}
   maxHealth: 50

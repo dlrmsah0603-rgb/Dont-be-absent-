@@ -2,6 +2,7 @@ using System.Collections;
 using System.Runtime;
 using Unity.Mathematics;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class SkillData
@@ -37,6 +38,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private GameObject playerObject;
     public PlayerStats playerStats;
+    [HideInInspector]
+    public int gem;
+
+    public TMP_Text gemText;
 
     [SerializeField]
     private GameObject[] skObjects;
@@ -51,9 +56,11 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         // 인스턴스 지정 및 유지
         Instance = this;
+
+        currentStageIndex = MoveScene.currentStage;
+        unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
 
         gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
 
@@ -70,9 +77,19 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        playerSkillStat.atk = 0.0F;
-        playerSkillStat.def = 0.0F;
-        playerSkillStat.cd = 0.0F;
+        PlayerStat stat = null;
+        if (ProgramStarter.Instance != null)
+        {
+            stat = ProgramStarter.Instance.GetPlayerStatData();
+            gem = ProgramStarter.Instance.GetGemData(); gem = 2;
+            gemText.text = "Gems: " + gem;
+        }
+        if (stat != null)
+        {
+            playerSkillStat.atk = stat.attack;
+            playerSkillStat.def = stat.defence;
+            playerSkillStat.cd = stat.cooltime;
+        }
     }
 
     private void Update()

@@ -55,13 +55,6 @@ public class UnitStats : MonoBehaviour
     // ★ 5. "Instance"를 제대로 설정하는 "Awake" 함수!
     void Awake()
     {
-        if (myData != null)
-        {
-            int maxHealth = myData.maxHealth;
-            int attackDamage = myData.power;
-            float attackInterval = myData.attackSpeed;
-        }
-
         if (IsTower && gameObject.layer == 8)
         {
             if (Instance == null) { Instance = this; StartCoroutine(checkEnemyTower()); }
@@ -79,6 +72,26 @@ public class UnitStats : MonoBehaviour
             gameClearPanelCanvasGroup.alpha = 0;
             gameClearPanelCanvasGroup.interactable = false;
             gameClearPanelCanvasGroup.blocksRaycasts = false;
+        }
+
+        int level = 1;
+        Units units = ProgramStarter.Instance.GetUnitsData();
+        for (int i = 0; i < units.units.Count; i++)
+        {
+            for (int j = 0; j < units.units.Count; j++)
+            {
+                if (myData != null && myData.id == units.units[j].id)
+                {
+                    level = units.units[j].level;
+                    break;
+                }
+            }
+        }
+        if (myData != null)
+        {
+            maxHealth = Mathf.RoundToInt(myData.maxHealth * (1f + 0.20f * (level - 1)));
+            attackDamage = myData.power + (5 * (level - 1));
+            attackInterval = myData.attackSpeed - (0.075f * (level - 1));
         }
 
         currentHealth = maxHealth;
@@ -254,10 +267,9 @@ public class UnitStats : MonoBehaviour
         currentTargetObject = target;
         isEngaged = true;
         autoWalkScript.StopMoving();
+        if (anim != null) anim.SetBool("isWalking", false);
         attackCoroutine = StartCoroutine(AttackRoutine());
         if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
-
-        if (anim != null) anim.SetBool("isWalking", false);
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -451,6 +463,11 @@ public class UnitStats : MonoBehaviour
     public IEnumerator FadeInGameClearPanel()
     {
         if (gameClearPanelCanvasGroup.interactable == true) yield break;
+
+        if (GameManager.Instance.currentStageIndex == GameManager.Instance.unlockedStage)
+        {
+            ProgramStarter.Instance.SaveUnlockedStageData(ProgramStarter.Instance.GetUnlockedStageData() + 1);
+        }
         gameClearPanelCanvasGroup.interactable = true;
         gameClearPanelCanvasGroup.blocksRaycasts = true;
         float fadeDuration = 1.5f;

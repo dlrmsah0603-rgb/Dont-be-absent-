@@ -53,7 +53,7 @@ public class EnemySpawner : MonoBehaviour
         int stageIndex = 0;
         if (GameManager.Instance != null)
         {
-            stageIndex = GameManager.Instance.currentStageIndex - 1;
+            stageIndex = MoveScene.currentStage - 1;
         }
 
         if (changeStage)

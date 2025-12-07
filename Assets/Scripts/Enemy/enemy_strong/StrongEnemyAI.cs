@@ -96,7 +96,7 @@ public class StrongEnemyAI : MonoBehaviour
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
-        if (UnitStats.Instance.IsGameCleared == true || (UnitStats.Instance.IsBossSpawned == true && boss == false))
+        if (UnitStats.Instance.IsGameCleared == true)
         {
             Destroy(gameObject); //StartCoroutine(Die()); // ★ 사망 처리 시작
             return; // 게임 끝났으니 타겟 찾기 로직 무시

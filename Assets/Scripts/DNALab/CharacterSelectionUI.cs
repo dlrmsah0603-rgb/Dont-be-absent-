@@ -38,11 +38,14 @@ public class CharacterSelectionUI : MonoBehaviour
     void Awake()
     {
         // Initialize levels
+        Units units = ProgramStarter.Instance.GetUnitsData();
         levels = new int[database.characters.Count];
         for (int i = 0; i < levels.Length; i++)
-            levels[i] = 1;
+            for (int j = 0; j < levels.Length; j++)
+                if (i + 1 == units.units[j].id)
+                    levels[i] = units.units[j].level;
 
-        gems = 1;// GameManager.Instance.playerStats.gem;
+        gems = ProgramStarter.Instance.GetGemData();
 
         // Button listeners
         leftButton.onClick.AddListener(PreviousCharacter);
@@ -79,10 +82,10 @@ public class CharacterSelectionUI : MonoBehaviour
                 break;
         }
 
-        int health = Mathf.RoundToInt(data.maxHealth * (1f + 0.10f * (level - 1)));
-        int power = data.power + (2 * (level - 1));
-        float attackSpeed = data.attackSpeed - (0.1f * (level - 1));
-        float moveSpeed = data.moveSpeed + (0.1f * (level - 1));
+        int health = Mathf.RoundToInt(data.maxHealth * (1f + 0.20f * (level - 1)));
+        int power = data.power + (5 * (level - 1));
+        float attackSpeed = data.attackSpeed - (0.075f * (level - 1));
+        float moveSpeed = data.moveSpeed + (0.25f * (level - 1));
 
         // ---- UPDATE UI ----
         portraitImage.sprite = data.portrait;
@@ -110,10 +113,15 @@ public class CharacterSelectionUI : MonoBehaviour
 
         // Spend gems
         gems -= upgradeCost;
+        ProgramStarter.Instance.SaveGemData(gems);
         UpdateGemUI();
 
         // Apply upgrade
-        levels[currentIndex]++;
+        Units units = ProgramStarter.Instance.GetUnitsData();
+        for (int i = 0; i < levels.Length; i++)
+            if (currentIndex + 1 == units.units[i].id)
+                units.units[i].level = ++levels[currentIndex];
+        ProgramStarter.Instance.SaveUnitsData(units);
         ShowCharacter(currentIndex);
     }
 

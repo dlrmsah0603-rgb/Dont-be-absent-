@@ -11,6 +11,7 @@ public class MoveScene : MonoBehaviour
     private Coroutine warningCoroutine;
 
     public int stageNum = 0;
+    public static int currentStage = 0;
 
     public enum scene { 
         MainMenuScene,
@@ -44,9 +45,15 @@ public class MoveScene : MonoBehaviour
 
         else if (destination == scene.GameStageScene)
         {
-            if (stageNum <= GameManager.Instance.unlockedStage)
+            if (PlayerPrefs.HasKey("UnlockedStage") && stageNum <= ProgramStarter.Instance.GetUnlockedStageData())
             {
                 destinationScene = "GameStageScene";
+                currentStage = stageNum;
+            }
+            else if (!PlayerPrefs.HasKey("UnlockedStage"))
+            {
+                TriggerWarning("저장 정보가 없습니다.");
+                return;
             }
             else
             {

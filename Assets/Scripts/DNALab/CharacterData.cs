@@ -4,7 +4,7 @@ using UnityEngine;
 public class CharacterData : ScriptableObject
 {
     [Header("ID & Name")]
-    public string id;              
+    public int id;              
     public string displayName;      
 
     [Header("Visuals")]

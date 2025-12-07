@@ -16,7 +16,17 @@ public class AutoWalk : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         FlipSprite(); // 처음 생성될 때 방향 설정
 
-        if (myData != null) moveSpeed = myData.moveSpeed;
+        int level = 1;
+        Units units = ProgramStarter.Instance.GetUnitsData();
+        for (int i = 0; i < units.units.Count; i++) {
+            for (int j = 0; j < units.units.Count; j++) { 
+                if (myData != null && myData.id == units.units[j].id) {
+                    level = units.units[j].level;
+                    break;
+                }
+            }
+        }
+        if (myData != null) moveSpeed = myData.moveSpeed + (0.25f * (level - 1));
     }
 
     // 물리 업데이트는 FixedUpdate에서 처리하는 것이 안정적입니다.
