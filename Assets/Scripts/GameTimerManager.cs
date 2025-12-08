@@ -52,8 +52,8 @@ public class GameTimerManager : MonoBehaviour
         {
             if (CurrentTime >= 90.0f)
             {
-                EnemySpawner.Instance.data.spawnInterval -= 1.0f;
-                EnemySpawner.Instance.data.strongEnemySpawnInterval -= 5.0f;
+                EnemySpawner.Instance.data.spawnInterval -= 2.0f;
+                EnemySpawner.Instance.data.strongEnemySpawnInterval -= 10.0f;
                 yield break;
             }
             yield return null;

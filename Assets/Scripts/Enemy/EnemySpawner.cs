@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -17,6 +19,7 @@ public class EnemySpawner : MonoBehaviour
     public class StageData
     {
         public string stageName;
+        public Sprite BGImage;
         public float spawnInterval;
         public List<EnemyEntry> enemies; // 일반 적 목록 (가중치 적용)
 
@@ -38,6 +41,7 @@ public class EnemySpawner : MonoBehaviour
     private GameObject currentBoss;
     [HideInInspector]
     public StageData data;
+    public Image BG;
 
     public bool changeStage = false;
     public int stageNum = 0;
@@ -50,7 +54,7 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
-        int stageIndex = 0;
+        int stageIndex = 1;
         if (GameManager.Instance != null)
         {
             stageIndex = MoveScene.currentStage - 1;
@@ -62,6 +66,8 @@ public class EnemySpawner : MonoBehaviour
         if (stageConfigs != null && stageIndex >= 0 && stageIndex < stageConfigs.Count)
         {
             data = stageConfigs[stageIndex];
+
+            BG.sprite = data.BGImage;
 
             currentEnemies = data.enemies;
             currentStrongEnemies = data.strongEnemyPrefabs; // 강화 적 리스트 저장

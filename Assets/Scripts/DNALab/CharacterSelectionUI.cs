@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class CharacterSelectionUI : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class CharacterSelectionUI : MonoBehaviour
 
     public TMP_Text gemText;       // <-- GEM UI TEXT
     public TMP_Text gemCostText;
+
+    public TMP_Text warningText;
 
     public Button leftButton;
     public Button rightButton;
@@ -44,6 +47,8 @@ public class CharacterSelectionUI : MonoBehaviour
             for (int j = 0; j < levels.Length; j++)
                 if (i + 1 == units.units[j].id)
                     levels[i] = units.units[j].level;
+
+        warningText.text = "";
 
         gems = ProgramStarter.Instance.GetGemData();
 
@@ -100,6 +105,7 @@ public class CharacterSelectionUI : MonoBehaviour
         levelText.text = "level  " + level;
     }
 
+    private Coroutine warningCoroutine;
     void UpgradeCurrentCharacter()
     {
         // -------------------------------
@@ -108,6 +114,12 @@ public class CharacterSelectionUI : MonoBehaviour
         int level = levels[currentIndex];
         if (gems < upgradeCost || level >= 5)
         {
+            if (warningText == null) return;
+            if (warningCoroutine != null)
+            {
+                StopCoroutine(warningCoroutine);
+            }
+            warningCoroutine = StartCoroutine(ShowWarningText("젬이 부족합니다."));
             Debug.Log("Not enough gems to upgrade!");
             return; // stop upgrade
         }
@@ -132,6 +144,30 @@ public class CharacterSelectionUI : MonoBehaviour
             gemText.text = "Gems: " + gems;
         if (gemCostText != null)
             gemCostText.text = "비용: " + upgradeCost;
+    }
+
+    IEnumerator ShowWarningText(string message)
+    {
+        warningText.gameObject.SetActive(true);
+        warningText.text = message;
+        warningText.color = new Color(warningText.color.r, warningText.color.g, warningText.color.b, 1);
+
+        yield return new WaitForSeconds(1.0f);
+
+        float fadeDuration = 0.5f;
+        float timer = 0;
+        Color startColor = warningText.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(1, 0, timer / fadeDuration);
+            warningText.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+            yield return null;
+        }
+
+        warningText.text = "";
+        warningText.gameObject.SetActive(false);
     }
 
     public void NextCharacter()

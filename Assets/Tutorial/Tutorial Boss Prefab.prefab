@@ -234,6 +234,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3678872197575434348}
   - component: {fileID: 8237661460656257353}
+  - component: {fileID: -569146296034118741}
   - component: {fileID: 5390934737159058338}
   - component: {fileID: 3037058478181471110}
   - component: {fileID: 1644111786489839300}
@@ -322,6 +323,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &-569146296034118741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4498072606154320892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77ea6905f5281ec40b363199b61f97ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmAttacking
 --- !u!95 &5390934737159058338
 Animator:
   serializedVersion: 7
@@ -432,8 +445,8 @@ MonoBehaviour:
   ParryEFXObject: {fileID: 1400437934243704072}
   parrySound: {fileID: 8300000, guid: 8db0469e1e5e5244b8182de399b20ce7, type: 3}
   enemyType: 0
-  maxHealth: 150
-  attackDamage: 300
+  maxHealth: 100
+  attackDamage: 10
   defence: 0
   moveSpeed: -1
   strongEnemyKillBonus: 50
@@ -443,7 +456,7 @@ MonoBehaviour:
   attackRange: 2
   alliedLayerMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 128
   boss: 0
 --- !u!82 &-1807844432900047573
 AudioSource:

@@ -34,12 +34,6 @@ public class AllySpawner : MonoBehaviour
             return;
         }
 
-        if (LockerIcon.activeSelf == true)
-        {
-            spawnButton.interactable = false;
-            return;
-        }
-
         // 1. 버튼의 'Image' 컴포넌트와 '색상' 정보 가져오기
         buttonImage = spawnButton.GetComponent<Image>();
         normalColor = spawnButton.colors.normalColor;
@@ -67,6 +61,14 @@ public class AllySpawner : MonoBehaviour
             buttonImage.color = disabledColor;
         }
 
+        if (LockerIcon.activeSelf == true)
+        {
+            spawnButton.interactable = false;
+        }
+        else
+        {
+            spawnButton.interactable = true;
+        }
         // 4. ★★★ 중요: 버튼은 '항상' 클릭 가능한 상태(interactable = true)로 둡니다.
         // (이 스크립트는 더 이상 interactable을 건드리지 않습니다)
     }

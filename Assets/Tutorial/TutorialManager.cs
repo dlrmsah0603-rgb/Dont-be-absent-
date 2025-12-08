@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -32,6 +33,7 @@ public class TutorialManager : MonoBehaviour
     public GameObject enemyPrefab;
     public GameObject tutorialBossPrefab;
     public Transform enemySpawnPoint;
+    public GameObject locker;
 
     // ★ 1. 주석 해제! (중복 실행 방지용 잠금장치)
     private bool isStepLocked = false;
@@ -43,6 +45,7 @@ public class TutorialManager : MonoBehaviour
 
     void Start()
     {
+        locker.SetActive(true);
         StartStep(TutorialStep.Move);
     }
 
@@ -65,7 +68,7 @@ public class TutorialManager : MonoBehaviour
                     isStepLocked = true;
 
                     UnlockTime();
-                    instructionText.text = "잘하셨습니다! 적이 다가옵니다!";
+                    instructionText.text = "좋아, 내가 도와줄테니 전투를 시작해보자고.";
                     StartCoroutine(WaitAndNextStep(2.0f, TutorialStep.SummonWait));
                 }
                 break;
@@ -81,20 +84,24 @@ public class TutorialManager : MonoBehaviour
                     UnlockTime();
                     // UIManager.Instance.ToggleSkillWindow(); 
                     // if (skillWindow != null) skillWindow.SetActive(true);
-                    instructionText.text = "이곳에서 스킬을 얻어 강해질 수 있습니다.";
-                    StartCoroutine(WaitAndNextStep(1.0f, TutorialStep.SkillSelect));
+                    instructionText.text = "이곳에서 마법의 힘으로 스킬을 얻어 강해질 수 있네.";
+                    StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.SkillSelect));
                 }
                 break;
 
             case TutorialStep.SkillSelect:
-                // 탭 키를 다시 눌러서 닫는 로직이라면 여기도 잠금 필요
-                // 만약 버튼 클릭으로 넘어가면 여기는 비워도 됨
-                /* if (Input.GetKeyDown(KeyCode.Tab)) 
+                if (Input.GetKeyDown(KeyCode.Tab))
                 {
-                     isStepLocked = true;
-                     // ... 
+                    isStepLocked = true; // ★ 잠금
+                    UnlockTime();
+                    // UIManager.Instance.ToggleSkillWindow(); 
+                    // if (skillWindow != null) skillWindow.SetActive(true);
+                    instructionText.text = "다음은 우리 세계의 기술인 \'패링\'에 대해 배워보지.";
+                    StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.BossSpawn));
                 }
-                */
+                break;
+
+            case TutorialStep.BossSpawn:
                 break;
 
             case TutorialStep.ParryTime:
@@ -104,8 +111,8 @@ public class TutorialManager : MonoBehaviour
                     UnlockTime();
                     // if (PlayerParry.Instance != null) PlayerParry.Instance.TryParry();
 
-                    instructionText.text = "완벽한 패링!";
-                    // 보스 사망 로직에서 다음 단계 호출
+                    instructionText.text = "완벽한 패링이였네!";
+                    StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.Finished));
                 }
                 break;
         }
@@ -124,13 +131,13 @@ public class TutorialManager : MonoBehaviour
         {
             case TutorialStep.Move:
                 FreezeTime();
-                instructionText.text = "이동하려면 [A] 또는 [D] 키를 누르세요.";
+                instructionText.text = "우선 멍하니 서있지 말고 [A] 또는 [D] 키를 눌러 몸을 움직여보게.";
                 break;
 
             case TutorialStep.SummonWait:
                 // ★ 5. 여기서 이제 딱 한 번만 실행됨
                 SpawnEnemy(enemyPrefab);
-                instructionText.text = "적이 나타났습니다! 잠시 대기...";
+                instructionText.text = "적이 나타났네!";
 
                 // 여기서는 사용자 입력이 아니라 시간 지나면 자동으로 넘어가므로
                 // 잠금을 걸어두는 게 안전함 (Update에서 다른 입력 안 받게)
@@ -140,29 +147,30 @@ public class TutorialManager : MonoBehaviour
 
             case TutorialStep.Summon:
                 FreezeTime();
-                instructionText.text = "아군을 소환하여 막으세요! [버튼 클릭]";
+                locker.SetActive(false);
+                instructionText.text = "하단의 \'Soldier\' 버튼을 눌러 아군을 소환해보게.";
                 break;
 
             case TutorialStep.TabOpen:
                 FreezeTime();
-                instructionText.text = "강해질 시간입니다. [Tab] 키를 눌러 스킬창을 여세요.";
+                instructionText.text = "[Tab] 키를 눌러 스킬창을 열어보게.";
                 break;
 
             case TutorialStep.SkillSelect:
-                FreezeTime();
-                instructionText.text = "다시 [Tab] 키를 눌러 스킬창을 닫으세요."; // 텍스트 수정하신듯?
+                //FreezeTime();
+                instructionText.text = "지금은 재화가 부족해 얻을 수 있는 스킬이 없군.\n다시 [Tab] 키를 눌러 스킬창을 닫게."; // 텍스트 수정하신듯?
                 break;
 
             case TutorialStep.BossSpawn:
                 SpawnEnemy(tutorialBossPrefab);
-                instructionText.text = "강한 적이 옵니다! 공격 타이밍을 기다리세요...";
+                instructionText.text = "강한 적이 오고 있네! 함부로 덤벼선 안돼!\n타이밍을 기다리게.";
                 // 보스가 나올 때도 사용자 입력으로 넘어가는 게 아니므로 잠금 유지 추천
                 // 하지만 TriggerParryPhase가 외부에서 호출되므로 괜찮음
                 break;
 
             case TutorialStep.ParryTime:
                 FreezeTime();
-                instructionText.text = "지금입니다! [Space] 키를 눌러 쳐내세요!";
+                instructionText.text = "지금이네! [Space] 키를 눌러 쳐내게!";
                 break;
 
             case TutorialStep.Loot:
@@ -170,7 +178,8 @@ public class TutorialManager : MonoBehaviour
                 break;
 
             case TutorialStep.Finished:
-                instructionText.text = "튜토리얼 완료!";
+                instructionText.text = "연습은 이 정도면 충분한것 같군.\n학교로 가보자고.";
+                StartCoroutine(EndTutorial());
                 break;
         }
     }
@@ -185,8 +194,8 @@ public class TutorialManager : MonoBehaviour
             isStepLocked = true; // ★ 잠금
 
             UnlockTime();
-            instructionText.text = "적 일반 유닛은 아군 일반 유닛을 통해 방어할 수 있습니다.";
-            StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.TabOpen));
+            instructionText.text = "적 일반 유닛은 아군 일반 유닛을 통해 방어할 수 있다네.";
+            StartCoroutine(WaitAndNextStep(11.0f, TutorialStep.TabOpen));
         }
     }
 
@@ -224,7 +233,7 @@ public class TutorialManager : MonoBehaviour
 
     IEnumerator WaitAndNextStep(float delay, TutorialStep next)
     {
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSecondsRealtime(delay);
         StartStep(next);
     }
 
@@ -234,5 +243,12 @@ public class TutorialManager : MonoBehaviour
         {
             Instantiate(prefab, enemySpawnPoint.position, Quaternion.identity);
         }
+    }
+
+    IEnumerator EndTutorial()
+    {
+        yield return new WaitForSecondsRealtime(5);
+        ProgramStarter.Instance.SaveUnlockedStageData(1);
+        SceneManager.LoadScene("StageSelectScene");
     }
 }
