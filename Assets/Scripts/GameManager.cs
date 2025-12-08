@@ -191,6 +191,7 @@ public class GameManager : MonoBehaviour
         {
             StartCoroutine(IRPhase(3.0F));
         }
+        /*
         else if (type == SkillType.Reverse_Impact)
         {
             playerAnimator.SetTrigger("isAttacking");
@@ -222,6 +223,7 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+        */
         else if (type == SkillType.Reflection_Shot)
         {
             playerAnimator.SetTrigger("isAttacking");

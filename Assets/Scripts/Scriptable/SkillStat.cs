@@ -18,7 +18,6 @@ public enum SkillType : int
     Parry_Chain_Breaker,
 
     Iron_Rebound,
-    Reverse_Impact,
     Reflection_Shot,
 
     Count,

@@ -146,18 +146,6 @@ MonoBehaviour:
     skillType: 4
     money: 30
     cost: 2
-  - name: Reverse Impact
-    sprite: {fileID: 7682282575128884014, guid: ec0ce027970a4814a860557338e34940, type: 3}
-    type: 3
-    weight: 0.9
-    atk: 0
-    def: 0
-    cd: 0
-    description: On a successful parry, unleashes a powerful knockback that turns
-      the tide of combat.
-    skillType: 5
-    money: 35
-    cost: 2
   - name: Reflection Shot
     sprite: {fileID: 3199706069076383378, guid: 6c1ff228406b964478f0ce25c6de07fb, type: 3}
     type: 3
@@ -166,6 +154,17 @@ MonoBehaviour:
     def: 0
     cd: 0
     description: Fires an instant counter bullet timed perfectly with a parry.
-    skillType: 6
+    skillType: 5
     money: 40
     cost: 3
+  - name: "Lv.4 \u2013 \"Unlimited Power\""
+    sprite: {fileID: 3199706069076383378, guid: 6c1ff228406b964478f0ce25c6de07fb, type: 3}
+    type: 3
+    weight: 0.1
+    atk: 45
+    def: 0
+    cd: 0
+    description: 
+    skillType: 0
+    money: 55
+    cost: 0
