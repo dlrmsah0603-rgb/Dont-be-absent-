@@ -515,8 +515,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1360588291
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: 4723107735738678597, guid: 3d7cf2c4e7c876e4f954c99bb2ebd799, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -644,6 +644,7 @@ MonoBehaviour:
   defence: 0
   moveSpeed: -1
   strongEnemyKillBonus: 50
+  gemPrefab: {fileID: 5468515264534212856, guid: 07ed2765831d47a4c95fe084a43e466e, type: 3}
   healthSlider: {fileID: 2248271522244018125}
   healthText: {fileID: 0}
   attackRange: 2

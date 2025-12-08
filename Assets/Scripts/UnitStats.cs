@@ -8,6 +8,8 @@ public class UnitStats : MonoBehaviour
 {
     // ★ 1. "Instance" 변수
     public static UnitStats Instance { get; private set; }
+    [Header("데이터 연결")]
+    public CharacterData myData;
 
     [Header("Stats")]
     public int maxHealth = 100;
@@ -37,6 +39,9 @@ public class UnitStats : MonoBehaviour
     public float crumbleDuration = 250.0f; // 무너지는 데 걸리는 시간
     public float crumbleSinkDistance = 300.0f; // 아래로 꺼지는 깊이
     public float crumbleShakeIntensity = 0.2f; // 흔들림 강도
+
+    [Header("Loot Settings")]
+    public GameObject gemPrefab;
 
     // --- 내부 변수 ---
     protected int currentHealth;
@@ -70,6 +75,26 @@ public class UnitStats : MonoBehaviour
             gameClearPanelCanvasGroup.alpha = 0;
             gameClearPanelCanvasGroup.interactable = false;
             gameClearPanelCanvasGroup.blocksRaycasts = false;
+        }
+
+        int level = 1;
+        Units units = ProgramStarter.Instance.GetUnitsData();
+        for (int i = 0; i < units.units.Count; i++)
+        {
+            for (int j = 0; j < units.units.Count; j++)
+            {
+                if (myData != null && myData.id == units.units[j].id)
+                {
+                    level = units.units[j].level;
+                    break;
+                }
+            }
+        }
+        if (myData != null)
+        {
+            maxHealth = Mathf.RoundToInt(myData.maxHealth * (1f + 0.20f * (level - 1)));
+            attackDamage = myData.power + (5 * (level - 1));
+            attackInterval = myData.attackSpeed - (0.075f * (level - 1));
         }
 
         currentHealth = maxHealth;
@@ -123,7 +148,7 @@ public class UnitStats : MonoBehaviour
         // 5. 타겟을 찾았으면 교전 시작!
         if (bestTarget != null)
         {
-            Debug.Log(gameObject.name + "가 " + bestTarget.name + "를 발견! 교전 시작!");
+            //Debug.Log(gameObject.name + "가 " + bestTarget.name + "를 발견! 교전 시작!");
 
             currentTargetObject = bestTarget;
             isEngaged = true;
@@ -245,10 +270,9 @@ public class UnitStats : MonoBehaviour
         currentTargetObject = target;
         isEngaged = true;
         autoWalkScript.StopMoving();
+        if (anim != null) anim.SetBool("isWalking", false);
         attackCoroutine = StartCoroutine(AttackRoutine());
         if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
-
-        if (anim != null) anim.SetBool("isWalking", false);
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -278,7 +302,7 @@ public class UnitStats : MonoBehaviour
             // ★ 1. (중요!) 타겟이 "어그로 범위" 밖으로 나갔는지 검사
             if (distance > attackRange)
             {
-                Debug.Log(currentTargetObject.name + "가 어그로 범위 밖으로 벗어남! 교전 중지!");
+                //Debug.Log(currentTargetObject.name + "가 어그로 범위 밖으로 벗어남! 교전 중지!");
                 break; // while 루프 탈출
             }
 
@@ -355,7 +379,8 @@ public class UnitStats : MonoBehaviour
 
         if (IsTower == true)
         {
-            if (gameObject.layer == 8) //적
+            if (IsGameCleared || IsBossSpawned) return;
+            if (gameObject.layer == 8) //적 타워
             {
                 Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
 
@@ -390,7 +415,7 @@ public class UnitStats : MonoBehaviour
                     }
                 }
             }
-            else if (gameObject.layer == 6) //아군
+            else if (gameObject.layer == 6) //아군 타워
             {
                 PlayerStats.Instance.Die();
             }
@@ -400,6 +425,12 @@ public class UnitStats : MonoBehaviour
             if (this.gameObject.layer == 8)
             {
                 PlayerStats.Instance.AddGold(enemyKillBounus);
+
+                if (gemPrefab != null && Random.value <= 0.05f)
+                {
+                    Instantiate(gemPrefab, transform.position, Quaternion.identity);
+                    Debug.Log("젬이 드랍되었습니다!");
+                }
             }
 
             Destroy(gameObject);
@@ -441,6 +472,13 @@ public class UnitStats : MonoBehaviour
     public IEnumerator FadeInGameClearPanel()
     {
         if (gameClearPanelCanvasGroup.interactable == true) yield break;
+
+        ProgramStarter.Instance.SaveGemData(GameManager.Instance.gem);
+        if (GameManager.Instance.currentStageIndex == GameManager.Instance.unlockedStage)
+        {
+            ProgramStarter.Instance.SaveUnlockedStageData(ProgramStarter.Instance.GetUnlockedStageData() + 1);
+        }
+
         gameClearPanelCanvasGroup.interactable = true;
         gameClearPanelCanvasGroup.blocksRaycasts = true;
         float fadeDuration = 1.5f;

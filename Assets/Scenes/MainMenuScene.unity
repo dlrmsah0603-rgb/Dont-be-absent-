@@ -589,7 +589,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &829755915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1037,8 +1037,8 @@ Transform:
   m_GameObject: {fileID: 1786607146}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.99, y: -0.15, z: 0}
-  m_LocalScale: {x: 1.9240417, y: 1.9240417, z: 1.9240417}
+  m_LocalPosition: {x: 0.9585, y: -0.1635, z: 0}
+  m_LocalScale: {x: 1.9301988, y: 1.9276973, z: 1.9240417}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1081,7 +1081,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Don't be absent!
+  m_text: Don't Be Absent!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

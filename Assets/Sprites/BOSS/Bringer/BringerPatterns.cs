@@ -32,7 +32,7 @@ public class BringerPatterns : MonoBehaviour
 
     public IEnumerator Patterns(Animator anim, Transform bossTransform, Transform playerTransform)
     {
-        anim.SetTrigger(tauntTrigger);
+        anim.SetTrigger(tauntTrigger); Debug.Log("123");
         yield return new WaitForSeconds(0.5f);
 
         while (true)
@@ -144,12 +144,13 @@ public class BringerPatterns : MonoBehaviour
         float angleStep = 360f / count;
         float currentAngle = 90f;
 
+        // 1. (기존) 위치 계산
+        centerPos = playerTransform.position; // 플레이어 움직임 반영
+
         for (int i = 0; i < count; i++)
         {
             if (playerTransform != null)
             {
-                // 1. (기존) 위치 계산
-                centerPos = playerTransform.position; // 플레이어 움직임 반영
                 float rad = currentAngle * Mathf.Deg2Rad;
                 float x = Mathf.Cos(rad) * radius;
                 float y = Mathf.Sin(rad) * radius;

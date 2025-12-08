@@ -17,9 +17,10 @@ public class SkillTreeButtonEvent : MonoBehaviour
 
     public void Update()
     {
+        if (_toggleState) Time.timeScale = 0f;
+
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            Debug.Log("123");
             _toggleState = !_toggleState;
 
             if (_toggleState)

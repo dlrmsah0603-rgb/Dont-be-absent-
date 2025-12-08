@@ -19,14 +19,14 @@ public class PhysicsUnitAttack : UnitStats
             float distance = Mathf.Abs(transform.position.x - currentTargetObject.transform.position.x);
             if (distance > attackRange)
             {
-                Debug.Log(currentTargetObject.name + "가 사거리 밖으로 벗어남! 교전 중지!");
+                //Debug.Log(currentTargetObject.name + "가 사거리 밖으로 벗어남! 교전 중지!");
                 break; // while 루프 탈출
             }
 
             // 2. 사거리 안이면 "사과 소환" 공격!
             if (distance <= attackRange)
             {
-                Debug.Log(gameObject.name + "가 " + currentTargetObject.name + "에게 사과를 떨어뜨립니다!");
+                //Debug.Log(gameObject.name + "가 " + currentTargetObject.name + "에게 사과를 떨어뜨립니다!");
 
                 // 3. 타겟의 머리 위 위치 계산
                 Vector3 spawnPos = currentTargetObject.transform.position;

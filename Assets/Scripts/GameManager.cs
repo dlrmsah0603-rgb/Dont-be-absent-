@@ -2,6 +2,7 @@ using System.Collections;
 using System.Runtime;
 using Unity.Mathematics;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class SkillData
@@ -28,7 +29,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     // ★ 현재 선택된 스테이지 번호 (기본값 1)
-    public int currentStageNum = 1;
+    public int currentStageIndex = 1;
     public int unlockedStage = 1;
 
     // 플레이어 스탯 상태
@@ -37,6 +38,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private GameObject playerObject;
     public PlayerStats playerStats;
+    [HideInInspector]
+    public int gem;
+
+    public TMP_Text gemText;
 
     [SerializeField]
     private GameObject[] skObjects;
@@ -46,15 +51,16 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject); // 씬이 바껴도 파괴되지 않음
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+        // 인스턴스 지정 및 유지
+        Instance = this;
+
+        currentStageIndex = MoveScene.currentStage;
+        unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
 
         gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
 
@@ -65,14 +71,25 @@ public class GameManager : MonoBehaviour
         {
             skImages[i] = skObjects[i].GetComponent<Image>();
             playerSkillStat.currentSkills[i] = new SkillData();
+            playerSkillStat.currentSkills[i].type = SkillType.None;
         }
     }
 
     private void Start()
     {
-        playerSkillStat.atk = 0.0F;
-        playerSkillStat.def = 0.0F;
-        playerSkillStat.cd = 0.0F;
+        PlayerStat stat = null;
+        if (ProgramStarter.Instance != null)
+        {
+            stat = ProgramStarter.Instance.GetPlayerStatData();
+            gem = ProgramStarter.Instance.GetGemData();
+            gemText.text = "Gems: " + gem;
+        }
+        if (stat != null)
+        {
+            playerSkillStat.atk = stat.attack;
+            playerSkillStat.def = stat.defence;
+            playerSkillStat.cd = stat.cooltime;
+        }
     }
 
     private void Update()
@@ -243,6 +260,15 @@ public class GameManager : MonoBehaviour
         }
 
         UpdateImage();
+    }
+
+    public void AddGem()
+    {
+        gem += 1;
+        gemText.text = "Gems: " + gem;
+
+        if (UnitStats.Instance.IsGameCleared)
+            ProgramStarter.Instance.SaveGemData(gem);
     }
 
     IEnumerator HitSuccessEffect(float duration, float slowMoFactor)

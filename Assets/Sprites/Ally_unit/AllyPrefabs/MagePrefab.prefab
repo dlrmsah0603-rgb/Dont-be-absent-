@@ -181,6 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 11400000, guid: 4f6de8b6a5c91421aade045e9f548c0c, type: 2}
   moveSpeed: 1.5
 --- !u!114 &1148999919264506590
 MonoBehaviour:
@@ -194,6 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73f9baeda537a494681675b330caaa49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsUnitAttack
+  myData: {fileID: 11400000, guid: 4f6de8b6a5c91421aade045e9f548c0c, type: 2}
   maxHealth: 80
   attackDamage: 20
   attackInterval: 1

@@ -53,11 +53,11 @@ public class PlayerMovement : MonoBehaviour
         else if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true)
         {
             keepGoRight = true;
+            anim.SetBool("isWalking", true);
         }
         else if (canMove && PlayerStats.Instance != null && !PlayerStats.Instance.IsDead)
         {
             moveInput = Input.GetAxisRaw("Horizontal");
-            anim.SetBool("isWalking", true);
         }
         else
         {

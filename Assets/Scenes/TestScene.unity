@@ -4307,6 +4307,7 @@ MonoBehaviour:
   knockbackForce: 5
   initialGold: 200
   maxGold: 200
+  currentGold: 0
   addGoldTime: 1
   regenDelay: 5
   healthRegenAmount: 10
@@ -5688,6 +5689,71 @@ MonoBehaviour:
   audioSource: {fileID: 42647697}
   spawnSFX: {fileID: 8300000, guid: abf29a2d5f937a64ebb15eac565f224b, type: 3}
   spawnFailedSFX: {fileID: 8300000, guid: b3bcc17db3f0b1f44b7eb0aa740f524f, type: 3}
+--- !u!1001 &807686970
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.3366008
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.1077118
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8439218841748259183, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8439218841748259183, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8764060636355053170, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+      propertyPath: m_Name
+      value: BetrayerPrefab
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
 --- !u!1 &836948099
 GameObject:
   m_ObjectHideFlags: 0
@@ -7925,9 +7991,17 @@ MonoBehaviour:
       enemyPrefab: {fileID: 4812541923565380176, guid: b8037f6be0d345049ace645d0851a44b, type: 3}
       spawnWeight: 1
     strongEnemyPrefabs: []
-    strongEnemySpawnTime: 60
+    strongEnemySpawnInterval: 0
     bossPrefab: {fileID: 8903807935356460888, guid: c015fa7f294c0d041ba52bd05cf396b5, type: 3}
   spawnPoint: {fileID: 2081808808}
+  bossSpawnPoint: {fileID: 0}
+  data:
+    stageName: 
+    spawnInterval: 0
+    enemies: []
+    strongEnemyPrefabs: []
+    strongEnemySpawnInterval: 0
+    bossPrefab: {fileID: 0}
 --- !u!4 &1181917617
 Transform:
   m_ObjectHideFlags: 0
@@ -7942,7 +8016,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1238097406}
-  - {fileID: 1829424865}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1201756617
@@ -8457,6 +8530,9 @@ MonoBehaviour:
   Invincible: 1
   IsBossSpawned: 0
   IsGameCleared: 0
+  crumbleDuration: 250
+  crumbleSinkDistance: 300
+  crumbleShakeIntensity: 0.2
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!114 &1238097413
 MonoBehaviour:
@@ -11301,6 +11377,9 @@ MonoBehaviour:
   Invincible: 0
   IsBossSpawned: 0
   IsGameCleared: 0
+  crumbleDuration: 250
+  crumbleSinkDistance: 300
+  crumbleShakeIntensity: 0.2
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!50 &1753018397
 Rigidbody2D:
@@ -12530,6 +12609,7 @@ GameObject:
   - component: {fileID: 1829424868}
   - component: {fileID: 1829424867}
   - component: {fileID: 1829424866}
+  - component: {fileID: 1829424870}
   m_Layer: 0
   m_Name: StrongEnemyPatternManager
   m_TagString: Untagged
@@ -12546,11 +12626,11 @@ Transform:
   m_GameObject: {fileID: 1829424864}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.65271, y: -2.60225, z: 0}
+  m_LocalPosition: {x: 1.16781, y: -0.8355801, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1181917617}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1829424866
 MonoBehaviour:
@@ -12629,6 +12709,30 @@ MonoBehaviour:
   tauntAnimLength: 1
   attack1AnimLength: 1
   attack4AnimLength: 1.5
+--- !u!114 &1829424870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829424864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d999a8b1f7ba6c6428346ab0bd2179b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BetrayerPatterns
+  charge1BurstPrefab: {fileID: 2958547344344437973, guid: d8a95e5adea62af4380201ee20ae525c, type: 3}
+  charge2MissilePrefab: {fileID: 8657820199233676497, guid: e8b1f360fc4aa9c47b1d6c95b85ca159, type: 3}
+  forwardFirePoint: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+  upwardFirePoint: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+  animAttack1: doAttack1
+  animAttack2: doAttack2
+  animMagicSphere: doMagicSphere
+  animJump: doJump
+  jumpPower: 12
+  meteorCount: 5
+  meteorSpawnHeight: 8
+  meteorDelay: 0.2
 --- !u!1 &1831419421
 GameObject:
   m_ObjectHideFlags: 0
@@ -13789,3 +13893,5 @@ SceneRoots:
   - {fileID: 147053096}
   - {fileID: 208766095}
   - {fileID: 1117081814}
+  - {fileID: 1829424865}
+  - {fileID: 807686970}

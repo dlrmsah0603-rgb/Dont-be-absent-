@@ -39,6 +39,9 @@ public class EnemySpawner : MonoBehaviour
     [HideInInspector]
     public StageData data;
 
+    public bool changeStage = false;
+    public int stageNum = 0;
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -50,8 +53,11 @@ public class EnemySpawner : MonoBehaviour
         int stageIndex = 0;
         if (GameManager.Instance != null)
         {
-            stageIndex = GameManager.Instance.currentStageNum - 1;
+            stageIndex = MoveScene.currentStage - 1;
         }
+
+        if (changeStage)
+            stageIndex = stageNum - 1;
 
         if (stageConfigs != null && stageIndex >= 0 && stageIndex < stageConfigs.Count)
         {
@@ -77,7 +83,7 @@ public class EnemySpawner : MonoBehaviour
 
         float totalWeight = 0f;
         foreach (var enemy in currentEnemies) totalWeight += enemy.spawnWeight;
-        Debug.Log(totalWeight);
+        
         float randomValue = Random.Range(0, totalWeight);
 
         foreach (var enemy in currentEnemies)
@@ -110,7 +116,7 @@ public class EnemySpawner : MonoBehaviour
     // ★ 5. 보스 소환 함수 (외부에서 호출)
     public void SpawnBoss()
     {
-        Debug.Log("적 타워 파괴! 보스 등장!");
+        Debug.Log("보스 등장!");
 
         // (선택) 보스 나올 땐 잡몹 스폰 멈추기?
         CancelInvoke("SpawnRandomEnemy"); 
