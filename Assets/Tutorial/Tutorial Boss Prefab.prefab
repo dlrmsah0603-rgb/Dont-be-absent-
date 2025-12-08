@@ -432,7 +432,7 @@ MonoBehaviour:
   ParryEFXObject: {fileID: 1400437934243704072}
   parrySound: {fileID: 8300000, guid: 8db0469e1e5e5244b8182de399b20ce7, type: 3}
   enemyType: 0
-  maxHealth: 1000
+  maxHealth: 150
   attackDamage: 300
   defence: 0
   moveSpeed: -1
