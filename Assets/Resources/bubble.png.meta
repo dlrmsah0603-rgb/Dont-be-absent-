@@ -1,0 +1,1526 @@
+fileFormatVersion: 2
+guid: 116b03f2f94544c42a2991eb684bee02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9136834448258697486
+    second: bubble_0
+  - first:
+      213: 1762854388791719718
+    second: bubble_1
+  - first:
+      213: -8014315233242688854
+    second: bubble_2
+  - first:
+      213: 4509215315611281716
+    second: bubble_3
+  - first:
+      213: -3401168524788556149
+    second: bubble_4
+  - first:
+      213: -2915209898500093834
+    second: bubble_5
+  - first:
+      213: -3159963330678721857
+    second: bubble_6
+  - first:
+      213: -8647914586829890496
+    second: bubble_7
+  - first:
+      213: -7401646535638379049
+    second: bubble_8
+  - first:
+      213: 8955974904342674111
+    second: bubble_9
+  - first:
+      213: 5365752815001741147
+    second: bubble_10
+  - first:
+      213: -6039594287823578977
+    second: bubble_11
+  - first:
+      213: 4864368761966127494
+    second: bubble_12
+  - first:
+      213: 7411715159000843459
+    second: bubble_13
+  - first:
+      213: 6564878847557200405
+    second: bubble_14
+  - first:
+      213: -1729745768413420649
+    second: bubble_15
+  - first:
+      213: -4887946915767827444
+    second: bubble_16
+  - first:
+      213: 12009554167506422
+    second: bubble_17
+  - first:
+      213: 831168957121000263
+    second: bubble_18
+  - first:
+      213: -1791191008658122924
+    second: bubble_19
+  - first:
+      213: -5371391830501038936
+    second: bubble_20
+  - first:
+      213: 6154521734362743110
+    second: bubble_21
+  - first:
+      213: 892333007235554879
+    second: bubble_22
+  - first:
+      213: 5751359614166621835
+    second: bubble_23
+  - first:
+      213: -2316666357088314145
+    second: bubble_24
+  - first:
+      213: -8537765891080554779
+    second: bubble_25
+  - first:
+      213: 7300885394897342942
+    second: bubble_26
+  - first:
+      213: -6760307547285775143
+    second: bubble_27
+  - first:
+      213: -3887525550934322255
+    second: bubble_28
+  - first:
+      213: 1457238422961649820
+    second: bubble_29
+  - first:
+      213: 2514463641562239013
+    second: bubble_30
+  - first:
+      213: -7781499749922382309
+    second: bubble_31
+  - first:
+      213: 7952541237313863078
+    second: bubble_32
+  - first:
+      213: -3453074031945929261
+    second: bubble_33
+  - first:
+      213: 4425287767888086226
+    second: bubble_34
+  - first:
+      213: 371293168452858697
+    second: bubble_35
+  - first:
+      213: 3207129614240131099
+    second: bubble_36
+  - first:
+      213: 4195202708777808254
+    second: bubble_37
+  - first:
+      213: 7395494221299317700
+    second: bubble_38
+  - first:
+      213: 6243966798389222588
+    second: bubble_39
+  - first:
+      213: -6343823715374582237
+    second: bubble_40
+  - first:
+      213: -4817631745485266103
+    second: bubble_41
+  - first:
+      213: -3633080056680567829
+    second: bubble_42
+  - first:
+      213: -1049238129973348520
+    second: bubble_43
+  - first:
+      213: 5685266136535061472
+    second: bubble_44
+  - first:
+      213: 8121304329249705796
+    second: bubble_45
+  - first:
+      213: 5362641602365114664
+    second: bubble_46
+  - first:
+      213: 8860789043356429554
+    second: bubble_47
+  - first:
+      213: -7486950973753803996
+    second: bubble_48
+  - first:
+      213: -8534571465318661205
+    second: bubble_49
+  - first:
+      213: 5105962719715826095
+    second: bubble_50
+  - first:
+      213: -1943006176720688609
+    second: bubble_51
+  - first:
+      213: 7858787022102388802
+    second: bubble_52
+  - first:
+      213: -8246962378895791426
+    second: bubble_53
+  - first:
+      213: -8796225119315784681
+    second: bubble_54
+  - first:
+      213: 7030113735044710986
+    second: bubble_55
+  - first:
+      213: -2309410563183964349
+    second: bubble_56
+  - first:
+      213: 4737283738293226785
+    second: bubble_57
+  - first:
+      213: -3830941360776894852
+    second: bubble_58
+  - first:
+      213: -1327084892290850253
+    second: bubble_59
+  - first:
+      213: 3953767931156136262
+    second: bubble_60
+  - first:
+      213: -4506488899142951262
+    second: bubble_61
+  - first:
+      213: 7374863343011467336
+    second: bubble_62
+  - first:
+      213: 5200968278585900746
+    second: bubble_63
+  - first:
+      213: -8669352028159527471
+    second: bubble_64
+  - first:
+      213: 8080985004101253315
+    second: bubble_65
+  - first:
+      213: 7541871957290412942
+    second: bubble_66
+  - first:
+      213: -3414583862800720508
+    second: bubble_67
+  - first:
+      213: 8936390418721475735
+    second: bubble_68
+  - first:
+      213: -1288794013220453038
+    second: bubble_69
+  - first:
+      213: 1061949750225250816
+    second: bubble_70
+  - first:
+      213: 2623272292567009061
+    second: bubble_71
+  - first:
+      213: -8038132147536168860
+    second: bubble_72
+  - first:
+      213: 2965496575289394644
+    second: bubble_73
+  - first:
+      213: -6813334873762383713
+    second: bubble_74
+  - first:
+      213: -8869196820985796245
+    second: bubble_75
+  - first:
+      213: -4568071528577841364
+    second: bubble_76
+  - first:
+      213: -4421364468292036092
+    second: bubble_77
+  - first:
+      213: -2377817780084170687
+    second: bubble_78
+  - first:
+      213: 1231179480186280746
+    second: bubble_79
+  - first:
+      213: 5688032707412739395
+    second: bubble_80
+  - first:
+      213: 2183607639835381811
+    second: bubble_81
+  - first:
+      213: 5111685501678739440
+    second: bubble_82
+  - first:
+      213: 4469508037427993825
+    second: bubble_83
+  - first:
+      213: 8207767255645157805
+    second: bubble_84
+  - first:
+      213: 7597396638665787
+    second: bubble_85
+  - first:
+      213: 4752479276663324844
+    second: bubble_86
+  - first:
+      213: 3623635605452551461
+    second: bubble_87
+  - first:
+      213: -7168103781821020210
+    second: bubble_88
+  - first:
+      213: 3927588961332092989
+    second: bubble_89
+  - first:
+      213: 155719327096020205
+    second: bubble_90
+  - first:
+      213: -1760940306717006566
+    second: bubble_91
+  - first:
+      213: -8872464811301189625
+    second: bubble_92
+  - first:
+      213: -4879105412167909218
+    second: bubble_93
+  - first:
+      213: 781715009993485882
+    second: bubble_94
+  - first:
+      213: 4021973601469196309
+    second: bubble_95
+  - first:
+      213: -9071149769532412144
+    second: bubble_96
+  - first:
+      213: -8444403074988809178
+    second: bubble_97
+  - first:
+      213: -3569055567323200526
+    second: bubble_98
+  - first:
+      213: 2540659326228373454
+    second: bubble_99
+  - first:
+      213: 4218461875717119369
+    second: bubble_100
+  - first:
+      213: 388317068848519304
+    second: bubble_101
+  - first:
+      213: -214236034469413400
+    second: bubble_102
+  - first:
+      213: 5503628406937036668
+    second: bubble_103
+  - first:
+      213: -1576316890986293388
+    second: bubble_104
+  - first:
+      213: -4970361786282637849
+    second: bubble_105
+  - first:
+      213: 1674418237662705279
+    second: bubble_106
+  - first:
+      213: 8414071931258555030
+    second: bubble_107
+  - first:
+      213: -4709721255651115229
+    second: bubble_108
+  - first:
+      213: -6382462388962141137
+    second: bubble_109
+  - first:
+      213: -5022769614668208662
+    second: bubble_110
+  - first:
+      213: -8426920319483371281
+    second: bubble_111
+  - first:
+      213: -7312117907079471900
+    second: bubble_112
+  - first:
+      213: 4575219646995538087
+    second: bubble_113
+  - first:
+      213: 5538286878661749979
+    second: bubble_114
+  - first:
+      213: 8296274134247557094
+    second: bubble_115
+  - first:
+      213: 3355414768190995523
+    second: bubble_116
+  - first:
+      213: 2249008734724789740
+    second: bubble_117
+  - first:
+      213: -4362099960601604904
+    second: bubble_118
+  - first:
+      213: -3305005891908742481
+    second: bubble_119
+  - first:
+      213: 8521364947924614757
+    second: bubble_120
+  - first:
+      213: -4036885813271623069
+    second: bubble_121
+  - first:
+      213: 988376866080890435
+    second: bubble_122
+  - first:
+      213: -4384288251229418273
+    second: bubble_123
+  - first:
+      213: 8581762092539089363
+    second: bubble_124
+  - first:
+      213: 8439954722509845899
+    second: bubble_125
+  - first:
+      213: 4376733744185131095
+    second: bubble_126
+  - first:
+      213: -5224553763880764951
+    second: bubble_127
+  - first:
+      213: 3867853455949517942
+    second: bubble_128
+  - first:
+      213: -5468135736958885240
+    second: bubble_129
+  - first:
+      213: -179103588106710710
+    second: bubble_130
+  - first:
+      213: 6323981021565120112
+    second: bubble_131
+  - first:
+      213: 4391079140360209110
+    second: bubble_132
+  - first:
+      213: -9141127778787006593
+    second: bubble_133
+  - first:
+      213: 7402385737334440663
+    second: bubble_134
+  - first:
+      213: 8678200886382965065
+    second: bubble_135
+  - first:
+      213: -2548728783444583350
+    second: bubble_136
+  - first:
+      213: -2047293197006387194
+    second: bubble_137
+  - first:
+      213: 8563597681647571991
+    second: bubble_138
+  - first:
+      213: -582691877925956883
+    second: bubble_139
+  - first:
+      213: -3551495594906344424
+    second: bubble_140
+  - first:
+      213: 3077087931383446677
+    second: bubble_141
+  - first:
+      213: 5830674323280999068
+    second: bubble_142
+  - first:
+      213: -1616391677058999312
+    second: bubble_143
+  - first:
+      213: -2085870762438527934
+    second: bubble_144
+  - first:
+      213: -2710155059886792532
+    second: bubble_145
+  - first:
+      213: 6895345048226316448
+    second: bubble_146
+  - first:
+      213: 7823881017526802022
+    second: bubble_147
+  - first:
+      213: -7313638453659694556
+    second: bubble_148
+  - first:
+      213: 8029403582066228145
+    second: bubble_149
+  - first:
+      213: -4657091287796777853
+    second: bubble_150
+  - first:
+      213: 6735542041181963400
+    second: bubble_151
+  - first:
+      213: 446790521141401757
+    second: bubble_152
+  - first:
+      213: 6547866238289731297
+    second: bubble_153
+  - first:
+      213: 8443251888357897817
+    second: bubble_154
+  - first:
+      213: -7809328831053120132
+    second: bubble_155
+  - first:
+      213: 5320172961550913493
+    second: bubble_156
+  - first:
+      213: -7839709506492051332
+    second: bubble_157
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bubble_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6fcf37a71733180800000000000000
+      internalID: -9136834448258697486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6273ba20abae67810800000000000000
+      internalID: 1762854388791719718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa2519cc1ce67c090800000000000000
+      internalID: -8014315233242688854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439e2ce4073f39e30800000000000000
+      internalID: 4509215315611281716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e1db23f3f9cc0d0800000000000000
+      internalID: -3401168524788556149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6780332fa081b87d0800000000000000
+      internalID: -2915209898500093834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb272abc71e8524d0800000000000000
+      internalID: -3159963330678721857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cd51c708f6cf780800000000000000
+      internalID: -8647914586829890496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5164201b1184990800000000000000
+      internalID: -7401646535638379049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba78a689b30a4c70800000000000000
+      internalID: 8955974904342674111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b572bba91cbf67a40800000000000000
+      internalID: 5365752815001741147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f981cce8efc0f2ca0800000000000000
+      internalID: -6039594287823578977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6896f71dd95b18340800000000000000
+      internalID: 4864368761966127494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c48f9c0ba3bbd660800000000000000
+      internalID: 7411715159000843459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_14
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a6f1697822b1b50800000000000000
+      internalID: 6564878847557200405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793abf16365bef7e0800000000000000
+      internalID: -1729745768413420649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0441b47d268a2cb0800000000000000
+      internalID: -4887946915767827444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_17
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5a01a30aaaa2000800000000000000
+      internalID: 12009554167506422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_18
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743778543c7e88b00800000000000000
+      internalID: 831168957121000263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_19
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4571f0c84496427e0800000000000000
+      internalID: -1791191008658122924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_20
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4ec89c69bf475b0800000000000000
+      internalID: -5371391830501038936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_21
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641cc1bc8e0496550800000000000000
+      internalID: 6154521734362743110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_22
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e91ad6424326c00800000000000000
+      internalID: 892333007235554879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_23
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8edde9d81fe0df40800000000000000
+      internalID: 5751359614166621835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_24
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc17a2f83c89dfd0800000000000000
+      internalID: -2316666357088314145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_25
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e672b63823c38980800000000000000
+      internalID: -8537765891080554779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_26
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed191bcb594f15560800000000000000
+      internalID: 7300885394897342942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_27
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc93a77a109e22a0800000000000000
+      internalID: -6760307547285775143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_28
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b31e41cb1cbc0ac0800000000000000
+      internalID: -3887525550934322255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_29
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98fda9ff96293410800000000000000
+      internalID: 1457238422961649820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_30
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520d3fb1c5b25e220800000000000000
+      internalID: 2514463641562239013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_31
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ed512a43f820490800000000000000
+      internalID: -7781499749922382309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_32
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adfcb7fe1a1d5e60800000000000000
+      internalID: 7952541237313863078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_33
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ddacbe86773410d0800000000000000
+      internalID: -3453074031945929261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_34
+      rect:
+        serializedVersion: 2
+        x: 2176
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4c9d957c7c96d30800000000000000
+      internalID: 4425287767888086226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_35
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94379256b29172500800000000000000
+      internalID: 371293168452858697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_36
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b182b6d5463028c20800000000000000
+      internalID: 3207129614240131099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_37
+      rect:
+        serializedVersion: 2
+        x: 2368
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e713571f2aa583a30800000000000000
+      internalID: 4195202708777808254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_38
+      rect:
+        serializedVersion: 2
+        x: 2432
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbfffeafc212a660800000000000000
+      internalID: 7395494221299317700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bubble_39
+      rect:
+        serializedVersion: 2
+        x: 2496
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc925f98b607a650800000000000000
+      internalID: 6243966798389222588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7fe13c24083b0c544b395e1d3d929e4f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":40.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      bubble_0: -9136834448258697486
+      bubble_1: 1762854388791719718
+      bubble_10: 5365752815001741147
+      bubble_11: -6039594287823578977
+      bubble_12: 4864368761966127494
+      bubble_13: 7411715159000843459
+      bubble_14: 6564878847557200405
+      bubble_15: -1729745768413420649
+      bubble_16: -4887946915767827444
+      bubble_17: 12009554167506422
+      bubble_18: 831168957121000263
+      bubble_19: -1791191008658122924
+      bubble_2: -8014315233242688854
+      bubble_20: -5371391830501038936
+      bubble_21: 6154521734362743110
+      bubble_22: 892333007235554879
+      bubble_23: 5751359614166621835
+      bubble_24: -2316666357088314145
+      bubble_25: -8537765891080554779
+      bubble_26: 7300885394897342942
+      bubble_27: -6760307547285775143
+      bubble_28: -3887525550934322255
+      bubble_29: 1457238422961649820
+      bubble_3: 4509215315611281716
+      bubble_30: 2514463641562239013
+      bubble_31: -7781499749922382309
+      bubble_32: 7952541237313863078
+      bubble_33: -3453074031945929261
+      bubble_34: 4425287767888086226
+      bubble_35: 371293168452858697
+      bubble_36: 3207129614240131099
+      bubble_37: 4195202708777808254
+      bubble_38: 7395494221299317700
+      bubble_39: 6243966798389222588
+      bubble_4: -3401168524788556149
+      bubble_5: -2915209898500093834
+      bubble_6: -3159963330678721857
+      bubble_7: -8647914586829890496
+      bubble_8: -7401646535638379049
+      bubble_9: 8955974904342674111
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

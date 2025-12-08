@@ -126,7 +126,7 @@ public class TutorialManager : MonoBehaviour
             case TutorialStep.Summon:
                 FreezeTime();
                 instructionText.text = "아군을 소환하여 막으세요! [버튼 클릭]";
-                if (summonButtonHighlight) summonButtonHighlight.SetActive(true);
+                //if (summonButtonHighlight) summonButtonHighlight.SetActive(true);
                 break;
 
             case TutorialStep.TabOpen:
