@@ -33,6 +33,8 @@ public class StrongEnemyAI : MonoBehaviour
     public int defence = 0;
     public float moveSpeed = 2f;
     public int strongEnemyKillBonus = 50;
+    [Header("Loot Settings")]
+    public GameObject gemPrefab;
     [Header("UI")]
     public Slider healthSlider;
     public TextMeshProUGUI healthText;
@@ -292,6 +294,12 @@ public class StrongEnemyAI : MonoBehaviour
     IEnumerator Die()
     {
         PlayerStats.Instance.AddGold(strongEnemyKillBonus);
+
+        if (gemPrefab != null && Random.value <= ((boss) ? 1.0f : 0.5f))
+        {
+            Instantiate(gemPrefab, transform.position, Quaternion.identity);
+            Debug.Log("보스급 적에게서 젬 드랍!");
+        }
 
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.enabled = false;

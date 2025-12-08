@@ -522,6 +522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 0}
   moveSpeed: -1.2
 --- !u!114 &1256095982990806083
 MonoBehaviour:
@@ -535,6 +536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
+  myData: {fileID: 0}
   maxHealth: 150
   attackDamage: 30
   attackInterval: 1
@@ -552,6 +554,7 @@ MonoBehaviour:
   crumbleDuration: 2.5
   crumbleSinkDistance: 3
   crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 5468515264534212856, guid: 07ed2765831d47a4c95fe084a43e466e, type: 3}
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &2830091051791090565
 Animator:

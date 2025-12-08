@@ -81,7 +81,7 @@ public class GameManager : MonoBehaviour
         if (ProgramStarter.Instance != null)
         {
             stat = ProgramStarter.Instance.GetPlayerStatData();
-            gem = ProgramStarter.Instance.GetGemData(); gem = 2;
+            gem = ProgramStarter.Instance.GetGemData();
             gemText.text = "Gems: " + gem;
         }
         if (stat != null)
@@ -260,6 +260,15 @@ public class GameManager : MonoBehaviour
         }
 
         UpdateImage();
+    }
+
+    public void AddGem()
+    {
+        gem += 1;
+        gemText.text = "Gems: " + gem;
+
+        if (UnitStats.Instance.IsGameCleared)
+            ProgramStarter.Instance.SaveGemData(gem);
     }
 
     IEnumerator HitSuccessEffect(float duration, float slowMoFactor)

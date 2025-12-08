@@ -105,7 +105,8 @@ public class CharacterSelectionUI : MonoBehaviour
         // -------------------------------
         // GEM CHECK
         // -------------------------------
-        if (gems < upgradeCost)
+        int level = levels[currentIndex];
+        if (gems < upgradeCost || level >= 5)
         {
             Debug.Log("Not enough gems to upgrade!");
             return; // stop upgrade

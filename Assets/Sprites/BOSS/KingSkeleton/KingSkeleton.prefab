@@ -116,6 +116,7 @@ MonoBehaviour:
   defence: 0
   moveSpeed: -1.2
   strongEnemyKillBonus: 50
+  gemPrefab: {fileID: 5468515264534212856, guid: 07ed2765831d47a4c95fe084a43e466e, type: 3}
   healthSlider: {fileID: 6328289346124586950}
   healthText: {fileID: 0}
   attackRange: 6

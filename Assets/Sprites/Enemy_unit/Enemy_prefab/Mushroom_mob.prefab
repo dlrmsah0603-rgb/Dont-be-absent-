@@ -522,10 +522,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2534266055eb5be4c9655b21bd098f29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomUnitAttack
+  myData: {fileID: 0}
   maxHealth: 200
   attackDamage: 20
   attackInterval: 1
   defence: 0
+  enemyKillBounus: 5
   attackRange: 1.7
   enemyLayerMask:
     serializedVersion: 2
@@ -533,6 +535,12 @@ MonoBehaviour:
   healthSlider: {fileID: 5861849784184299298}
   IsTower: 0
   Invincible: 0
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 250
+  crumbleSinkDistance: 300
+  crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 5468515264534212856, guid: 07ed2765831d47a4c95fe084a43e466e, type: 3}
   gameClearPanelCanvasGroup: {fileID: 0}
   explosionRadius: 1.7
   sporeEffectPrefab: {fileID: 0}
@@ -548,6 +556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 0}
   moveSpeed: -1.5
 --- !u!95 &2830091051791090565
 Animator:

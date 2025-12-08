@@ -40,6 +40,9 @@ public class UnitStats : MonoBehaviour
     public float crumbleSinkDistance = 300.0f; // 아래로 꺼지는 깊이
     public float crumbleShakeIntensity = 0.2f; // 흔들림 강도
 
+    [Header("Loot Settings")]
+    public GameObject gemPrefab;
+
     // --- 내부 변수 ---
     protected int currentHealth;
     protected AutoWalk autoWalkScript;
@@ -377,7 +380,7 @@ public class UnitStats : MonoBehaviour
         if (IsTower == true)
         {
             if (IsGameCleared || IsBossSpawned) return;
-            if (gameObject.layer == 8) //적
+            if (gameObject.layer == 8) //적 타워
             {
                 Debug.Log("적 타워 파괴됨! EnemySpawner에게 보스 소환 명령!");
 
@@ -412,7 +415,7 @@ public class UnitStats : MonoBehaviour
                     }
                 }
             }
-            else if (gameObject.layer == 6) //아군
+            else if (gameObject.layer == 6) //아군 타워
             {
                 PlayerStats.Instance.Die();
             }
@@ -422,6 +425,12 @@ public class UnitStats : MonoBehaviour
             if (this.gameObject.layer == 8)
             {
                 PlayerStats.Instance.AddGold(enemyKillBounus);
+
+                if (gemPrefab != null && Random.value <= 0.05f)
+                {
+                    Instantiate(gemPrefab, transform.position, Quaternion.identity);
+                    Debug.Log("젬이 드랍되었습니다!");
+                }
             }
 
             Destroy(gameObject);
@@ -464,10 +473,12 @@ public class UnitStats : MonoBehaviour
     {
         if (gameClearPanelCanvasGroup.interactable == true) yield break;
 
+        ProgramStarter.Instance.SaveGemData(GameManager.Instance.gem);
         if (GameManager.Instance.currentStageIndex == GameManager.Instance.unlockedStage)
         {
             ProgramStarter.Instance.SaveUnlockedStageData(ProgramStarter.Instance.GetUnlockedStageData() + 1);
         }
+
         gameClearPanelCanvasGroup.interactable = true;
         gameClearPanelCanvasGroup.blocksRaycasts = true;
         float fadeDuration = 1.5f;
