@@ -76,10 +76,6 @@ Shader "Custom/NodeFx"
                 }
                 else if (_visitMode == 1)
                 {
-                    float lum = dot(color.rgb, float3(0.299F, 0.587F, 0.114F));
-                    float3 grey = lerp(color.rgb, lum.xxx, 0.6F);
-                    grey = lerp(grey, float3(0.1F, 0.1F, 0.1F), 0.5F);
-
                     half4 centerColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv) * _BaseColor;
 
                     float offset = 1.0F / 27.0F;
@@ -93,11 +89,19 @@ Shader "Custom/NodeFx"
 
                     float maxAlpha = 0.75F;
 
-                    color.rgb = lerp(grey, avg.rgb * float3(0.4F, 0.02F, 0.02F), maxAlpha * _proceed);
+                    float lum = dot(color.rgb, float3(0.299F, 0.587F, 0.114F));
+                    float3 grey = lerp(color.rgb, lum.xxx, 0.6F);
+                    float3 a = lerp(grey, color.rgb, 0.25F);
+
+                    color.rgb = lerp(a, avg.rgb * float3(0.4F, 0.02F, 0.02F), maxAlpha * _proceed);
                 }
                 else if (_visitMode == 2)
                 {
-                    // pass
+                    float lum = dot(color.rgb, float3(0.299F, 0.587F, 0.114F));
+                    float3 grey = lerp(color.rgb, lum.xxx, 0.6F);
+                    float3 a = lerp(grey, color.rgb, 0.25F);
+
+                    color.rgb = a;
                 }
 
                 return color;

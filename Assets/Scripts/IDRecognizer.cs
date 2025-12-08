@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class IDRecognizer : MonoBehaviour
 {
-    public uint id;
+    public uint visit = 0;
 
     public void OnClick()
     {

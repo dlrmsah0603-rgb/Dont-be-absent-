@@ -107,18 +107,20 @@ public class PlayerAttack : MonoBehaviour
         {
             Debug.Log(enemy.name + " 피격!");
 
+            int finalDamage = Mathf.RoundToInt(damage * (1.0F + GameManager.Instance.playerSkillStat.atk * 0.01F));
+
             // 3. 적의 UnitStats 스크립트를 가져와서 TakeDamage 함수 호출
             UnitStats enemyStats = enemy.GetComponent<UnitStats>();
             if (enemyStats != null)
             {
-                enemyStats.TakeDamage(damage);
+                enemyStats.TakeDamage(finalDamage);
             }
 
             // ★ 4. (새로 추가) 적의 StrongEnemyAI 스크립트도 가져와서 TakeDamage 함수 호출
             StrongEnemyAI strongEnemyStats = enemy.GetComponent<StrongEnemyAI>();
             if (strongEnemyStats != null)
             {
-                strongEnemyStats.TakeDamage(damage);
+                strongEnemyStats.TakeDamage(finalDamage);
             }
         }
     }

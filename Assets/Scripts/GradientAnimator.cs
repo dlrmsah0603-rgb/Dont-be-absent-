@@ -16,7 +16,6 @@ public class GradientAnimator : MonoBehaviour
     private Material lineInnerMat;
 
     // CB
-    public int visitMode = 0;
     public Vector3 dir;
     public Vector3 center;
 
@@ -27,10 +26,16 @@ public class GradientAnimator : MonoBehaviour
     // Stat System
     public SkillStatData skillStat;
 
+    private IDRecognizer idRcgnzr;
+    private BSP bspPointer;
+
     void Start()
     {
         // Stat System
         skillStat = GetComponent<AutoSelector>().skillStat;
+
+        idRcgnzr = transform.parent.GetComponent<IDRecognizer>();
+        bspPointer = GameObject.Find("BSPSystem").GetComponent<BSP>();
 
         // Mat
         nodeOuterMat = new Material(nodeShaderOuterImage.material);
@@ -50,7 +55,20 @@ public class GradientAnimator : MonoBehaviour
     {
         if (currTime >= maxTime)
         {
-
+            if (idRcgnzr.visit == 0)
+            {
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", 0);
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", 0);
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderOuterImage, ref lineOuterMat, "_visitMode", 0);
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", 0);
+            }
+            else if (idRcgnzr.visit == 1)
+            {
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", 2);
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", 2);
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderOuterImage, ref lineOuterMat, "_visitMode", 2);
+                MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", 2);
+            }
         }
         else if(proceed < 1.0F)
         {
@@ -73,11 +91,13 @@ public class GradientAnimator : MonoBehaviour
         if (nodeShaderOuterImage == null || nodeShaderInnerImage == null || lineShaderOuterImage == null || lineShaderInnerImage == null)
             return;
 
-        Debug.Log($"1. {skillStat == null}");
-        Debug.Log($"2. {GameManager.Instance.playerStats == null}");
-
         if (skillStat.money > GameManager.Instance.playerStats.currentGold)
             return;
+
+        if (idRcgnzr.visit != 1)
+            return;
+
+        ObjectGroup group = bspPointer.tree.SearchAndCheckVisit(transform.parent.gameObject, bspPointer.tree.root);
 
         GameManager.Instance.playerStats.SpendGold(skillStat.money);
 
