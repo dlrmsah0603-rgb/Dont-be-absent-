@@ -149,7 +149,7 @@ MonoBehaviour:
   - name: Reverse Impact
     sprite: {fileID: 7682282575128884014, guid: ec0ce027970a4814a860557338e34940, type: 3}
     type: 3
-    weight: 0.1
+    weight: 0.9
     atk: 0
     def: 0
     cd: 0
