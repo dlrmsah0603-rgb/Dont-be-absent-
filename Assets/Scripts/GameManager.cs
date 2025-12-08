@@ -206,7 +206,7 @@ public class GameManager : MonoBehaviour
                         dir.x = 1.0F;
                         dir.y = 0.0F;
 
-                        transform.position = transform.position + dir * 10.0F;
+                        //transform.position = transform.position + dir * 10.0F;
                     }
                 }
             }
