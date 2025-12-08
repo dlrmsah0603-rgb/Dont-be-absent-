@@ -36,6 +36,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private GameObject playerObject;
+    private Animator playerAnimator;
     public PlayerStats playerStats;
 
     [SerializeField]
@@ -45,6 +46,8 @@ public class GameManager : MonoBehaviour
     private GaugeManager gaugeManager;
 
     public int parryComboCount = 0;
+
+    private GameObject firePoint;
 
     void Awake()
     {
@@ -58,6 +61,8 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
+        firePoint = playerObject.transform.Find("FirePoint").gameObject;
+        playerAnimator = playerObject.GetComponent<Animator>();
 
         playerStats = playerObject.GetComponent<PlayerStats>();
         skImages = new Image[skObjects.Length];
@@ -108,6 +113,8 @@ public class GameManager : MonoBehaviour
     {
         if (type == SkillType.Shockwave_Slash)
         {
+            playerAnimator.SetTrigger("isAttacking");
+
             float radius = 2.0F;
             Vector2 center = playerObject.transform.position;
 
@@ -160,6 +167,8 @@ public class GameManager : MonoBehaviour
         }
         else if (type == SkillType.Parry_Chain_Breaker)
         {
+            playerAnimator.SetTrigger("isAttacking");
+
             float radius = 2.0F;
             Vector2 center = playerObject.transform.position;
 
@@ -169,7 +178,7 @@ public class GameManager : MonoBehaviour
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    hit.GetComponent<StrongEnemyAI>().TakeDamage(Mathf.RoundToInt(100.0F * (1.0F + playerSkillStat.atk * 0.01F * (float)parryComboCount)));
+                    hit.GetComponent<StrongEnemyAI>().TakeDamage(CalcDamage(100.0F));
                 }
             }
 
@@ -184,6 +193,8 @@ public class GameManager : MonoBehaviour
         }
         else if (type == SkillType.Reverse_Impact)
         {
+            playerAnimator.SetTrigger("isAttacking");
+
             float radius = 2.0F;
             Vector2 center = playerObject.transform.position;
 
@@ -213,12 +224,19 @@ public class GameManager : MonoBehaviour
         }
         else if (type == SkillType.Reflection_Shot)
         {
-            GameObject go = (GameObject)Instantiate(Resources.Load("smoke"), playerObject.transform.position, Quaternion.identity);
+            playerAnimator.SetTrigger("isAttacking");
+
+            GameObject go = (GameObject)Instantiate(Resources.Load("smoke"), firePoint.transform.position, Quaternion.identity);
             Destroy(go, 0.4F);
 
-            GameObject ammo = Instantiate((GameObject)Resources.Load("Ammo"), playerObject.transform.position, Quaternion.identity);
+            GameObject ammo = Instantiate((GameObject)Resources.Load("Ammo"), firePoint.transform.position, Quaternion.identity);
             ammo.GetComponent<AmmoCycle>().originDir = new Vector3(1.0F, 0.0F, 0.0F);
         }
+    }
+
+    int CalcDamage(float damage)
+    {
+        return Mathf.RoundToInt(100.0F * (1.0F + playerSkillStat.atk * 0.01F * (float)parryComboCount));
     }
 
     IEnumerator IRPhase(float seconds)
