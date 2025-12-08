@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
@@ -65,7 +66,7 @@ public class BSP : MonoBehaviour
     [SerializeField]
     private GameObject lineParent;
 
-    private BSPTree tree = new BSPTree();
+    public BSPTree tree = new BSPTree();
     private int depth = 4;
     private int totalNodeCount;
 
@@ -82,7 +83,7 @@ public class BSP : MonoBehaviour
             w.Add(0.5F);
         }
 
-        tree.skillList = ESRepeat.Pick((so_object as SkillStat).skills, w, totalNodeCount);
+        tree.skillList = ES.Pick((so_object as SkillStat).skills, w, totalNodeCount);
 
         tree.nodeParent = nodeParent;
         tree.lineParent = lineParent;
@@ -125,9 +126,9 @@ public class BSPNode
 
     /*
      * 실제 visitMode 컨트롤은 GradientAnimator에서 관리하고, 여기선 초기값만 설정
-     * visitMode = 0 : 방문 아예 안한 노드
-     * visitMode = 1 : 방문 할 예정인 노드 (또는 방문 가능한 노드)
-     * visitMode = 2 : 방문된 노드
+     * visitMode = 0 : 방문 불가 노드
+     * visitMode = 1 : 방문 가능 노드
+     * * visitMode = 2 : 방문된 노드
      */
     public int visitMode = 0;
 
@@ -145,6 +146,13 @@ public static class UnitySpawner
     {
         return Object.Instantiate(prefab, parent);
     }
+}
+
+public class ObjectGroup // SearchAndVisit함수전용
+{
+    public GameObject obj;
+    public GameObject oneObj;
+    public GameObject twoObj;
 }
 
 public class BSPTree
@@ -176,9 +184,65 @@ public class BSPTree
         node.one.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
         node.two.nodeObject.transform.Find("Button").GetComponent<GradientAnimator>().ConvertOn(2);
 
-        node.one.visitMode = 2;
-        node.two.visitMode = 2;
-        node.visitMode = 2;
+        node.one.nodeObject.GetComponent<IDRecognizer>().visit = 1;
+        node.two.nodeObject.GetComponent<IDRecognizer>().visit = 1;
+    }
+
+    public ObjectGroup SearchAndCheckVisit(GameObject currentNode, BSPNode node)
+    {
+        if (node.parent != null)
+        {
+            if(node.nodeObject != null)
+            {
+                if (currentNode == node.nodeObject)
+                {
+                    node.nodeObject.GetComponent<IDRecognizer>().visit = 2;
+
+                    if (node.one.nodeObject == null) // 마지막 노드에 왔다면
+                    {
+                        // 트리 초기화
+                    }
+                    else
+                    {
+                        node.one.nodeObject.GetComponent<IDRecognizer>().visit = 1;
+                    }
+
+                    if (node.two.nodeObject == null) // 마지막 노드에 왔다면
+                    {
+                        // 트리 초기화
+                    }
+                    else
+                    {
+                        node.two.nodeObject.GetComponent<IDRecognizer>().visit = 1;
+                    }
+
+                    ObjectGroup group = new ObjectGroup();
+                    group.obj = node.nodeObject;
+                    group.oneObj = node.one.nodeObject;
+                    group.twoObj = node.two.nodeObject;
+
+                    return group;
+                }
+            }
+        }
+
+        ObjectGroup result = null;
+
+        // 왼쪽 subtree
+        if (node.one != null)
+        {
+            result = SearchAndCheckVisit(currentNode, node.one);
+            if (result != null) return result;
+        }
+
+        // 오른쪽 subtree
+        if (node.two != null)
+        {
+            result = SearchAndCheckVisit(currentNode, node.two);
+            if (result != null) return result;
+        }
+
+        return null;
     }
 
     public void CreateRootNode(ref BSPNode root)

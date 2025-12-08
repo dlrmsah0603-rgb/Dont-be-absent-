@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &776435986262482979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7254621986856219774}
+  - component: {fileID: 1410154970399545936}
+  m_Layer: 0
+  m_Name: ComboDigits
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7254621986856219774
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776435986262482979}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1410154970399545936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776435986262482979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70ee4123884a7b24d80200c16ee03ea5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboObject
+  digitSprites:
+  - {fileID: 21300000, guid: f6d37044884ed5a46869366b07978183, type: 3}
+  - {fileID: 21300000, guid: 752f1836cb4929b44b18a14e014e443f, type: 3}
+  - {fileID: 21300000, guid: 2f19d05f8d12b2142ab77adb8ce13039, type: 3}
+  - {fileID: 21300000, guid: c0de3050197448b48aae24ac2ad70d69, type: 3}
+  - {fileID: 21300000, guid: e41e6930c37c0ae4da8e7a32cf57628c, type: 3}
+  - {fileID: 21300000, guid: f887fdea13b1bc143952870a3558940e, type: 3}
+  - {fileID: 21300000, guid: 3dcccc23b0752854cb3afac3ec6de049, type: 3}
+  - {fileID: 21300000, guid: 15246881d07a4dd48b0023dad28fd9d5, type: 3}
+  - {fileID: 21300000, guid: 9116a2f29957a7146a74b30192e0e706, type: 3}
+  - {fileID: 21300000, guid: efdc49cccdbfd3c46a09e2994e2c1116, type: 3}
+  lifeTime: 1
+  fadeTime: 0.5
+  floatAmount: 10
+  floatSpeed: 3
+  digitSpacing: 25
