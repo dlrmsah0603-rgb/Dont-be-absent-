@@ -39,9 +39,16 @@ public class GaugeManager : MonoBehaviour
     private void UpdateText()
     {
         for (int i = 0; i < gaugeBarCount; i++)
-            gaugeBars[i].SetActive(true);
+        {
+            if (gaugeBars[i] != null)
+                gaugeBars[i].SetActive(true);
+        }
+
         for (int i = gaugeBarCount; i < MAX_GAUGEBAR_COUNT; i++)
-            gaugeBars[i].SetActive(false);
+        {
+            if (gaugeBars[i] != null)
+                gaugeBars[i].SetActive(false);
+        }
 
         text.text = $"{gaugeBarCount} / 10";
     }
