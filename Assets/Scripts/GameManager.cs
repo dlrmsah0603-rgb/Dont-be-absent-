@@ -28,11 +28,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    // ★ 현재 선택된 스테이지 번호 (기본값 1)
+    // �� ���� ���õ� �������� ��ȣ (�⺻�� 1)
     public int currentStageIndex = 1;
     public int unlockedStage = 1;
 
-    // 플레이어 스탯 상태
+    // �÷��̾� ���� ����
     public PlayerStatData playerSkillStat = new PlayerStatData();
 
     [SerializeField]
@@ -58,7 +58,8 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        // 인스턴스 지정 및 유지
+
+        // �ν��Ͻ� ���� �� ����
         Instance = this;
 
         currentStageIndex = MoveScene.currentStage;
@@ -104,19 +105,19 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[0].cost);
-            Debug.Log("Q 스킬 사용");
+            Debug.Log("Q ?�킬 ?�용");
             ExecuteSkill(playerSkillStat.currentSkills[0].type);
         }
         else if (Input.GetKeyDown(KeyCode.W) && playerSkillStat.currentSkills[1].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[1].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[1].cost);
-            Debug.Log("W 스킬 사용");
+            Debug.Log("W ?�킬 ?�용");
             ExecuteSkill(playerSkillStat.currentSkills[1].type);
         }
         else if (Input.GetKeyDown(KeyCode.E) && playerSkillStat.currentSkills[2].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[2].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[2].cost);
-            Debug.Log("E 스킬 사용");
+            Debug.Log("E ?�킬 ?�용");
             ExecuteSkill(playerSkillStat.currentSkills[2].type);
         }
     }
@@ -146,7 +147,7 @@ public class GameManager : MonoBehaviour
                 GameObject go = (GameObject)Instantiate(Resources.Load("AttackFx"), playerObject.transform.position, Quaternion.identity);
                 Destroy(go, 0.4F);
 
-                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5초 동안 멈춤)
+                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5�� ���� ����)
 
                 if (CameraShake.Instance != null)
                 {

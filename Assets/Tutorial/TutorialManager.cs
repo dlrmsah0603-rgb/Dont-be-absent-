@@ -118,7 +118,7 @@ public class TutorialManager : MonoBehaviour
         isStepLocked = false;
 
         currentStep = step;
-        tutorialPanel.SetActive(true);
+        //tutorialPanel.SetActive(true);
 
         switch (step)
         {
