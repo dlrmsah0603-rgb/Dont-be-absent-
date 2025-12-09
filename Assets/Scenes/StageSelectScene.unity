@@ -221,6 +221,7 @@ GameObject:
   - component: {fileID: 42203167}
   - component: {fileID: 42203166}
   - component: {fileID: 42203165}
+  - component: {fileID: 42203168}
   m_Layer: 5
   m_Name: DNALabButton
   m_TagString: Untagged
@@ -342,6 +343,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 42203163}
   m_CullTransparentMesh: 1
+--- !u!114 &42203168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42203163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &294885992
 GameObject:
   m_ObjectHideFlags: 0
@@ -490,6 +503,7 @@ GameObject:
   - component: {fileID: 380231697}
   - component: {fileID: 380231696}
   - component: {fileID: 380231695}
+  - component: {fileID: 380231698}
   m_Layer: 5
   m_Name: Stage3
   m_TagString: Untagged
@@ -612,6 +626,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 380231693}
   m_CullTransparentMesh: 1
+--- !u!114 &380231698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 380231693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &520506481
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,6 +786,7 @@ GameObject:
   - component: {fileID: 606455984}
   - component: {fileID: 606455983}
   - component: {fileID: 606455982}
+  - component: {fileID: 606455985}
   m_Layer: 5
   m_Name: GoBackButton
   m_TagString: Untagged
@@ -863,8 +890,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 9099257497917699628, guid: 684d6a30463134f4982be7eaa7a0249a, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -881,6 +908,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 606455980}
   m_CullTransparentMesh: 1
+--- !u!114 &606455985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606455980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &632613652
 GameObject:
   m_ObjectHideFlags: 0
@@ -893,6 +932,7 @@ GameObject:
   - component: {fileID: 632613656}
   - component: {fileID: 632613655}
   - component: {fileID: 632613654}
+  - component: {fileID: 632613657}
   m_Layer: 5
   m_Name: Stage1
   m_TagString: Untagged
@@ -1015,6 +1055,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 632613652}
   m_CullTransparentMesh: 1
+--- !u!114 &632613657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632613652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &650117415
 GameObject:
   m_ObjectHideFlags: 0
@@ -1242,6 +1294,7 @@ GameObject:
   - component: {fileID: 785356936}
   - component: {fileID: 785356935}
   - component: {fileID: 785356934}
+  - component: {fileID: 785356937}
   m_Layer: 5
   m_Name: Stage4
   m_TagString: Untagged
@@ -1364,6 +1417,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 785356932}
   m_CullTransparentMesh: 1
+--- !u!114 &785356937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785356932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &837812485
 GameObject:
   m_ObjectHideFlags: 0
@@ -2406,8 +2471,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2682,6 +2747,7 @@ GameObject:
   - component: {fileID: 1262509821}
   - component: {fileID: 1262509820}
   - component: {fileID: 1262509819}
+  - component: {fileID: 1262509822}
   m_Layer: 5
   m_Name: SkillTreeButton
   m_TagString: Untagged
@@ -2803,6 +2869,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1262509817}
   m_CullTransparentMesh: 1
+--- !u!114 &1262509822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262509817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &1292291461
 GameObject:
   m_ObjectHideFlags: 0
@@ -3045,6 +3123,7 @@ GameObject:
   - component: {fileID: 1554686361}
   - component: {fileID: 1554686360}
   - component: {fileID: 1554686359}
+  - component: {fileID: 1554686362}
   m_Layer: 5
   m_Name: Stage5
   m_TagString: Untagged
@@ -3167,6 +3246,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1554686357}
   m_CullTransparentMesh: 1
+--- !u!114 &1554686362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554686357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &1806219503
 GameObject:
   m_ObjectHideFlags: 0
@@ -3315,6 +3406,7 @@ GameObject:
   - component: {fileID: 1956226759}
   - component: {fileID: 1956226758}
   - component: {fileID: 1956226757}
+  - component: {fileID: 1956226760}
   m_Layer: 5
   m_Name: Stage2
   m_TagString: Untagged
@@ -3437,6 +3529,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1956226755}
   m_CullTransparentMesh: 1
+--- !u!114 &1956226760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956226755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &1964498470
 GameObject:
   m_ObjectHideFlags: 0

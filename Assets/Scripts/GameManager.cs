@@ -41,8 +41,9 @@ public class GameManager : MonoBehaviour
     public PlayerStats playerStats;
     [HideInInspector]
     public int gem;
-
     public TMP_Text gemText;
+
+    public GameObject[] lockers;
 
     [SerializeField]
     private GameObject[] skObjects;
@@ -67,6 +68,19 @@ public class GameManager : MonoBehaviour
 
         currentStageIndex = MoveScene.currentStage;
         unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
+
+        for (int i = 0; i < 6; i++)
+            lockers[i].SetActive(false);
+
+        if (unlockedStage < 2)
+        {
+            lockers[3].SetActive(true);
+            lockers[4].SetActive(true);
+        }
+        if (unlockedStage < 3)
+        {
+            lockers[5].SetActive(true);
+        }
 
         gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
         firePoint = playerObject.transform.Find("FirePoint").gameObject;

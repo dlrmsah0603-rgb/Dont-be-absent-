@@ -261,10 +261,12 @@ public class StrongEnemyAI : MonoBehaviour
             float x = Random.Range(-1.0F, 1.0F); float y = Random.Range(-1.0F, 1.0F);
             Vector3 spawnPos = transform.position + new Vector3(x, 4.0F + y, 0.0F);
 
-            Instantiate(comboDigits, spawnPos, Quaternion.identity, canvas.transform)
-                .GetComponent<ComboObject>()
-                .ShowNumber(GameManager.Instance.parryComboCount);
-            // 축적된 패링 카운트 숫자 보여주기
+            if (gameObject.GetComponent<ComboObject>() != null) {
+                Instantiate(comboDigits, spawnPos, Quaternion.identity, canvas.transform)
+                    .GetComponent<ComboObject>()
+                    .ShowNumber(GameManager.Instance.parryComboCount);
+                // 축적된 패링 카운트 숫자 보여주기
+            }
 
             // 기존 코드
             StartCoroutine(ParrySuccessEffect(0.5f, 0f));// (0.5초 동안 멈춤)

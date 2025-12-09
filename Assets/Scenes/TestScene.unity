@@ -5689,71 +5689,6 @@ MonoBehaviour:
   audioSource: {fileID: 42647697}
   spawnSFX: {fileID: 8300000, guid: abf29a2d5f937a64ebb15eac565f224b, type: 3}
   spawnFailedSFX: {fileID: 8300000, guid: b3bcc17db3f0b1f44b7eb0aa740f524f, type: 3}
---- !u!1001 &807686970
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3.3366008
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.1077118
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3160543004810464918, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8439218841748259183, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8439218841748259183, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8764060636355053170, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
-      propertyPath: m_Name
-      value: BetrayerPrefab
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
 --- !u!1 &836948099
 GameObject:
   m_ObjectHideFlags: 0
@@ -8002,6 +7937,8 @@ MonoBehaviour:
     strongEnemyPrefabs: []
     strongEnemySpawnInterval: 0
     bossPrefab: {fileID: 0}
+  changeStage: 0
+  stageNum: 0
 --- !u!4 &1181917617
 Transform:
   m_ObjectHideFlags: 0
@@ -8516,6 +8453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
+  myData: {fileID: 0}
   maxHealth: 100000
   attackDamage: 0
   attackInterval: 1
@@ -8533,6 +8471,7 @@ MonoBehaviour:
   crumbleDuration: 250
   crumbleSinkDistance: 300
   crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!114 &1238097413
 MonoBehaviour:
@@ -8546,6 +8485,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 0}
   moveSpeed: 2
 --- !u!95 &1238097414
 Animator:
@@ -11350,6 +11290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 0}
   moveSpeed: 0
 --- !u!114 &1753018396
 MonoBehaviour:
@@ -11363,6 +11304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
+  myData: {fileID: 0}
   maxHealth: 2000
   attackDamage: 0
   attackInterval: 1
@@ -11380,6 +11322,7 @@ MonoBehaviour:
   crumbleDuration: 250
   crumbleSinkDistance: 300
   crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!50 &1753018397
 Rigidbody2D:
@@ -13894,4 +13837,3 @@ SceneRoots:
   - {fileID: 208766095}
   - {fileID: 1117081814}
   - {fileID: 1829424865}
-  - {fileID: 807686970}

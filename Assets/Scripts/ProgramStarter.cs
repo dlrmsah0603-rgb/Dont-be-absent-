@@ -55,14 +55,14 @@ public class ProgramStarter : MonoBehaviour
     {
         PlayerPrefs.DeleteAll();
 
-        PlayerPrefs.SetInt("UnlockedStage", 1);//
+        PlayerPrefs.SetInt("UnlockedStage", 0);//
         Debug.Log("UnlockedStage:" + PlayerPrefs.GetInt("UnlockedStage"));
 
         PlayerPrefs.SetString("PlayerStat", JsonUtility.ToJson(new PlayerStat(0f, 0f, 0f), true)); //
         Debug.Log("PlayerStat: " + PlayerPrefs.GetString("PlayerStat"));
 
         PlayerPrefs.SetInt("Gem", 0); //
-        PlayerPrefs.SetInt("Gem", 100);
+        //PlayerPrefs.SetInt("Gem", 100);
         Debug.Log("Gem: " + PlayerPrefs.GetInt("Gem"));
 
         List<UnitStat> unitList = new List<UnitStat>();

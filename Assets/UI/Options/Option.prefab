@@ -546,6 +546,7 @@ GameObject:
   - component: {fileID: 5290231676544125052}
   - component: {fileID: 1212203174827976131}
   - component: {fileID: 8332559088368609591}
+  - component: {fileID: 426505803801082586}
   m_Layer: 5
   m_Name: GoBackButton
   m_TagString: Untagged
@@ -667,6 +668,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &426505803801082586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4064354755928443613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
 --- !u!1 &5094511073347714212
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,6 +1109,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3613667635968544b30ac341931336e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveScene
+  warningText: {fileID: 0}
+  stageNum: 0
   destination: 6
 --- !u!1 &6999493750624839029
 GameObject:
@@ -1247,13 +1262,14 @@ GameObject:
   - component: {fileID: 813467027629137265}
   - component: {fileID: 4725255343700931799}
   - component: {fileID: 4738272753432743146}
+  - component: {fileID: 199403033394115192}
   m_Layer: 5
   m_Name: CreditsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8764937364109343191
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1368,3 +1384,15 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &199403033394115192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9172947125448236820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d2206b67de36b48acfd29c359c1ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickSound
