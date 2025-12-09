@@ -1,7 +1,5 @@
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.SubsystemsImplementation;
 
 public class AmmoCycle : MonoBehaviour
 {
@@ -9,6 +7,13 @@ public class AmmoCycle : MonoBehaviour
     private float speed = 15.0F;
 
     public Vector3 originDir = Vector2.zero;
+
+    private GameObject blood;
+
+    private void Start()
+    {
+        blood = (GameObject)Resources.Load("bloodo");
+    }
 
     void Update()
     {
@@ -22,11 +27,30 @@ public class AmmoCycle : MonoBehaviour
             Destroy(gameObject);
 
             // 적 피격 이벤트
+            float atk = GameManager.Instance.playerSkillStat.atk;
+            float pc = (float)GameManager.Instance.parryComboCount;
+            collider.gameObject.GetComponent<StrongEnemyAI>().TakeDamage(Mathf.RoundToInt(100.0F * (1.0F + atk * 0.01F * pc)));
 
-            // 파티클 생성
-            // 느려지는 효과
+            GameObject bloodObj = Instantiate(blood, collider.gameObject.transform.position, Quaternion.identity);
+            Destroy(bloodObj, 0.4F);
+
+            StartCoroutine(HitSuccessEffect(0.5F, 0.0F));
+
             // 사운드
-            // 적 HP감소
+        }
+    }
+
+    IEnumerator HitSuccessEffect(float duration, float slowMoFactor)
+    {
+        Time.timeScale = slowMoFactor;
+
+        yield return new WaitForSecondsRealtime(duration);
+
+        Time.timeScale = 1.0f;
+
+        //if (ParryEFXObject != null)
+        {
+
         }
     }
 }

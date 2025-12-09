@@ -554,7 +554,7 @@ MonoBehaviour:
   crumbleDuration: 2.5
   crumbleSinkDistance: 3
   crumbleShakeIntensity: 0.2
-  gemPrefab: {fileID: 5468515264534212856, guid: 07ed2765831d47a4c95fe084a43e466e, type: 3}
+  gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &2830091051791090565
 Animator:

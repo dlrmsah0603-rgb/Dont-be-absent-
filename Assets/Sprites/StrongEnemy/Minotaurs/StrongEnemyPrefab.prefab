@@ -433,7 +433,7 @@ MonoBehaviour:
   parrySound: {fileID: 8300000, guid: 8db0469e1e5e5244b8182de399b20ce7, type: 3}
   enemyType: 0
   maxHealth: 1000
-  attackDamage: 300
+  attackDamage: 100
   defence: 0
   moveSpeed: -1
   strongEnemyKillBonus: 50

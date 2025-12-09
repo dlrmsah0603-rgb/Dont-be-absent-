@@ -45,10 +45,10 @@ public class ProgramStarter : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            ResetSaveData();
+            if (!PlayerPrefs.HasKey("UnlockedStage"))
+                ResetSaveData();
             DontDestroyOnLoad(this);
         }
-        else Debug.Log("µðÁú°Ô");
     }
     
     public void ResetSaveData()

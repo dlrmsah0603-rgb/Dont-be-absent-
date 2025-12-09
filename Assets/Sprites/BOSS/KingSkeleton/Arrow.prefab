@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowProjectile
   speed: 15
-  damage: 20
+  damage: 100
   lifeTime: 0.6
   rotateTowardsDirection: 1
   targetLayers:

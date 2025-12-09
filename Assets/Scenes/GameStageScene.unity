@@ -3732,7 +3732,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 80}
+  m_AnchoredPosition: {x: 0, y: 40}
   m_SizeDelta: {x: 250, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &312241766
@@ -4103,7 +4103,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 160}
+  m_AnchoredPosition: {x: 0, y: 120}
   m_SizeDelta: {x: 250, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &346780305
@@ -5337,7 +5337,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uB354\uB098\uC544\uAC00\uAE30"
+  m_text: Continue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bff39add8f55e4946bdc666606380613, type: 2}
   m_sharedMaterial: {fileID: 7318505969996740807, guid: bff39add8f55e4946bdc666606380613, type: 2}
@@ -5968,7 +5968,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -160}
+  m_AnchoredPosition: {x: 0, y: -120}
   m_SizeDelta: {x: 250, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &460088965
@@ -7287,7 +7287,7 @@ MonoBehaviour:
     - {fileID: 8039964233948161679, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
     - {fileID: 1156781688994369979, guid: d88aa3e0822b0eb48a1cc541eee2ab92, type: 3}
     strongEnemySpawnInterval: 35
-    bossPrefab: {fileID: 8903807935356460888, guid: c015fa7f294c0d041ba52bd05cf396b5, type: 3}
+    bossPrefab: {fileID: 8764060636355053170, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
   - stageName: Stage 4
     BGImage: {fileID: 3526389274728207574, guid: a4ddb71aab2cd134db4fc9183a1667fe, type: 3}
     spawnInterval: 5
@@ -7306,7 +7306,7 @@ MonoBehaviour:
     - {fileID: 8039964233948161679, guid: 28c20ed6f2905f24a808c31016bb5c0d, type: 3}
     - {fileID: 1156781688994369979, guid: d88aa3e0822b0eb48a1cc541eee2ab92, type: 3}
     strongEnemySpawnInterval: 35
-    bossPrefab: {fileID: 8764060636355053170, guid: 732cf90513f5e204797b98102bdd1895, type: 3}
+    bossPrefab: {fileID: 6346964949616009756, guid: 5d3b5224adf37274989d0c4645c1a3e8, type: 3}
   - stageName: Stage 5
     BGImage: {fileID: -366963767407890878, guid: 29cae80dc29c5fd4187698481ff67fa9, type: 3}
     spawnInterval: 4
@@ -7997,6 +7997,7 @@ Transform:
   - {fileID: 1343426899}
   - {fileID: 1695676007}
   - {fileID: 224994725}
+  - {fileID: 2126674059}
   m_Father: {fileID: 676501249}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &605279672
@@ -12570,7 +12571,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -80}
+  m_AnchoredPosition: {x: 0, y: -40}
   m_SizeDelta: {x: 250, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1083075420
@@ -18107,7 +18108,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1683029514
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21693,7 +21694,7 @@ GameObject:
   - component: {fileID: 2015652063}
   - component: {fileID: 2015652062}
   - component: {fileID: 2015652061}
-  - component: {fileID: 2015652064}
+  - component: {fileID: 2018447447}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -21816,7 +21817,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015652059}
   m_CullTransparentMesh: 1
---- !u!114 &2015652064
+--- !u!114 &2018447447
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -22119,6 +22120,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2126674058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2126674059}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2126674059
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2126674058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.74, y: 1.24, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 605279671}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

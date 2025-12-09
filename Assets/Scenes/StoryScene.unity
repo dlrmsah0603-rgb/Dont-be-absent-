@@ -178,23 +178,23 @@ MonoBehaviour:
     - {fileID: 3275380214250651061, guid: cda6a6b3fe4b62d40b4054fe7a2a08d9, type: 3}
   - stageName: After2
     storyImages:
-    - {fileID: 1493261039532673232, guid: e1b1df46e00e2a444a75aa655cddc337, type: 3}
-    - {fileID: 3405893186746034484, guid: 0a9b5a072ce99be45b7bbc7588fdb9fd, type: 3}
-    - {fileID: -5702793755123549647, guid: c3108a5f9c375d843b0d28999488cab0, type: 3}
-    - {fileID: 7553331966183002858, guid: e577c8f6d2d79f2409b8b09cd27f0998, type: 3}
-    - {fileID: -7530938785629930495, guid: ffe141b21160f3e4f933f77da6165227, type: 3}
-    - {fileID: -1029259163934621174, guid: bda95ce8a818c0447a410ad7ee1a37d9, type: 3}
-    - {fileID: 5467097835570870545, guid: d3a19e256a5f13149a4f231ffa8591b0, type: 3}
-    - {fileID: 397272148985192589, guid: 7746424a3625b4d41a6b60131acee90b, type: 3}
-    - {fileID: 5895804572861990034, guid: 583cd63a42a731e4db5e618adfb5e1a0, type: 3}
-    - {fileID: -6480035491694507801, guid: 6e48728e6164e5e488152ed2d4efbf19, type: 3}
-    - {fileID: -3749090929236311700, guid: b234c0ba1431b4245b6c13b096b8ebcd, type: 3}
-    - {fileID: -2548476987912452415, guid: 00cc1fd1399b21241b4966230b1b1595, type: 3}
-    - {fileID: 8793784443596729056, guid: 79aab3750383aae42a7b2c45f38a3aff, type: 3}
-    - {fileID: 602694957185248743, guid: d422a7fa531bc094ab7ab03011277165, type: 3}
-    - {fileID: -6419133470001891057, guid: 2b18fbac478f1a8438d34e6645da1ad6, type: 3}
-    - {fileID: -2175496744810031784, guid: efc421fba828ae849bb7533300fc9e1d, type: 3}
-    - {fileID: 0}
+    - {fileID: -3394766945705249742, guid: d3c202efab11a1c40a714bb52e47ebea, type: 3}
+    - {fileID: 3274450736508780773, guid: 213e05b6884087f45b99f87f1d89ccd3, type: 3}
+    - {fileID: 7417283530576000987, guid: d8975a99872ab464dad1cedf8d4e64ac, type: 3}
+    - {fileID: -4746930197071107714, guid: f62a2ff9afe44504d963c793497cbd5c, type: 3}
+    - {fileID: -821837067293059947, guid: b1d8c9898b4dbb944899ad72e55887c7, type: 3}
+    - {fileID: 1572376271508219555, guid: 3671d50228f8d774ea045e690c7f07b7, type: 3}
+    - {fileID: 5976520039648212830, guid: c6e60955f64a4344a9be0a1b3ac4ba70, type: 3}
+    - {fileID: 5832740747260301069, guid: 0d0a5ece6fc77354b8457c46dc91ee44, type: 3}
+    - {fileID: 4466487097475129436, guid: 253bb7128710f2c4c9befcc523271772, type: 3}
+    - {fileID: -8807630844282284524, guid: 85d32f70dc9053442a4be6b540411364, type: 3}
+    - {fileID: 7659421431449761171, guid: 02f0d1de0d0b6de44841338d0bd815fe, type: 3}
+    - {fileID: 9019223424223984736, guid: 7710ac153af0eb044a07f1f1e7ec59c4, type: 3}
+    - {fileID: 801229683283829719, guid: a78efa15e709e844aaca41097830e59d, type: 3}
+    - {fileID: 4573083123875181100, guid: 66ed0c756002cf047af7915a4aad89e9, type: 3}
+    - {fileID: 759216702689018146, guid: 39d121bbdd43cbc4f9724cb0b782a11d, type: 3}
+    - {fileID: 9102859245165907816, guid: 56307bc35ed70e2489cf9284f7001bad, type: 3}
+    - {fileID: 1948447458444777260, guid: 46f915073452e0f438d156cf0821006f, type: 3}
   - stageName: After3
     storyImages:
     - {fileID: 1493261039532673232, guid: e1b1df46e00e2a444a75aa655cddc337, type: 3}

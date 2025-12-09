@@ -48,7 +48,7 @@ public class ArrowProjectile : MonoBehaviour
             }
 
             // 충돌 이펙트가 있다면 여기서 생성 (Instantiate)
-            //Destroy(gameObject); // 화살 삭제
+            Destroy(gameObject); // 화살 삭제
         }
         // (선택사항) 땅이나 벽에 닿으면 삭제
         else if (other.gameObject.layer == LayerMask.NameToLayer("Ground"))

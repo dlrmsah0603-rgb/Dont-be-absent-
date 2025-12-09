@@ -524,7 +524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MushroomUnitAttack
   myData: {fileID: 0}
   maxHealth: 200
-  attackDamage: 20
+  attackDamage: 50
   attackInterval: 1
   defence: 0
   enemyKillBounus: 5
