@@ -20,7 +20,8 @@ public class MoveScene : MonoBehaviour
         DNALabScene,
         SkillTreeScene,
         GameStageScene,
-        CreditsScene
+        CreditsScene,
+        StoryScene
     };
 
     public scene destination;
@@ -35,7 +36,12 @@ public class MoveScene : MonoBehaviour
             destinationScene = "OptionScene";
 
         else if (destination == scene.StageSelectScene)
-            destinationScene = "StageSelectScene";
+        {
+            if (ProgramStarter.Instance.GetUnlockedStageData() == 0)
+                destinationScene = "StoryScene";
+            else
+                destinationScene = "StageSelectScene";
+        }
 
         else if (destination == scene.DNALabScene)
             destinationScene = "DNALabScene";
@@ -64,6 +70,9 @@ public class MoveScene : MonoBehaviour
 
         else if (destination == scene.CreditsScene)
             destinationScene = "CreditsScene";
+
+        else if (destination == scene.StoryScene)
+            destinationScene = "StoryScene";
 
         SceneManager.LoadScene(destinationScene);
     }

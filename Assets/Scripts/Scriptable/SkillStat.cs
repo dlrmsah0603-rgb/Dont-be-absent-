@@ -12,9 +12,14 @@ public enum SkillNodeType
 public enum SkillType : int
 {
     None = 0,
+
     Shockwave_Slash,
     Sanctuary_Pulse,
     Parry_Chain_Breaker,
+
+    Iron_Rebound,
+    Reverse_Impact,
+    Reflection_Shot,
 
     Count,
 }

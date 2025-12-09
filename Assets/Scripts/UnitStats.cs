@@ -473,12 +473,6 @@ public class UnitStats : MonoBehaviour
     {
         if (gameClearPanelCanvasGroup.interactable == true) yield break;
 
-        ProgramStarter.Instance.SaveGemData(GameManager.Instance.gem);
-        if (GameManager.Instance.currentStageIndex == GameManager.Instance.unlockedStage)
-        {
-            ProgramStarter.Instance.SaveUnlockedStageData(ProgramStarter.Instance.GetUnlockedStageData() + 1);
-        }
-
         gameClearPanelCanvasGroup.interactable = true;
         gameClearPanelCanvasGroup.blocksRaycasts = true;
         float fadeDuration = 1.5f;

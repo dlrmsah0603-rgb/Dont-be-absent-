@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using NUnit.Framework.Constraints;
+using Unity.Burst.CompilerServices;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
@@ -58,6 +59,9 @@ public class StrongEnemyAI : MonoBehaviour
     public bool boss = false;
 
     private GaugeManager gaugeManger;
+
+    private GameObject comboDigits;
+    private GameObject canvas;
     #endregion
 
     // (Awake, Start, FixedUpdate는 기존과 동일)
@@ -67,6 +71,9 @@ public class StrongEnemyAI : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         gaugeManger = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
+
+        comboDigits = (GameObject)Resources.Load("ComboDigits");
+        canvas = GameObject.Find("EmptyCanvas");
     }
 
     void Start()
@@ -247,9 +254,20 @@ public class StrongEnemyAI : MonoBehaviour
         // B. 패링 성공 시 (이펙트 + 데미지 무효)
         if (attackWasParried)
         {
-            // 패링성공시 게이지바 축적
+            // 패링성공시 게이지바 축적 & 패링 카운트 축적
             gaugeManger.AddCount(1);
-            
+            GameManager.Instance.parryComboCount += 1;
+
+            float x = Random.Range(-1.0F, 1.0F); float y = Random.Range(-1.0F, 1.0F);
+            Vector3 spawnPos = transform.position + new Vector3(x, 4.0F + y, 0.0F);
+
+            if (gameObject.GetComponent<ComboObject>() != null) {
+                Instantiate(comboDigits, spawnPos, Quaternion.identity, canvas.transform)
+                    .GetComponent<ComboObject>()
+                    .ShowNumber(GameManager.Instance.parryComboCount);
+                // 축적된 패링 카운트 숫자 보여주기
+            }
+
             // 기존 코드
             StartCoroutine(ParrySuccessEffect(0.5f, 0f));// (0.5초 동안 멈춤)
 
@@ -261,12 +279,19 @@ public class StrongEnemyAI : MonoBehaviour
 
             return;
         }
+        else
+        {
+            GameManager.Instance.parryComboCount = 0;
+        }
+
         foreach (Collider2D hit in targets)
         {
             PlayerStats player = hit.GetComponent<PlayerStats>();
             if (player != null)
             {
-                player.TakeDamage(attackDamage);
+                float defensePercent = Mathf.Min(GameManager.Instance.playerSkillStat.def * 0.01F, 0.9F);
+                player.TakeDamage(Mathf.RoundToInt(attackDamage * (1.0F - defensePercent)));
+
                 continue;
             }
             UnitStats unit = hit.GetComponent<UnitStats>();

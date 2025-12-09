@@ -28,11 +28,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    // ¡Ú ÇöÀç ¼±ÅÃµÈ ½ºÅ×ÀÌÁö ¹øÈ£ (±âº»°ª 1)
+    // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ãµï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È£ (ï¿½âº»ï¿½ï¿½ 1)
     public int currentStageIndex = 1;
     public int unlockedStage = 1;
 
-    // ÇÃ·¹ÀÌ¾î ½ºÅÈ »óÅÂ
+    // ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     public PlayerStatData playerSkillStat = new PlayerStatData();
 
     [SerializeField]
@@ -40,14 +40,17 @@ public class GameManager : MonoBehaviour
     public PlayerStats playerStats;
     [HideInInspector]
     public int gem;
-
     public TMP_Text gemText;
+
+    public GameObject[] lockers;
 
     [SerializeField]
     private GameObject[] skObjects;
     private Image[] skImages;
 
     private GaugeManager gaugeManager;
+
+    public int parryComboCount = 0;
 
     void Awake()
     {
@@ -56,11 +59,25 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
         // ÀÎ½ºÅÏ½º ÁöÁ¤ ¹× À¯Áö
         Instance = this;
 
         currentStageIndex = MoveScene.currentStage;
         unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
+
+        for (int i = 0; i < 6; i++)
+            lockers[i].SetActive(false);
+
+        if (unlockedStage < 2)
+        {
+            lockers[3].SetActive(true);
+            lockers[4].SetActive(true);
+        }
+        if (unlockedStage < 3)
+        {
+            lockers[5].SetActive(true);
+        }
 
         gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
 
@@ -102,20 +119,20 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[0].cost);
-            Debug.Log("½ºÅ³Q ¹ßµ¿");
+            Debug.Log("Q ?¤í‚¬ ?¬ìš©");
             ExecuteSkill(playerSkillStat.currentSkills[0].type);
         }
         else if (Input.GetKeyDown(KeyCode.W) && playerSkillStat.currentSkills[1].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[1].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[1].cost);
-            Debug.Log("½ºÅ³W ¹ßµ¿");
-            ExecuteSkill(playerSkillStat.currentSkills[0].type);
+            Debug.Log("W ?¤í‚¬ ?¬ìš©");
+            ExecuteSkill(playerSkillStat.currentSkills[1].type);
         }
         else if (Input.GetKeyDown(KeyCode.E) && playerSkillStat.currentSkills[2].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[2].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[2].cost);
-            Debug.Log("½ºÅ³E ¹ßµ¿");
-            ExecuteSkill(playerSkillStat.currentSkills[0].type);
+            Debug.Log("E ?¤í‚¬ ?¬ìš©");
+            ExecuteSkill(playerSkillStat.currentSkills[2].type);
         }
     }
 
@@ -144,7 +161,7 @@ public class GameManager : MonoBehaviour
                 GameObject go = (GameObject)Instantiate(Resources.Load("AttackFx"), playerObject.transform.position, Quaternion.identity);
                 Destroy(go, 0.4F);
 
-                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5ÃÊ µ¿¾È ¸ØÃã)
+                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
 
                 if (CameraShake.Instance != null)
                 {
@@ -180,30 +197,75 @@ public class GameManager : MonoBehaviour
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
 
-            bool hitFlag = false;
             foreach (var hit in hits)
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    hitFlag = true;
-
-                    hit.GetComponent<StrongEnemyAI>().ApplyStunAndDamage(3.0F, 200);
+                    hit.GetComponent<StrongEnemyAI>().TakeDamage(Mathf.RoundToInt(100.0F * (1.0F + playerSkillStat.atk * 0.01F * (float)parryComboCount)));
                 }
             }
 
-            if (hitFlag)
+            GameObject go = (GameObject)Instantiate(Resources.Load("lit"), playerObject.transform.position, Quaternion.identity);
+            Destroy(go, 0.4F);
+
+            parryComboCount = 0;
+        }
+        else if (type == SkillType.Iron_Rebound)
+        {
+            StartCoroutine(IRPhase(3.0F));
+        }
+        else if (type == SkillType.Reverse_Impact)
+        {
+            float radius = 2.0F;
+            Vector2 center = playerObject.transform.position;
+
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
+
+            foreach (var hit in hits)
             {
-                GameObject go = (GameObject)Instantiate(Resources.Load("AttackFx"), playerObject.transform.position, Quaternion.identity);
-                Destroy(go, 0.4F);
-
-                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5ÃÊ µ¿¾È ¸ØÃã)
-
-                if (CameraShake.Instance != null)
+                if (hit.CompareTag("Enemy"))
                 {
-                    CameraShake.Instance.Shake(0.01f, 0.05f);
+                    Rigidbody2D rigid = hit.GetComponent<Rigidbody2D>();
+                    rigid.bodyType = RigidbodyType2D.Dynamic;
+
+                    if (rigid)
+                    {
+                        Vector2 dir = ((Vector2)hit.transform.position - center).normalized;
+
+                        rigid.bodyType = RigidbodyType2D.Dynamic;
+                        rigid.linearVelocity = Vector2.zero;
+
+                        dir.x = 1.0F;
+                        dir.y = 0.0F;
+
+                        //transform.position = transform.position + dir * 10.0F;
+                    }
                 }
             }
         }
+        else if (type == SkillType.Reflection_Shot)
+        {
+            GameObject go = (GameObject)Instantiate(Resources.Load("smoke"), playerObject.transform.position, Quaternion.identity);
+            Destroy(go, 0.4F);
+
+            GameObject ammo = Instantiate((GameObject)Resources.Load("Ammo"), playerObject.transform.position, Quaternion.identity);
+            ammo.GetComponent<AmmoCycle>().originDir = new Vector3(1.0F, 0.0F, 0.0F);
+        }
+    }
+
+    IEnumerator IRPhase(float seconds)
+    {
+        GameObject go = (GameObject)Instantiate(Resources.Load("bubbleo"), playerObject.transform.position, Quaternion.identity, playerObject.transform);
+
+        float prevArmorment = playerSkillStat.def;
+        playerSkillStat.def *= 3.0F;
+
+        yield return new WaitForSeconds(seconds);
+
+        playerSkillStat.def = prevArmorment;
+        Destroy(go);
+
+        yield return null;
     }
 
     private void UpdateImage()
