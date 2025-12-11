@@ -72,12 +72,12 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < 6; i++)
             lockers[i].SetActive(false);
 
-        if (unlockedStage < 2)
+        if (unlockedStage < 3)
         {
             lockers[3].SetActive(true);
             lockers[4].SetActive(true);
         }
-        if (unlockedStage < 3)
+        if (unlockedStage < 4)
         {
             lockers[5].SetActive(true);
         }
@@ -118,7 +118,7 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Application.Quit();
+            //Application.Quit();
         }
 
         if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)

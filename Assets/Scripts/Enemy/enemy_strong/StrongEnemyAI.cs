@@ -23,7 +23,8 @@ public class StrongEnemyAI : MonoBehaviour
         KingSkeleton,
         Bringer,
         EvilWizard,
-        Betrayer
+        Betrayer,
+        NightBorne
     }
     [Header("Enemy Type Selection")]
     public EnemyType enemyType; // 여기서 몹 종류를 고르세요!
@@ -318,6 +319,12 @@ public class StrongEnemyAI : MonoBehaviour
     }
     IEnumerator Die()
     {
+        if (boss == true)
+        {
+            Debug.Log("게임 클리어!");
+            UnitStats.Instance.IsGameCleared = true;
+        }
+
         PlayerStats.Instance.AddGold(strongEnemyKillBonus);
 
         if (gemPrefab != null && Random.value <= ((boss) ? 1.0f : 0.5f))
@@ -331,12 +338,6 @@ public class StrongEnemyAI : MonoBehaviour
         anim.StopPlayback();
         anim.SetTrigger("die");
         yield return new WaitForSeconds(1.5f);
-
-        if (boss == true)
-        {
-            Debug.Log("게임 클리어!");
-            UnitStats.Instance.IsGameCleared = true;
-        }
 
         Destroy(gameObject);
     }
@@ -447,7 +448,7 @@ public class StrongEnemyAI : MonoBehaviour
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
                         Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
                     }
                     break;
                 case EnemyType.EvilWizard: // ★ 추가!
@@ -466,17 +467,44 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
+                case EnemyType.NightBorne: // ★ 추가!
+                    if (NightBornePatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                    }
+                    break;
                 default:
                     break;
             }
 
             yield return new WaitForSeconds(1.0f);
         }
-        // (교전 종료 로직)
+        // 1. 타겟 정보 초기화
         currentTarget_Unit = null;
+
+        // 2. 상태값 초기화
         isEngaged = false;
         isMoving = true;
-        if (anim != null) anim.SetBool("isWalking", true);
+
+        // 3. 애니메이션 다시 걷기로 변경
+        if (anim != null)
+        {
+            anim.ResetTrigger("doAttack"); // 혹시 남아있을 공격 트리거 끄기
+            anim.SetBool("isWalking", true);
+        }
+
+        // 4. ★ 물리 엔진 강제 복구 (이게 핵심!)
+        if (rb != null)
+        {
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            // 즉시 속도 적용 (FixedUpdate 기다리지 않고 바로 출발)
+            rb.linearVelocity = new Vector2(moveSpeed, 0f);
+        }
+
+        // 5. 코루틴 변수 비우기
+        attackPatternCoroutine = null;
     }
 
     IEnumerator StrongAttackPattern_Player()
@@ -524,7 +552,7 @@ public class StrongEnemyAI : MonoBehaviour
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
                         Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
                     }
                     break;
                 case EnemyType.EvilWizard: // ★ 추가!
@@ -543,6 +571,14 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
+                case EnemyType.NightBorne: // ★ 추가!
+                    if (NightBornePatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                    }
+                    break;
                 default:
                     break;
             }
@@ -550,10 +586,30 @@ public class StrongEnemyAI : MonoBehaviour
             yield return new WaitForSeconds(1.0f);
         }
         // (교전 종료 로직)
+        // 1. 타겟 정보 초기화
         currentTarget_Player = null;
+
+        // 2. 상태값 초기화
         isEngaged = false;
         isMoving = true;
-        if (anim != null) anim.SetBool("isWalking", true);
+
+        // 3. 애니메이션 다시 걷기로 변경
+        if (anim != null)
+        {
+            anim.ResetTrigger("doAttack"); // 혹시 남아있을 공격 트리거 끄기
+            anim.SetBool("isWalking", true);
+        }
+
+        // 4. ★ 물리 엔진 강제 복구 (이게 핵심!)
+        if (rb != null)
+        {
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            // 즉시 속도 적용 (FixedUpdate 기다리지 않고 바로 출발)
+            rb.linearVelocity = new Vector2(moveSpeed, 0f);
+        }
+
+        // 5. 코루틴 변수 비우기
+        attackPatternCoroutine = null;
     }
 
 

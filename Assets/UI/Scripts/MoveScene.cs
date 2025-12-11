@@ -72,7 +72,10 @@ public class MoveScene : MonoBehaviour
             destinationScene = "CreditsScene";
 
         else if (destination == scene.StoryScene)
+        {
+            PlayerPrefs.Save();
             destinationScene = "StoryScene";
+        }
 
         SceneManager.LoadScene(destinationScene);
     }

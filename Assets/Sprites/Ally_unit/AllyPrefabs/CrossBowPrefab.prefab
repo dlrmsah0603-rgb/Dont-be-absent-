@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
   myData: {fileID: 11400000, guid: 09c0a5672594b41289e29d3295acb5e9, type: 2}
-  maxHealth: 70
+  maxHealth: 50
   attackDamage: 50
   attackInterval: 1
   defence: 0
@@ -213,6 +213,7 @@ MonoBehaviour:
   crumbleDuration: 2.5
   crumbleSinkDistance: 3
   crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!95 &1965601401904100332
 Animator:

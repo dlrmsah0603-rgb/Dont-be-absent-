@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhysicsUnitAttack
   myData: {fileID: 11400000, guid: 4f6de8b6a5c91421aade045e9f548c0c, type: 2}
-  maxHealth: 80
+  maxHealth: 40
   attackDamage: 20
   attackInterval: 1
   defence: 0
@@ -213,6 +213,7 @@ MonoBehaviour:
   crumbleDuration: 2.5
   crumbleSinkDistance: 3
   crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
   applePrefab: {fileID: 2365625603375735858, guid: d2d52b551b385894488cb5f9c0f087ce, type: 3}
   spawnHeightOffset: 2

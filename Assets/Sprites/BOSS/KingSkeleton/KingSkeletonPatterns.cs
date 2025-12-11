@@ -41,10 +41,10 @@ public class KingSkeletonPatterns : MonoBehaviour
         if (targetTR == null) yield break;
 
         int patternSelect;
-        do
-        {
+        //do
+        //{
             patternSelect = Random.Range(0, 3);
-        } while (patternSelect == 0 && !IsTargetInMeleeRange(bossTR, targetTR));
+        //} while (patternSelect == 0 && !IsTargetInMeleeRange(bossTR, targetTR));
 
         switch (patternSelect)
         {

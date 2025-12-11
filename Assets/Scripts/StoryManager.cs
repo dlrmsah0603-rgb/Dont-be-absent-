@@ -109,7 +109,7 @@ public class StoryManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("스토리 종료! 게임 씬으로 이동합니다.");
+        Debug.Log("스토리 종료! 게임 씬으로 이동합니다." + s);
         ProgramStarter.Instance.SaveUnlockedStageData(s + 1);
         SceneManager.LoadScene(nextSceneName);
     }

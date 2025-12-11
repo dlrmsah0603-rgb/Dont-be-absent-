@@ -197,7 +197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicUnitAttack
   myData: {fileID: 11400000, guid: e43b45f2fd1a64e98992ee4e01e4b81a, type: 2}
-  maxHealth: 50
+  maxHealth: 10
   attackDamage: 30
   attackInterval: 3
   defence: 0
@@ -214,6 +214,7 @@ MonoBehaviour:
   crumbleDuration: 2.5
   crumbleSinkDistance: 3
   crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
   musicalNotePrefab: {fileID: 3422393187276759454, guid: 2d3dfb804bdf8574ca41de308f837968, type: 3}
   shootPoint: {fileID: 7619159429579154137}
