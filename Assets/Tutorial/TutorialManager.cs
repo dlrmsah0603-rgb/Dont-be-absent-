@@ -10,24 +10,24 @@ public class TutorialManager : MonoBehaviour
 
     public enum TutorialStep
     {
-        Move,
-        SummonWait,
-        Summon,
-        TabOpen,
-        SkillSelect,
-        BossSpawn,
-        ParryTime,
-        Loot,
-        Finished
+        Move,           // 1. 이동 (A, D)
+        SummonWait,     // 2. 적 등장 대기
+        Summon,         // 3. 아군 소환 (버튼 클릭)
+        TabOpen,        // 4. 스킬창 열기 (Tab)
+        SkillSelect,    // 5. 스킬 찍기 (버튼 클릭)
+        BossSpawn,      // 6. 보스 등장 및 이동 대기
+        ParryTime,      // 7. 공격 순간 시간 정지 (스페이스바 유도)
+        Loot,           // 8. 젬 드랍 및 획득
+        Finished        // 9. 끝
     }
 
     [Header("Current Status")]
     public TutorialStep currentStep;
 
     [Header("UI References")]
-    public GameObject tutorialPanel;
-    public TMP_Text instructionText;
-    //public GameObject summonButtonHighlight; 
+    public GameObject tutorialPanel;    // 전체 패널
+    public TMP_Text instructionText;    // 지시 사항 텍스트 ("A, D로 이동하세요" 등)
+    //public GameObject summonButtonHighlight; // 소환 버튼 강조용 화살표 등
 
     [Header("Game Objects")]
     public GameObject enemyPrefab;
@@ -57,11 +57,13 @@ public class TutorialManager : MonoBehaviour
         CheckInput();
     }
 
+    // --- 단계별 입력 체크 및 해금 로직 ---
     void CheckInput()
     {
         switch (currentStep)
         {
             case TutorialStep.Move:
+                // 시간은 멈춰있고, A나 D를 눌러야 풀림
                 if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
                 {
                     // ★ 3. 조건을 만족하자마자 잠금! (이제 2초 동안 키 눌러도 무시됨)
