@@ -23,7 +23,8 @@ public class StrongEnemyAI : MonoBehaviour
         KingSkeleton,
         Bringer,
         EvilWizard,
-        Betrayer
+        Betrayer,
+        NightBorne
     }
     [Header("Enemy Type Selection")]
     public EnemyType enemyType; // 여기서 몹 종류를 고르세요!
@@ -466,6 +467,14 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
+                case EnemyType.NightBorne: // ★ 추가!
+                    if (NightBornePatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                    }
+                    break;
                 default:
                     break;
             }
@@ -560,6 +569,14 @@ public class StrongEnemyAI : MonoBehaviour
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
                         Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
                         yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                    }
+                    break;
+                case EnemyType.NightBorne: // ★ 추가!
+                    if (NightBornePatterns.Instance != null)
+                    {
+                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
+                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
                 default:
