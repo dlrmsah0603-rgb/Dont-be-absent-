@@ -4605,6 +4605,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 0}
   moveSpeed: 0
 --- !u!114 &384392312
 MonoBehaviour:
@@ -4618,10 +4619,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
+  myData: {fileID: 0}
   maxHealth: 2000
   attackDamage: 0
   attackInterval: 1
   defence: 0
+  enemyKillBounus: 5
   attackRange: 1.5
   enemyLayerMask:
     serializedVersion: 2
@@ -4629,8 +4632,14 @@ MonoBehaviour:
   healthSlider: {fileID: 0}
   IsTower: 0
   Invincible: 0
-  gameClearPanelCanvasGroup: {fileID: 0}
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 250
+  crumbleSinkDistance: 300
+  crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   currentHealth: 0
+  gameClearPanelCanvasGroup: {fileID: 0}
 --- !u!50 &384392313
 Rigidbody2D:
   serializedVersion: 5
@@ -6315,6 +6324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3212146cc559d448b1caf035132670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoWalk
+  myData: {fileID: 0}
   moveSpeed: 0
 --- !u!114 &472820111
 MonoBehaviour:
@@ -6328,10 +6338,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
+  myData: {fileID: 0}
   maxHealth: 2000
   attackDamage: 0
   attackInterval: 1
   defence: 0
+  enemyKillBounus: 5
   attackRange: 1.5
   enemyLayerMask:
     serializedVersion: 2
@@ -6339,8 +6351,14 @@ MonoBehaviour:
   healthSlider: {fileID: 755920177}
   IsTower: 1
   Invincible: 0
-  gameClearPanelCanvasGroup: {fileID: 1003330339}
+  IsBossSpawned: 0
+  IsGameCleared: 0
+  crumbleDuration: 250
+  crumbleSinkDistance: 300
+  crumbleShakeIntensity: 0.2
+  gemPrefab: {fileID: 0}
   currentHealth: 0
+  gameClearPanelCanvasGroup: {fileID: 1003330339}
 --- !u!50 &472820112
 Rigidbody2D:
   serializedVersion: 5
@@ -7017,6 +7035,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 605279671}
   smoothSpeed: 4
+  cameraMax: 23
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7151,11 +7170,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   stageConfigs:
   - stageName: test
+    BGImage: {fileID: 0}
     spawnInterval: 3
     enemies: []
-    BossPrefab: {fileID: 4498072606154320892, guid: 5c64eb4d28f7f65488981c0aea0a31a6, type: 3}
-    strongEnemySpawnTime: 2
+    strongEnemyPrefabs: []
+    strongEnemySpawnInterval: 0
+    bossPrefab: {fileID: 0}
   spawnPoint: {fileID: 1601395307}
+  bossSpawnPoint: {fileID: 0}
+  data:
+    stageName: 
+    BGImage: {fileID: 0}
+    spawnInterval: 0
+    enemies: []
+    strongEnemyPrefabs: []
+    strongEnemySpawnInterval: 0
+    bossPrefab: {fileID: 0}
+  BG: {fileID: 0}
+  changeStage: 0
+  stageNum: 0
 --- !u!1 &547618273
 GameObject:
   m_ObjectHideFlags: 0
@@ -16762,6 +16795,9 @@ MonoBehaviour:
   unlockedStage: 1
   playerObject: {fileID: 605279667}
   playerStats: {fileID: 0}
+  gem: 0
+  gemText: {fileID: 0}
+  lockers: []
   skObjects:
   - {fileID: 349036843}
   - {fileID: 1766822607}

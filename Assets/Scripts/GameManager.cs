@@ -82,7 +82,10 @@ public class GameManager : MonoBehaviour
             lockers[5].SetActive(true);
         }
 
-        gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
+        GameObject go = GameObject.Find("GaugeManager");
+        if (go != null)
+            gaugeManager = go.GetComponent<GaugeManager>();
+
         firePoint = playerObject.transform.Find("FirePoint").gameObject;
         playerAnimator = playerObject.GetComponent<Animator>();
 
@@ -123,22 +126,25 @@ public class GameManager : MonoBehaviour
             //Application.Quit();
         }
 
+        if (gaugeManager == null)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[0].cost);
-            Debug.Log("Q ?¤í‚¬ ?¬ìš©");
+            Debug.Log("Q ½ºÅ³ »ç¿ë");
             ExecuteSkill(playerSkillStat.currentSkills[0].type);
         }
         else if (Input.GetKeyDown(KeyCode.W) && playerSkillStat.currentSkills[1].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[1].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[1].cost);
-            Debug.Log("W ?¤í‚¬ ?¬ìš©");
+            Debug.Log("W ½ºÅ³ »ç¿ë");
             ExecuteSkill(playerSkillStat.currentSkills[1].type);
         }
         else if (Input.GetKeyDown(KeyCode.E) && playerSkillStat.currentSkills[2].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[2].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[2].cost);
-            Debug.Log("E ?¤í‚¬ ?¬ìš©");
+            Debug.Log("E ½ºÅ³ »ç¿ë");
             ExecuteSkill(playerSkillStat.currentSkills[2].type);
         }
     }
@@ -299,7 +305,7 @@ public class GameManager : MonoBehaviour
                         stat.TakeDamage(Mathf.RoundToInt(sacrifice));
                         totalSacrificedHP += sacrifice;
 
-                        // í”¼ í¡ìˆ˜ ì´í™íŠ¸
+                        // ???¡ìˆ˜ ?´í™??
                     }
                 }
             }
