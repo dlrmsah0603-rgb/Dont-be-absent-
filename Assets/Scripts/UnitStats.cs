@@ -32,7 +32,7 @@ public class UnitStats : MonoBehaviour
     public bool IsGameCleared { get; private set; } = false;
 
     // --- 내부 변수 ---
-    protected int currentHealth;
+    public int currentHealth;
     protected AutoWalk autoWalkScript;
     protected Rigidbody2D rb;
     protected bool isEngaged = false;

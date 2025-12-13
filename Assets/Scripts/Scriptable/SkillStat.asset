@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SkillStat
   m_EditorClassIdentifier: Assembly-CSharp::SkillStat
   skills:
-  - name: "Lv.1 \u2013 Force Infusion"
+  - name: "Lv.1 \u2013 \"\uD0C0\uACA9 \uAC15\uD654\""
     sprite: {fileID: -990165340189083925, guid: e97c3e91eed726e44bc160f8077e19d5, type: 3}
     type: 0
     weight: 0.9
@@ -24,7 +24,7 @@ MonoBehaviour:
     skillType: 0
     money: 10
     cost: 0
-  - name: "Lv.1 \u2013 \u201CIron Skin\u201D"
+  - name: "Lv.1 \u2013 \u201C\uC721\uCCB4 \uB2E8\uB828\u201D"
     sprite: {fileID: -382615245881308682, guid: 152b72928ce00cf4f9d2f2b3c9bd9d6a, type: 3}
     type: 1
     weight: 0.9
@@ -35,7 +35,7 @@ MonoBehaviour:
     skillType: 0
     money: 10
     cost: 0
-  - name: "Lv.1 \u2013 \u201CQuick Reset\u201D"
+  - name: "Lv.1 \u2013 \"\uC2DC\uAC04\uC758 \uAC10\uAC01\""
     sprite: {fileID: 1359400890718279532, guid: 1bc15d9d4e6e64148a998009f79b6dc8, type: 3}
     type: 2
     weight: 0.1
@@ -46,7 +46,7 @@ MonoBehaviour:
     skillType: 0
     money: 10
     cost: 0
-  - name: Lv2 - "Great Power"
+  - name: "Lv2 - \"\uC0B4\uC758 \uACE0\uC870\""
     sprite: {fileID: -5316846689097000937, guid: bcede9d8997679c4694d13c0aa10dbd6, type: 3}
     type: 0
     weight: 0.7
@@ -57,7 +57,7 @@ MonoBehaviour:
     skillType: 0
     money: 20
     cost: 0
-  - name: "Lv.3 \u2013 \u201COverlimit Strike\u201D"
+  - name: "Lv.3 \u2013 \u201C\uD30C\uAD34 \uCDA9\uB3D9\u201D"
     sprite: {fileID: -3855238881895272961, guid: d1d1c9d0e6b1b0949a3a81128f3dedbc, type: 3}
     type: 0
     weight: 0.3
@@ -68,7 +68,7 @@ MonoBehaviour:
     skillType: 0
     money: 30
     cost: 0
-  - name: "Lv.2 \u2013 \u201CGuardian Shell\u201D"
+  - name: "Lv.2 \u2013 \u201C\uAC15\uCCA0 \uD53C\uBD80\u201D"
     sprite: {fileID: -5316846689097000937, guid: bcede9d8997679c4694d13c0aa10dbd6, type: 3}
     type: 1
     weight: 0.6
@@ -79,7 +79,7 @@ MonoBehaviour:
     skillType: 0
     money: 20
     cost: 0
-  - name: "Lv.2 \u2013 \u201CSwift Cycle\u201D"
+  - name: "Lv.2 \u2013 \u201C\uD638\uD761 \uAC00\uC18D\uD654\u201D"
     sprite: {fileID: 4390034178613506473, guid: 81858a5238ebb20479d4de323e178f42, type: 3}
     type: 2
     weight: 0.6
@@ -90,7 +90,7 @@ MonoBehaviour:
     skillType: 0
     money: 20
     cost: 0
-  - name: "Lv.3 \u2013 \u201CTime Breaker\u201D"
+  - name: "Lv.3 \u2013 \u201C\uC2DC\uAC04 \uCD08\uC6D4"
     sprite: {fileID: 1337223480281915715, guid: 77cfc90704c1d8f419b2dad4bfbe1b7e, type: 3}
     type: 2
     weight: 0.3
@@ -101,65 +101,69 @@ MonoBehaviour:
     skillType: 0
     money: 30
     cost: 0
-  - name: Shockwave Slash
+  - name: "\uD30C\uB3D9 \uCC38\uACA9"
     sprite: {fileID: 8911126120493467931, guid: 1cef277be82475141902c047d9748c0c, type: 3}
     type: 3
-    weight: 0.1
+    weight: 0.05
     atk: 0
     def: 0
     cd: 0
-    description: Strikes in a wide arc and stuns enemies.
+    description: "\uC8FC\uBCC0\uC801\uC5D0\uAC8C \uAC15\uB825\uD55C \uCC38\uACA9\uC744
+      \uB09C\uC0AC\uD55C\uB2E4."
     skillType: 1
     money: 40
     cost: 3
-  - name: Sanctuary Pulse
+  - name: "\uC2E0\uC131\uC758 \uC6B8\uB9BC"
     sprite: {fileID: 1359400890718279532, guid: 1bc15d9d4e6e64148a998009f79b6dc8, type: 3}
     type: 3
-    weight: 0.1
+    weight: 0.05
     atk: 0
     def: 0
     cd: 0
-    description: Heals nearby allied units.
+    description: "\uC8FC\uBCC0 \uC544\uAD70 \uC720\uB2DB\uC758 HP\uB97C \uC77C\uC815\uB7C9
+      \uD68C\uBCF5\uD55C\uB2E4."
     skillType: 2
     money: 40
-    cost: 2
-  - name: Parry Chain Breaker
+    cost: 5
+  - name: "\uC751\uC218\uC758 \uC5F0\uC1C4"
     sprite: {fileID: 9122773147390894802, guid: 0b27a85e986395f4db04ce3a4baf5171, type: 3}
     type: 3
-    weight: 0.1
+    weight: 0.05
     atk: 0
     def: 0
     cd: 0
-    description: Successful parry triggers a combo with increasing damage.
+    description: "\uD328\uB9C1\uC758 \uD604\uC7AC \uCF64\uBCF4 \uCE74\uC6B4\uD2B8\uB97C
+      \uC18C\uBAA8\uD558\uC5EC \uADF8\uC5D0 \uBE44\uB840\uD558\uB294 \uB370\uBBF8\uC9C0\uB85C
+      \uC801\uC744 \uAC00\uACA9\uD55C\uB2E4."
     skillType: 3
     money: 45
-    cost: 4
-  - name: Iron Rebound
+    cost: 6
+  - name: "\uC544\uC774\uC5B8 \uAC00\uB4DC"
     sprite: {fileID: -6856302887753845469, guid: 2c1e9bd1cdda48748a6a883951f4eb45, type: 3}
     type: 3
-    weight: 0.1
+    weight: 0.05
     atk: 0
     def: 0
     cd: 0
-    description: Momentarily boosts defense to absorb an attack, then maintains extra
-      defense for 3 seconds.
+    description: "\uC77C\uC2DC\uC801\uC73C\uB85C \uD604\uC7AC \uBC29\uC5B4\uB825\uC774
+      \uC808\uB300\uC801\uC778 \uC218\uCE58\uC5D0 \uBE44\uB840\uD558\uC5EC \uC99D\uAC00\uD55C\uB2E4."
     skillType: 4
     money: 30
-    cost: 2
-  - name: Reflection Shot
+    cost: 3
+  - name: "\uBC84\uC2A4\uD2B8 \uC0F7"
     sprite: {fileID: 3199706069076383378, guid: 6c1ff228406b964478f0ce25c6de07fb, type: 3}
     type: 3
-    weight: 0.1
+    weight: 0.05
     atk: 0
     def: 0
     cd: 0
-    description: Fires an instant counter bullet timed perfectly with a parry.
+    description: "\uCE74\uC6B4\uD130 \uCD1D\uC54C\uC744 \uBC1C\uC0AC\uD55C\uB2E4."
     skillType: 5
     money: 40
-    cost: 3
-  - name: "Lv.4 \u2013 \"Unlimited Power\""
-    sprite: {fileID: 3199706069076383378, guid: 6c1ff228406b964478f0ce25c6de07fb, type: 3}
-    type: 3
+    cost: 5
+  - name: "Lv.4 \u2013 \"\uCD08\uC6D4\uD55C \uD798\""
+    sprite: {fileID: 8200800826656034164, guid: c99c2284e9d733f42a4587636fd9b8a4, type: 3}
+    type: 0
     weight: 0.1
     atk: 45
     def: 0
@@ -168,3 +172,28 @@ MonoBehaviour:
     skillType: 0
     money: 55
     cost: 0
+  - name: "Lv.3 \u2013 \u201C\uBD88\uBA78\uC758 \uD22C\uC9C0\u201D"
+    sprite: {fileID: 3701295224704612175, guid: 2c71c10fccaa72f4cad5ae70b232f512, type: 3}
+    type: 1
+    weight: 0.3
+    atk: 0
+    def: 30
+    cd: 0
+    description: 
+    skillType: 0
+    money: 30
+    cost: 0
+  - name: "\uC9C4\uD64D\uC758 \uACC4\uC57D"
+    sprite: {fileID: 7115687815351687365, guid: e596a3755d3e55f4eb20467ed9af567c, type: 3}
+    type: 3
+    weight: 0.05
+    atk: 0
+    def: 0
+    cd: 0
+    description: "\uC544\uAD70\uC758 \uC0DD\uBA85\uACFC \uB9DE\uBC14\uAFBC \uD53C\uC758
+      \uACC4\uC57D\uC744 \uBC1C\uB3D9\uD55C\uB2E4. \uACC4\uC57D \uBC94\uC704 \uB0B4
+      \uC544\uAD70 \uC720\uB2DB\uC758 \uC0DD\uBA85\uB825\uC744 \uC18C\uBAA8\uD558\uC5EC
+      \uC801\uC5D0\uAC8C \uCE58\uBA85\uC801\uC778 \uD53C\uD574\uB97C \uC785\uD78C\uB2E4."
+    skillType: 6
+    money: 55
+    cost: 6

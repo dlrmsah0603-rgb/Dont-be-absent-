@@ -29,28 +29,19 @@ public class AmmoCycle : MonoBehaviour
             // 적 피격 이벤트
             float atk = GameManager.Instance.playerSkillStat.atk;
             float pc = (float)GameManager.Instance.parryComboCount;
-            collider.gameObject.GetComponent<StrongEnemyAI>().TakeDamage(Mathf.RoundToInt(100.0F * (1.0F + atk * 0.01F * pc)));
+
+            var enemy = collider.GetComponent<StrongEnemyAI>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(Mathf.RoundToInt(60.0F * (1.0F + atk * 0.01F * pc)));
+            }
 
             GameObject bloodObj = Instantiate(blood, collider.gameObject.transform.position, Quaternion.identity);
             Destroy(bloodObj, 0.4F);
 
-            StartCoroutine(HitSuccessEffect(0.5F, 0.0F));
+            CameraShake.Instance.Shake(0.5f, 0.2f);
 
             // 사운드
-        }
-    }
-
-    IEnumerator HitSuccessEffect(float duration, float slowMoFactor)
-    {
-        Time.timeScale = slowMoFactor;
-
-        yield return new WaitForSecondsRealtime(duration);
-
-        Time.timeScale = 1.0f;
-
-        //if (ParryEFXObject != null)
-        {
-
         }
     }
 }
