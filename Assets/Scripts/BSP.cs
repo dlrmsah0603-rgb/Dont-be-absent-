@@ -9,20 +9,33 @@ public static class ES
 {
     public static List<T> Pick<T>(List<T> items, List<float> weights, int count)
     {
-        var list = new List<(T item, float key)>();
+        var result = new List<T>();
 
-        for (int i = 0; i < items.Count; i++)
+        var itemList = new List<T>(items);
+        var weightList = new List<float>(weights);
+
+        count = Mathf.Min(count, itemList.Count);
+
+        for (int c = 0; c < count; c++)
         {
-            float r = Random.value; // [0,1)
-            float key = Mathf.Pow(r, 1f / weights[i]);
-            list.Add((items[i], key));
+            float totalWeight = weightList.Sum();
+            float r = Random.value * totalWeight;
+
+            float acc = 0f;
+            for (int i = 0; i < itemList.Count; i++)
+            {
+                acc += weightList[i];
+                if (r <= acc)
+                {
+                    result.Add(itemList[i]);
+                    itemList.RemoveAt(i);
+                    weightList.RemoveAt(i);
+                    break;
+                }
+            }
         }
 
-        // key가 큰 순 = 선택 확률 높은 순
-        return list.OrderByDescending(x => x.key)
-                   .Take(count)
-                   .Select(x => x.item)
-                   .ToList();
+        return result;
     }
 }
 
@@ -78,12 +91,14 @@ public class BSP : MonoBehaviour
     void Start()
     {
         List<float> w = new List<float>();
-        for (int i = 0; i < totalNodeCount; ++i)
+        for (int i = 0; i < (so_object as SkillStat).skills.Count; ++i)
         {
-            w.Add(0.5F);
+            w.Add((so_object as SkillStat).skills[i].weight);
         }
 
-        tree.skillList = ES.Pick((so_object as SkillStat).skills, w, totalNodeCount);
+
+        int count = Mathf.Min(totalNodeCount, (so_object as SkillStat).skills.Count);
+        tree.skillList = ES.Pick((so_object as SkillStat).skills, w, count);
 
         tree.nodeParent = nodeParent;
         tree.lineParent = lineParent;

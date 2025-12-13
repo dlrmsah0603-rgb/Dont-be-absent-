@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5225998961392259853}
   - component: {fileID: 3513852610438520992}
   m_Layer: 0
-  m_Name: smoke
+  m_Name: smokePrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

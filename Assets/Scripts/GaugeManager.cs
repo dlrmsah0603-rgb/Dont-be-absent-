@@ -10,7 +10,7 @@ public class GaugeManager : MonoBehaviour
     [SerializeField]
     private GameObject[] gaugeBars;
 
-    private static int MAX_GAUGEBAR_COUNT = 10;
+    private static int MAX_GAUGEBAR_COUNT = 30;
     public int gaugeBarCount = 0;
 
     private void Start()
@@ -26,7 +26,7 @@ public class GaugeManager : MonoBehaviour
 
     public void AddCount(int count)
     {
-        gaugeBarCount = Mathf.Min(gaugeBarCount + count, 10);
+        gaugeBarCount = Mathf.Min(gaugeBarCount + count, 30);
         UpdateText();
     }
 
@@ -50,6 +50,6 @@ public class GaugeManager : MonoBehaviour
                 gaugeBars[i].SetActive(false);
         }
 
-        text.text = $"{gaugeBarCount} / 10";
+        text.text = $"{gaugeBarCount} / 30";
     }
 }

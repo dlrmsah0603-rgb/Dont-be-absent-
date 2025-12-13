@@ -20,6 +20,8 @@ public enum SkillType : int
     Iron_Rebound,
     Reflection_Shot,
 
+    Crimson_Cataclysm,
+    
     Count,
 }
 
