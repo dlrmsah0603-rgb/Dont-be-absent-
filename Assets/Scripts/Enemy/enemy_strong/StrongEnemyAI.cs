@@ -278,6 +278,8 @@ public class StrongEnemyAI : MonoBehaviour
                 CameraShake.Instance.Shake(0.05f, 0.05f);
             }
 
+            ProgramStarter.Instance.AddCount("TotalParryCount");
+
             return;
         }
         else
@@ -292,6 +294,8 @@ public class StrongEnemyAI : MonoBehaviour
             {
                 float defensePercent = Mathf.Min(GameManager.Instance.playerSkillStat.def * 0.01F, 0.9F);
                 player.TakeDamage(Mathf.RoundToInt(attackDamage * (1.0F - defensePercent)));
+
+                ProgramStarter.Instance.AddCount("TotalParryFailCount");
 
                 continue;
             }

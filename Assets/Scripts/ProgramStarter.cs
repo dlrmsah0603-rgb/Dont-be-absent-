@@ -79,6 +79,10 @@ public class ProgramStarter : MonoBehaviour
         PlayerPrefs.SetString("UnitStat", JsonUtility.ToJson(units, true)); //
         Debug.Log("UnitStat: " + PlayerPrefs.GetString("UnitStat"));
 
+        PlayerPrefs.SetInt("TotalDeathCount", 0);
+        PlayerPrefs.SetInt("TotalParryCount", 0); ;
+        PlayerPrefs.SetInt("TotalParryFailCount", 0);
+
         PlayerPrefs.Save();
     }
 
@@ -98,7 +102,19 @@ public class ProgramStarter : MonoBehaviour
     {
         return JsonUtility.FromJson<Units>(PlayerPrefs.GetString("UnitStat"));
     }
-        
+    public int GetTotalDeathCountData()
+    {
+        return PlayerPrefs.GetInt("TotalDeathCount");
+    }
+    public int GetTotalParryCountData()
+    {
+        return PlayerPrefs.GetInt("TotalParryCount");
+    }
+    public int GetTotalParryFailCountData()
+    {
+        return PlayerPrefs.GetInt("TotalParryFailCount");
+    }
+
     public void SaveUnlockedStageData(int unlockedStage)
     {
         PlayerPrefs.SetInt("UnlockedStage", unlockedStage);
@@ -117,6 +133,12 @@ public class ProgramStarter : MonoBehaviour
     public void SaveUnitsData(Units units)
     {
         PlayerPrefs.SetString("UnitStat", JsonUtility.ToJson(units, true));
+        PlayerPrefs.Save();
+    }
+
+    public void AddCount(string dataName)
+    {
+        PlayerPrefs.SetInt(dataName, PlayerPrefs.GetInt(dataName) + 1);
         PlayerPrefs.Save();
     }
 }

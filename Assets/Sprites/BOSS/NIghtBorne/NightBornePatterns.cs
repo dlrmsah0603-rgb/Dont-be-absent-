@@ -33,7 +33,7 @@ public class NightBornePatterns : MonoBehaviour
 
         // 패턴 랜덤 선택
         int rand = Random.Range(0, 3); // 패턴 개수에 맞게 조절
-
+        rand = 1;
         switch (rand)
         {
             case 0: // 패턴 1: 3연격
@@ -50,80 +50,9 @@ public class NightBornePatterns : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
     }
 
-    // (Pattern_TripleSlash, Pattern_ThunderBolt 등 다른 패턴은 기존 코드 유지...)
-    // 지면 관계상 생략합니다. 기존 코드 그대로 쓰세요!
-
-    // =====================================================================
-    // ★★★ [수정됨] 패턴 2: 뇌신질주 (Thunder Rush) -> 메테오 스매시 ★★★
-    // =====================================================================
-    IEnumerator Pattern_ThunderRush(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform targetTR)
-    {
-        // 1. 사라지기
-        anim.SetTrigger(animDisappear);
-        yield return new WaitForSeconds(0.5f); // 사라지는 모션 대기
-
-        // 보스 모습 숨기기
-        ToggleBossVisibility(false);
-        Vector3 startPos = bossTR.position;
-
-        // 2. 번개가 되어 지그재그 공격 (화면상에서 정신없게 함)
-        for (int i = 0; i < 3; i++)
-        {
-            if (targetTR == null) break;
-
-            Vector3 targetPos = targetTR.position + (Vector3)Random.insideUnitCircle * 3.0f;
-            Vector3 direction = (targetPos - startPos).normalized;
-
-            SpawnLightning(bossTR.GetComponent<StrongEnemyAI>(), startPos, direction, false);
-
-            // 실제 보스 위치 이동 (따라다님)
-            bossTR.position = targetPos;
-            startPos = targetPos;
-
-            yield return new WaitForSeconds(0.15f); // 슉! 슉!
-        }
-
-        // 3. ★★★ [핵심 수정] 등장 및 낙하 공격 ★★★
-        if (targetTR != null)
-        {
-            // 플레이어의 "오른쪽(x+2) 위(y+5)" 위치 계산
-            Vector3 dropPos = targetTR.position + new Vector3(8.0f, 20.0f, 0f);
-            bossTR.position = dropPos;
-
-            // 타겟(플레이어) 쪽을 바라보게 회전
-            FaceTarget(bossTR, targetTR);
-        }
-
-        // 모습 드러내기 (애니메이션 없이 팟! 하고 나옴)
-        ToggleBossVisibility(true);
-
-        // ★ 물리 엔진을 켜서 중력 적용 (떨어지게 만듦)
-        if (bossRB != null)
-        {
-            bossRB.bodyType = RigidbodyType2D.Dynamic;
-            // 아래로 강하게 꽂음 (필요하면 수치 조절)
-            bossRB.linearVelocity = new Vector2(0, -25f);
-        }
-
-        // ★ 어피어 애니메이션 대신 "공격 모션"을 취하며 떨어짐 (찍기!)
-        anim.SetTrigger(animAttack);
-
-        // 땅에 닿을 때까지(혹은 잠시) 대기
-        yield return new WaitForSeconds(0.5f);
-
-        // 착지 후 살짝 딜레이 (후딜)
-        yield return new WaitForSeconds(0.5f);
-
-        // (StrongEnemyAI의 FixedUpdate가 다시 Kinematic으로 잡아줄 것임)
-    }
-
-    // ... (나머지 보조 함수들은 기존과 동일) ...
-    // FaceTarget, ToggleBossVisibility, SpawnLightning 등 그대로 사용
-
-    // (보조 함수들 다시 적어드림 - 복사용)
     IEnumerator Pattern_TripleSlash(Animator anim, Transform bossTR, Transform targetTR)
     {
-        FaceTarget(bossTR, targetTR);
+        //FaceTarget(bossTR, targetTR);
         for (int i = 0; i < 3; i++)
         {
             if (targetTR != null && Vector2.Distance(bossTR.position, targetTR.position) > meleeRange)
@@ -131,15 +60,114 @@ public class NightBornePatterns : MonoBehaviour
 
             anim.SetTrigger(animAttack);
             yield return new WaitForSeconds(0.6f);
-            FaceTarget(bossTR, targetTR);
+            //FaceTarget(bossTR, targetTR);
         }
+    }
+
+    // =====================================================================
+    // ★★★ [수정됨] 패턴 2: 뇌신질주 (Thunder Rush) -> 메테오 스매시 ★★★
+    // =====================================================================
+    IEnumerator Pattern_ThunderRush(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform targetTR)
+    {
+        StrongEnemyAI aiScript = bossTR.GetComponent<StrongEnemyAI>();
+
+        // 1. 사라지기
+        anim.SetTrigger(animDisappear);
+        yield return new WaitForSeconds(1.0f);
+        ToggleBossVisibility(false);
+
+        if (targetTR != null)
+        {
+            // 플레이어의 오른쪽 위 (원하시는 위치로 잡으시면 됩니다. 예: x+2, y+6)
+            // x가 10이면 너무 멀 수 있어서 2 정도로 잡았는데, 원하시면 10으로 고치세요!
+            Vector3 dropOffset = new Vector3(10.0f, 7.0f, 0f);
+            bossTR.position = targetTR.position + dropOffset;
+        }
+
+        yield return new WaitForSeconds(0.25f);
+
+        // 2. 번개 공격 (보스는 가만히 있고 번개만 소환)
+        for (int i = 0; i < 3; i++)
+        {
+            if (targetTR == null) break;
+
+            // 보스 위치가 아니라, 플레이어 주변 랜덤 위치 계산
+            Vector3 randomPos = targetTR.position + (Vector3)Random.insideUnitCircle * 10.0f;
+
+            // 번개 발사 방향 (위에서 아래로, 혹은 랜덤)
+            Vector3 direction = (targetTR.position - randomPos).normalized;
+            if (direction == Vector3.zero) direction = Vector3.down;
+
+            // 번개 프리팹만 따로 생성
+            SpawnLightning(aiScript, randomPos, direction, false);
+
+            // ★ 보스 위치 이동 코드 삭제함 (이제 보스는 안 움직임)
+
+            yield return new WaitForSeconds(0.9f);
+        }
+
+        if (aiScript != null) aiScript.enabled = false;
+
+        // ★ [핵심 1] 물리 업데이트 한 턴 기다리기!
+        // AI가 꺼진 상태가 물리 엔진에 반영될 때까지 아주 잠깐 대기합니다.
+        // 이걸 안 하면 AI가 꺼지기 직전에 Kinematic으로 되돌려놓고 죽을 수 있습니다.
+        yield return new WaitForFixedUpdate();
+
+        // [단계 2] 걷는 모션 끄기
+        if (anim != null) anim.SetBool("isWalking", false);
+
+        // 3. ★★★ [핵심 수정] 등장 및 낙하 공격 ★★★
+        if (targetTR != null)
+        {
+            // 플레이어의 "오른쪽(x+2) 위(y+5)" 위치 계산
+            Vector3 dropPos = targetTR.position + new Vector3(10.0f, 7.0f, 0f);
+            bossTR.position = dropPos;
+
+            // 타겟(플레이어) 쪽을 바라보게 회전
+            //FaceTarget(bossTR, targetTR);
+        }
+
+        if (bossRB != null)
+        {
+            // ★ [핵심 2] 혹시 모르니 강제로 Y축 잠금 해제
+            bossRB.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+            // 다이나믹 변경
+            bossRB.bodyType = RigidbodyType2D.Dynamic;
+
+            // ★ [핵심 3] "일어나!!" 하고 깨우기
+            // 가끔 리지드바디가 Sleep 상태라 반응 안 할 때가 있음
+            bossRB.WakeUp();
+
+            bossRB.linearVelocity = Vector2.zero;
+            bossRB.gravityScale = 80.0f; // 묵직하게
+        }
+
+        // ★ 어피어 애니메이션 대신 "공격 모션"을 취하며 떨어짐 (찍기!)
+        //anim.SetTrigger(animAttack);
+
+        // 땅에 닿을 때까지(혹은 잠시) 대기
+        yield return new WaitForSeconds(0.5f);
+
+        // 착지 후 처리
+        if (bossRB != null)
+        {
+            bossRB.linearVelocity = Vector2.zero; // 미끄러짐 방지
+            bossRB.gravityScale = 1.0f; // ★ 중력 원상복구 (매우 중요!)
+        }
+        if (CameraShake.Instance != null) CameraShake.Instance.Shake(0.2f, 0.3f);
+
+        // 착지 후 살짝 딜레이 (후딜)
+        yield return new WaitForSeconds(0.5f);
+
+        if (aiScript != null) aiScript.enabled = true;
     }
 
     IEnumerator Pattern_ThunderBolt(Animator anim, Transform bossTR, Transform targetTR)
     {
-        FaceTarget(bossTR, targetTR);
+        //FaceTarget(bossTR, targetTR);
         anim.SetTrigger(animAttack);
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(0.8f);
         for (int i = 0; i < 3; i++)
         {
             if (targetTR != null)

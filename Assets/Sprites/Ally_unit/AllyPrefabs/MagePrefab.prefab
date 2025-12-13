@@ -198,7 +198,7 @@ MonoBehaviour:
   myData: {fileID: 11400000, guid: 4f6de8b6a5c91421aade045e9f548c0c, type: 2}
   maxHealth: 40
   attackDamage: 20
-  attackInterval: 1
+  attackInterval: 3
   defence: 0
   enemyKillBounus: 5
   attackRange: 3
@@ -216,7 +216,7 @@ MonoBehaviour:
   gemPrefab: {fileID: 0}
   gameClearPanelCanvasGroup: {fileID: 0}
   applePrefab: {fileID: 2365625603375735858, guid: d2d52b551b385894488cb5f9c0f087ce, type: 3}
-  spawnHeightOffset: 2
+  spawnHeightOffset: 3
 --- !u!95 &2013279060553938271
 Animator:
   serializedVersion: 7

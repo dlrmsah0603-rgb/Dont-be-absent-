@@ -37,7 +37,7 @@ public class LightningProjectile : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // 플레이어나 아군 유닛만 타격
-        if (collision.CompareTag("Player") || collision.GetComponent<UnitStats>() != null)
+        if (collision.CompareTag("Ally") || collision.GetComponent<UnitStats>() != null)
         {
             // 보스 스크립트를 통해 데미지 전달 (패링 처리 등을 위해)
             if (ownerBoss != null)

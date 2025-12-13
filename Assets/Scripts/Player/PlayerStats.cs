@@ -188,6 +188,8 @@ public class PlayerStats : MonoBehaviour
         {
             StartCoroutine(FadeInGameOverPanel());
         }
+
+        ProgramStarter.Instance.AddCount("TotalDeathCount");
     }
 
     // ★ 11. 페이드인 코루틴 (새로 추가)
