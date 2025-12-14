@@ -90,7 +90,7 @@ MonoBehaviour:
     skillType: 0
     money: 20
     cost: 0
-  - name: "Lv.3 \u2013 \u201C\uC2DC\uAC04 \uCD08\uC6D4"
+  - name: "Lv.3 \u2013 \u201C\uC2DC\uAC04 \uCD08\uC6D4\""
     sprite: {fileID: 1337223480281915715, guid: 77cfc90704c1d8f419b2dad4bfbe1b7e, type: 3}
     type: 2
     weight: 0.3

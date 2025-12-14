@@ -283,6 +283,8 @@ public class GameManager : MonoBehaviour
         }
         else if (type == SkillType.Crimson_Cataclysm)
         {
+            playerAnimator.SetTrigger("BloodCata");
+
             float totalSacrificedHP = 0.0F;
             const float sacrificeRatio = 1.0F;
             const float damageMultiplier = 0.33F;

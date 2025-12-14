@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: 7833cfa6b7e53a148ab062212ca805b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2207374539062548891
+    second: bloodCataRaw 1_0
+  - first:
+      213: 5066811600576911193
+    second: bloodCataRaw 1_1
+  - first:
+      213: 2081317000423641747
+    second: bloodCataRaw 1_2
+  - first:
+      213: -3861739747471447899
+    second: bloodCataRaw 1_3
+  - first:
+      213: -6334331038122433614
+    second: bloodCataRaw 1_4
+  - first:
+      213: 5319844081559729854
+    second: bloodCataRaw 1_5
+  - first:
+      213: -5226902799982381337
+    second: bloodCataRaw 1_6
+  - first:
+      213: 8346818970676000882
+    second: bloodCataRaw 1_7
+  - first:
+      213: -1970815945441699749
+    second: bloodCataRaw 1_8
+  - first:
+      213: -6560678146241122426
+    second: bloodCataRaw 1_9
+  - first:
+      213: 3737598478577318937
+    second: bloodCataRaw 1_10
+  - first:
+      213: -8134500946554646604
+    second: bloodCataRaw 1_11
+  - first:
+      213: 7388058438324257349
+    second: bloodCataRaw 1_12
+  - first:
+      213: 5354748214288451677
+    second: bloodCataRaw 1_13
+  - first:
+      213: -2587156898578632270
+    second: bloodCataRaw 1_14
+  - first:
+      213: -439789202043997160
+    second: bloodCataRaw 1_15
+  - first:
+      213: 6899374065359050083
+    second: bloodCataRaw 1_16
+  - first:
+      213: 8801930706141406231
+    second: bloodCataRaw 1_17
+  - first:
+      213: 5733180825697652616
+    second: bloodCataRaw 1_18
+  - first:
+      213: -6059032082876599551
+    second: bloodCataRaw 1_19
+  - first:
+      213: -785835832785124252
+    second: bloodCataRaw 1_20
+  - first:
+      213: 8234652169701224109
+    second: bloodCataRaw 1_21
+  - first:
+      213: -943806053416396833
+    second: bloodCataRaw 1_22
+  - first:
+      213: -9169078694289734422
+    second: bloodCataRaw 1_23
+  - first:
+      213: 1498918292730970927
+    second: bloodCataRaw 1_24
+  - first:
+      213: -712633102562294646
+    second: bloodCataRaw 1_25
+  - first:
+      213: -1642496018452794650
+    second: bloodCataRaw 1_26
+  - first:
+      213: 5764129472818138955
+    second: bloodCataRaw 1_27
+  - first:
+      213: -2511074279411700762
+    second: bloodCataRaw 1_28
+  - first:
+      213: -8358546045815267427
+    second: bloodCataRaw 1_29
+  - first:
+      213: -4782365247642610925
+    second: bloodCataRaw 1_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bloodCataRaw 1_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 276
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b999017b27b22ae10800000000000000
+      internalID: 2207374539062548891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_1
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 276
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957173c3e4ee05640800000000000000
+      internalID: 5066811600576911193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 276
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3929b3bd8c252ec10800000000000000
+      internalID: 2081317000423641747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 276
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a825f8f828586ac0800000000000000
+      internalID: -3861739747471447899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 276
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b32bf64b7fe718a0800000000000000
+      internalID: -6334331038122433614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_5
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 276
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb6f4d5a102e3d940800000000000000
+      internalID: 5319844081559729854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_6
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 212
+        width: 19
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e63e83c89f4677b0800000000000000
+      internalID: -5226902799982381337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_7
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 212
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27872a761abd5d370800000000000000
+      internalID: 8346818970676000882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_8
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 212
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b589546e65146a4e0800000000000000
+      internalID: -1970815945441699749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_9
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 212
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f21a76cf9c3f4a0800000000000000
+      internalID: -6560678146241122426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_10
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 212
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c34ac730e9ed330800000000000000
+      internalID: 3737598478577318937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_11
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 212
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf088fcc727c1f80800000000000000
+      internalID: -8134500946554646604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_12
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 148
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 542052c8108a78660800000000000000
+      internalID: 7388058438324257349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_13
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 148
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5802565123ef4a40800000000000000
+      internalID: 5354748214288451677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_14
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 148
+        width: 19
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1f4021282981cd0800000000000000
+      internalID: -2587156898578632270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_15
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 148
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8147d140d0e85e9f0800000000000000
+      internalID: -439789202043997160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_16
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 148
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365d44278208fbf50800000000000000
+      internalID: 6899374065359050083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_17
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 148
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7146925b75db62a70800000000000000
+      internalID: 8801930706141406231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_18
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 84
+        width: 38
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f0ac4d599509f40800000000000000
+      internalID: 5733180825697652616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_19
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 84
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103f1793c6ef9eba0800000000000000
+      internalID: -6059032082876599551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_20
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 84
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464c11f39762815f0800000000000000
+      internalID: -785835832785124252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_21
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 84
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daee0ffe48c574270800000000000000
+      internalID: 8234652169701224109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_22
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 84
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd79049156de6e2f0800000000000000
+      internalID: -943806053416396833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_23
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 84
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae40245e183e0c080800000000000000
+      internalID: -9169078694289734422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_24
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 10
+        width: 66
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f238091ee3a3dc410800000000000000
+      internalID: 1498918292730970927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_25
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 50
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a84079a08f73c16f0800000000000000
+      internalID: -712633102562294646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_26
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 11
+        width: 60
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2b023d29ea439e0800000000000000
+      internalID: -1642496018452794650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_27
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 56
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f4fa2473d4eff40800000000000000
+      internalID: 5764129472818138955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_28
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 11
+        width: 50
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebab034f3fd62dd0800000000000000
+      internalID: -2511074279411700762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_29
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 10
+        width: 39
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f5f6428aa700c80800000000000000
+      internalID: -8358546045815267427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloodCataRaw 1_30
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 13
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313d6143520a1adb0800000000000000
+      internalID: -4782365247642610925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bloodCataRaw 1_0: 2207374539062548891
+      bloodCataRaw 1_1: 5066811600576911193
+      bloodCataRaw 1_10: 3737598478577318937
+      bloodCataRaw 1_11: -8134500946554646604
+      bloodCataRaw 1_12: 7388058438324257349
+      bloodCataRaw 1_13: 5354748214288451677
+      bloodCataRaw 1_14: -2587156898578632270
+      bloodCataRaw 1_15: -439789202043997160
+      bloodCataRaw 1_16: 6899374065359050083
+      bloodCataRaw 1_17: 8801930706141406231
+      bloodCataRaw 1_18: 5733180825697652616
+      bloodCataRaw 1_19: -6059032082876599551
+      bloodCataRaw 1_2: 2081317000423641747
+      bloodCataRaw 1_20: -785835832785124252
+      bloodCataRaw 1_21: 8234652169701224109
+      bloodCataRaw 1_22: -943806053416396833
+      bloodCataRaw 1_23: -9169078694289734422
+      bloodCataRaw 1_24: 1498918292730970927
+      bloodCataRaw 1_25: -712633102562294646
+      bloodCataRaw 1_26: -1642496018452794650
+      bloodCataRaw 1_27: 5764129472818138955
+      bloodCataRaw 1_28: -2511074279411700762
+      bloodCataRaw 1_29: -8358546045815267427
+      bloodCataRaw 1_3: -3861739747471447899
+      bloodCataRaw 1_30: -4782365247642610925
+      bloodCataRaw 1_4: -6334331038122433614
+      bloodCataRaw 1_5: 5319844081559729854
+      bloodCataRaw 1_6: -5226902799982381337
+      bloodCataRaw 1_7: 8346818970676000882
+      bloodCataRaw 1_8: -1970815945441699749
+      bloodCataRaw 1_9: -6560678146241122426
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
