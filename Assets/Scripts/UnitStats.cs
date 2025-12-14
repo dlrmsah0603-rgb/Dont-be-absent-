@@ -124,6 +124,7 @@ public class UnitStats : MonoBehaviour
         // 1. 이미 싸우고 있거나, 타워거나, 움직일 수 없으면
         if (isEngaged || IsTower || autoWalkScript == null)
         {
+            if (anim != null) anim.SetBool("isWalking", false);
             return; // Update 종료 (새 타겟 안 찾음)
         }
 
@@ -309,6 +310,7 @@ public class UnitStats : MonoBehaviour
             // ★ 2. 타겟이 "공격 사거리" 안에 있는지 검사
             if (distance <= attackRange)
             {
+                if (anim != null) anim.SetBool("isWalking", false);
                 if (anim != null)
                 {
                     anim.SetTrigger("doAttack");

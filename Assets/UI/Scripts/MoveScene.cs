@@ -20,7 +20,7 @@ public class MoveScene : MonoBehaviour
         DNALabScene,
         SkillTreeScene,
         GameStageScene,
-        CreditsScene,
+        CreditScene,
         StoryScene
     };
 
@@ -68,8 +68,8 @@ public class MoveScene : MonoBehaviour
             }
         }
 
-        else if (destination == scene.CreditsScene)
-            destinationScene = "CreditsScene";
+        else if (destination == scene.CreditScene)
+            destinationScene = "CreditScene";
 
         else if (destination == scene.StoryScene)
         {

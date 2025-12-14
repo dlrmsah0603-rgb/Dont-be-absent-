@@ -4,7 +4,6 @@ public class DeleteSave : MonoBehaviour
 {
     public void DeleteSavee()
     {
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
+        ProgramStarter.Instance.ResetSaveData();
     }
 }

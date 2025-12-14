@@ -28,7 +28,24 @@ public class BossWarningManager : MonoBehaviour
     // 외부(UnitStats)에서 호출할 함수
     public void StartBossSequence()
     {
-        bossName = StrongEnemyAI.bossName;
+        switch (GameManager.Instance.currentStageIndex)
+        {
+            case 1:
+                bossName = "King Skeleton";
+                break;
+            case 2:
+                bossName = "Bringer";
+                break;
+            case 3:
+                bossName = "Betrayer";
+                break;
+            case 4:
+                bossName = "Night Borne";
+                break;
+            case 5:
+                bossName = "Professor";
+                break;
+        }
         StartCoroutine(WarningSequenceRoutine(bossName));
     }
 

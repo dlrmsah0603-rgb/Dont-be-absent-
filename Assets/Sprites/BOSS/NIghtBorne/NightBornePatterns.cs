@@ -32,8 +32,8 @@ public class NightBornePatterns : MonoBehaviour
         if (targetTR == null) yield break;
 
         // 패턴 랜덤 선택
-        int rand = Random.Range(0, 3); // 패턴 개수에 맞게 조절
-        rand = 1;
+        int rand = Random.Range(0, 2); // 패턴 개수에 맞게 조절
+        
         switch (rand)
         {
             case 0: // 패턴 1: 3연격
@@ -86,22 +86,25 @@ public class NightBornePatterns : MonoBehaviour
 
         yield return new WaitForSeconds(0.25f);
 
-        // 2. 번개 공격 (보스는 가만히 있고 번개만 소환)
+        // 2. 번개 공격
         for (int i = 0; i < 3; i++)
         {
             if (targetTR == null) break;
 
-            // 보스 위치가 아니라, 플레이어 주변 랜덤 위치 계산
-            Vector3 randomPos = targetTR.position + (Vector3)Random.insideUnitCircle * 10.0f;
+            // ★ [수정됨] 플레이어 기준 "위쪽 부채꼴/박스" 영역 계산
+            float randomX = Random.Range(-7.0f, 7.0f); // 좌우 너비 (취향껏 조절)
+            float randomY = Random.Range(4.0f, 10.0f); // 높이 (최소 4 ~ 최대 10 높이에서 생성)
 
-            // 번개 발사 방향 (위에서 아래로, 혹은 랜덤)
+            Vector3 randomPos = targetTR.position + new Vector3(randomX, randomY, 0);
+
+            // 번개 발사 방향 (생성 위치에서 -> 플레이어 쪽으로 꽂힘)
             Vector3 direction = (targetTR.position - randomPos).normalized;
+
+            // (안전을 위한 예외처리) 혹시라도 방향이 0이면 아래로
             if (direction == Vector3.zero) direction = Vector3.down;
 
-            // 번개 프리팹만 따로 생성
+            // 번개 프리팹 생성
             SpawnLightning(aiScript, randomPos, direction, false);
-
-            // ★ 보스 위치 이동 코드 삭제함 (이제 보스는 안 움직임)
 
             yield return new WaitForSeconds(0.9f);
         }
@@ -147,7 +150,34 @@ public class NightBornePatterns : MonoBehaviour
         //anim.SetTrigger(animAttack);
 
         // 땅에 닿을 때까지(혹은 잠시) 대기
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.3f);
+
+        if (aiScript != null)
+        {
+            // 1. 보스 주변(반경 5.0f)의 모든 충돌체 찾기
+            Collider2D[] hitTargets = Physics2D.OverlapCircleAll(bossTR.position, 3.0f, aiScript.alliedLayerMask);
+
+            // 2. 하나씩 검사해서 유닛인지 확인
+            foreach (Collider2D hit in hitTargets)
+            {
+                // 플레이어인지 확인 (플레이어면 건너뜀)
+                if (hit.CompareTag("Player") || hit.GetComponent<PlayerStats>() != null)
+                {
+                    continue; // 플레이어는 봐준다! (반복문 다음으로 넘어감)
+                }
+
+                // 유닛인지 확인
+                UnitStats unit = hit.GetComponent<UnitStats>();
+                if (unit != null)
+                {
+                    // 3. 유닛 발견! 즉사 데미지 부여
+                    // (패링 체크 없이 바로 체력을 깎아버림)
+                    unit.TakeDamage(9999);
+                }
+            }
+        }
+
+        yield return new WaitForSeconds(0.2f);
 
         // 착지 후 처리
         if (bossRB != null)
@@ -202,4 +232,5 @@ public class NightBornePatterns : MonoBehaviour
         LightningProjectile script = bolt.GetComponent<LightningProjectile>();
         if (script != null) script.Initialize(boss, dir, isStationary);
     }
+
 }

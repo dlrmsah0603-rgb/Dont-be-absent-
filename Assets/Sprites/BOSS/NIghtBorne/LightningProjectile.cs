@@ -44,6 +44,7 @@ public class LightningProjectile : MonoBehaviour
             {
                 ownerBoss.ApplyDamageToTargets(new Collider2D[] { collision });
             }
+            Destroy(gameObject);
             // 번개는 관통하는 맛이 있으므로 Destroy 안 함 (원하시면 Destroy 넣으세요)
         }
     }

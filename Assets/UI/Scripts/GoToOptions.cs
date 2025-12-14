@@ -9,7 +9,7 @@ public class GoToOptions : MonoBehaviour
         // Input.anyKeyDown : 키보드나 조이스틱의 아무 버튼이 눌렸는지 확인
         // Input.GetMouseButtonDown(0) : 마우스 왼쪽 버튼을 "누르는 순간"인지 확인
 
-        if (Input.anyKeyDown)
+        if (Input.GetMouseButtonDown(0))
         {
             if (SoundManager.Instance != null)
                 SoundManager.Instance.PlayClickSound();

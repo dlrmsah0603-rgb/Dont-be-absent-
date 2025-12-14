@@ -113,8 +113,8 @@ public class TutorialManager : MonoBehaviour
                     UnlockTime();
                     // if (PlayerParry.Instance != null) PlayerParry.Instance.TryParry();
 
-                    instructionText.text = "완벽한 패링이였네!";
-                    StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.Finished));
+                    instructionText.text = "완벽한 패링이였네!\n패링을 통해 얻은 패링 게이지(우측하단)를\n소모해 스킬을 사용할 수 있네.";
+                    StartCoroutine(WaitAndNextStep(7.0f, TutorialStep.Finished));
                 }
                 break;
         }
@@ -160,7 +160,7 @@ public class TutorialManager : MonoBehaviour
 
             case TutorialStep.SkillSelect:
                 //FreezeTime();
-                instructionText.text = "지금은 재화가 부족해 얻을 수 있는 스킬이 없군.\n다시 [Tab] 키를 눌러 스킬창을 닫게."; // 텍스트 수정하신듯?
+                instructionText.text = "지금은 재화가 부족해 얻을 수 있는 스킬이 없군.\n다시 [Tab] 키를 눌러 스킬창을 닫게.";
                 break;
 
             case TutorialStep.BossSpawn:

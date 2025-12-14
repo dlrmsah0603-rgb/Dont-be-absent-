@@ -14,21 +14,19 @@ public class MushroomUnitAttack : UnitStats
         while (currentTargetObject != null)
         {
             float distance = Mathf.Abs(transform.position.x - currentTargetObject.transform.position.x);
-
+            // ★ 1. (중요!) 타겟이 "어그로 범위" 밖으로 나갔는지 검사
             if (distance > attackRange)
             {
-                Debug.Log(currentTargetObject.name + "가 사거리 밖으로 벗어남!");
-                break;
+                //Debug.Log(currentTargetObject.name + "가 어그로 범위 밖으로 벗어남! 교전 중지!");
+                break; // while 루프 탈출
             }
 
+            // ★ 2. 타겟이 "공격 사거리" 안에 있는지 검사
             if (distance <= attackRange)
             {
-                Debug.Log("버섯이 제자리에서 포자를 터뜨립니다!");
-
-                // ★ 1. (수정!) 이펙트를 "내 위치(transform.position)"에 생성!
-                if (sporeEffectPrefab != null)
+                if (anim != null)
                 {
-                    Instantiate(sporeEffectPrefab, transform.position, Quaternion.identity);
+                    anim.SetTrigger("doAttack");
                 }
 
                 // ★ 2. (수정!) 공격 판정도 "내 위치(transform.position)"를 중심으로 검사!
@@ -45,18 +43,18 @@ public class MushroomUnitAttack : UnitStats
                     else if (strong != null) { strong.TakeDamage(attackDamage); }
                 }
             }
+            else
+            {
+                // (사거리 밖, 어그로 범위 안 -> 대기)
+                // (이때 autoWalkScript.StartMoving()을 호출하면 타겟을 쫓아갈 수도 있음!)
+            }
 
             yield return new WaitForSeconds(attackInterval);
         }
-
-        currentTargetObject = null;
-        isEngaged = false;
-        if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
-        autoWalkScript.StartMoving();
     }
 
-    // (기즈모도 내 위치 기준으로 그려지도록 확인)
-    void OnDrawGizmosSelected()
+        // (기즈모도 내 위치 기준으로 그려지도록 확인)
+        void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
         // ★ 내 위치 기준 원 그리기

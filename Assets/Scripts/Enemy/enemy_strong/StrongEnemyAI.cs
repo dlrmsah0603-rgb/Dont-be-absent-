@@ -423,6 +423,8 @@ public class StrongEnemyAI : MonoBehaviour
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
 
+            Transform targetTR = null;
+
             switch (enemyType)
             {
                 case EnemyType.Minotaurs:
@@ -431,18 +433,46 @@ public class StrongEnemyAI : MonoBehaviour
                         yield return StartCoroutine(MinotaursPatterns.Instance.Patterns(anim));
                     break;
                 case EnemyType.Werewolf: // ★ 추가!
+                    if (currentTarget_Player != null)
+                    {
+                        targetTR = currentTarget_Player.transform;
+                    }
+                    else if (currentTarget_Unit != null)
+                    {
+                        targetTR = currentTarget_Unit.transform;
+                    }
+
+                    // 2. 만약 둘 다 없으면(죽었으면), 패턴 중단하고 루프 탈출
+                    if (targetTR == null)
+                    {
+                        currentTarget_Unit = null; // 참조 끊기
+                        break; // while 루프 탈출 (또는 yield break)
+                    }
+
                     if (WerewolfPatterns.Instance != null)
                     {
-                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(WerewolfPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.Gorgon: // ★ 추가!
+                    if (currentTarget_Player != null)
+                    {
+                        targetTR = currentTarget_Player.transform;
+                    }
+                    else if (currentTarget_Unit != null)
+                    {
+                        targetTR = currentTarget_Unit.transform;
+                    }
+
+                    // 2. 만약 둘 다 없으면(죽었으면), 패턴 중단하고 루프 탈출
+                    if (targetTR == null)
+                    {
+                        currentTarget_Unit = null; // 참조 끊기
+                        break; // while 루프 탈출 (또는 yield break)
+                    }
+
                     if (GorgonPatterns.Instance != null)
                     {
-                        // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(GorgonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
@@ -451,7 +481,6 @@ public class StrongEnemyAI : MonoBehaviour
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
                         Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
                         yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
                     }
                     break;
@@ -554,41 +583,41 @@ public class StrongEnemyAI : MonoBehaviour
                     if (KingSkeletonPatterns.Instance != null)
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
-                        yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                        yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.Bringer: // ★ 추가!
                     if (BringerPatterns.Instance != null)
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, playerTR));
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, targetTR));
                     }
                     break;
                 case EnemyType.EvilWizard: // ★ 추가!
                     if (EvilWizardPatterns.Instance != null)
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.Betrayer: // ★ 추가!
                     if (BetrayerPatterns.Instance != null)
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.NightBorne: // ★ 추가!
                     if (NightBornePatterns.Instance != null)
                     {
                         // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform playerTR = PlayerStats.Instance != null ? PlayerStats.Instance.transform : null;
-                        yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, playerTR));
+                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
+                        yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 default:
@@ -608,7 +637,7 @@ public class StrongEnemyAI : MonoBehaviour
         // 3. 애니메이션 다시 걷기로 변경
         if (anim != null)
         {
-            anim.ResetTrigger("doAttack"); // 혹시 남아있을 공격 트리거 끄기
+            //anim.ResetTrigger(); // 혹시 남아있을 공격 트리거 끄기
             anim.SetBool("isWalking", true);
         }
 

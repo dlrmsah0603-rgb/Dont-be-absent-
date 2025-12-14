@@ -43,7 +43,7 @@ public class KingSkeletonPatterns : MonoBehaviour
         int patternSelect;
         //do
         //{
-            patternSelect = Random.Range(0, 3);
+            patternSelect = Random.Range(1, 3);
         //} while (patternSelect == 0 && !IsTargetInMeleeRange(bossTR, targetTR));
 
         switch (patternSelect)

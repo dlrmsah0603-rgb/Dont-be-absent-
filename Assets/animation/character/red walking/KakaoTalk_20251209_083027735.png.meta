@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: fe41cea1d5f93d2418f1f797626f7611
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2760768796952445901
+    second: KakaoTalk_20251209_083027735_0
+  - first:
+      213: -372888353054163425
+    second: KakaoTalk_20251209_083027735_1
+  - first:
+      213: 4128082623162746937
+    second: KakaoTalk_20251209_083027735_2
+  - first:
+      213: 1926306167544888406
+    second: KakaoTalk_20251209_083027735_3
+  - first:
+      213: 4035702365732618267
+    second: KakaoTalk_20251209_083027735_4
+  - first:
+      213: 228291014533846195
+    second: KakaoTalk_20251209_083027735_5
+  - first:
+      213: -1122388374863649141
+    second: KakaoTalk_20251209_083027735_6
+  - first:
+      213: -2974030098109711778
+    second: KakaoTalk_20251209_083027735_7
+  - first:
+      213: -3324709452184314009
+    second: KakaoTalk_20251209_083027735_8
+  - first:
+      213: -7390881453012010082
+    second: KakaoTalk_20251209_083027735_9
+  - first:
+      213: -3290574909038705003
+    second: KakaoTalk_20251209_083027735_10
+  - first:
+      213: -7868767547924458371
+    second: KakaoTalk_20251209_083027735_11
+  - first:
+      213: -2381316137495682672
+    second: KakaoTalk_20251209_083027735_12
+  - first:
+      213: -5359806775909231464
+    second: KakaoTalk_20251209_083027735_13
+  - first:
+      213: -4624535373656068834
+    second: KakaoTalk_20251209_083027735_14
+  - first:
+      213: -5908830219080343619
+    second: KakaoTalk_20251209_083027735_15
+  - first:
+      213: -5151371521051560304
+    second: KakaoTalk_20251209_083027735_16
+  - first:
+      213: 1449274919191962004
+    second: KakaoTalk_20251209_083027735_17
+  - first:
+      213: -17910307527782349
+    second: KakaoTalk_20251209_083027735_18
+  - first:
+      213: -3387392051144200046
+    second: KakaoTalk_20251209_083027735_19
+  - first:
+      213: -1552824055256587997
+    second: KakaoTalk_20251209_083027735_20
+  - first:
+      213: -9194126359887907459
+    second: KakaoTalk_20251209_083027735_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 212
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33cbaa60867cfa9d0800000000000000
+      internalID: -2760768796952445901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_1
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 212
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e735fb40c33daf0800000000000000
+      internalID: -372888353054163425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_2
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 212
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93804153645e94930800000000000000
+      internalID: 4128082623162746937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 212
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c382dd04d9bba10800000000000000
+      internalID: 1926306167544888406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 212
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1042b86be1b10830800000000000000
+      internalID: 4035702365732618267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 212
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b414bad77d0b2300800000000000000
+      internalID: 228291014533846195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_6
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 212
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86693048b97c60f0800000000000000
+      internalID: -1122388374863649141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_7
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 148
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ab9d2026f1ab6d0800000000000000
+      internalID: -2974030098109711778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_8
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 148
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f9b294e524cd1d0800000000000000
+      internalID: -3324709452184314009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_9
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 148
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b32302a705e6990800000000000000
+      internalID: -7390881453012010082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_10
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 148
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5964fefed878552d0800000000000000
+      internalID: -3290574909038705003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_11
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 148
+        width: 19
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7457dd0b958cc290800000000000000
+      internalID: -7868767547924458371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_12
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 148
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0912aa6f69dd3fed0800000000000000
+      internalID: -2381316137495682672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_13
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 148
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894d23182242e95b0800000000000000
+      internalID: -5359806775909231464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_14
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 84
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d600a549952dfb0800000000000000
+      internalID: -4624535373656068834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_15
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 84
+        width: 19
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf5f99d83e9ffda0800000000000000
+      internalID: -5908830219080343619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_16
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 84
+        width: 18
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09678ad05e6a288b0800000000000000
+      internalID: -5151371521051560304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_17
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 72
+        width: 20
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491e1544cdbdc1410800000000000000
+      internalID: 1449274919191962004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_18
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 84
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3301df19bae50cff0800000000000000
+      internalID: -17910307527782349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_19
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 84
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 290719c60e09df0d0800000000000000
+      internalID: -3387392051144200046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_20
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 84
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321efbbbfb2437ae0800000000000000
+      internalID: -1552824055256587997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_20251209_083027735_21
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 20
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7573dac9c6e76080800000000000000
+      internalID: -9194126359887907459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KakaoTalk_20251209_083027735_0: -2760768796952445901
+      KakaoTalk_20251209_083027735_1: -372888353054163425
+      KakaoTalk_20251209_083027735_10: -3290574909038705003
+      KakaoTalk_20251209_083027735_11: -7868767547924458371
+      KakaoTalk_20251209_083027735_12: -2381316137495682672
+      KakaoTalk_20251209_083027735_13: -5359806775909231464
+      KakaoTalk_20251209_083027735_14: -4624535373656068834
+      KakaoTalk_20251209_083027735_15: -5908830219080343619
+      KakaoTalk_20251209_083027735_16: -5151371521051560304
+      KakaoTalk_20251209_083027735_17: 1449274919191962004
+      KakaoTalk_20251209_083027735_18: -17910307527782349
+      KakaoTalk_20251209_083027735_19: -3387392051144200046
+      KakaoTalk_20251209_083027735_2: 4128082623162746937
+      KakaoTalk_20251209_083027735_20: -1552824055256587997
+      KakaoTalk_20251209_083027735_21: -9194126359887907459
+      KakaoTalk_20251209_083027735_3: 1926306167544888406
+      KakaoTalk_20251209_083027735_4: 4035702365732618267
+      KakaoTalk_20251209_083027735_5: 228291014533846195
+      KakaoTalk_20251209_083027735_6: -1122388374863649141
+      KakaoTalk_20251209_083027735_7: -2974030098109711778
+      KakaoTalk_20251209_083027735_8: -3324709452184314009
+      KakaoTalk_20251209_083027735_9: -7390881453012010082
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

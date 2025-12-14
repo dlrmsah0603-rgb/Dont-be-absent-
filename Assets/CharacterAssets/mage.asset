@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: MAGE
   portrait: {fileID: 1124035923732166699, guid: ed02e45ec10328e4d84485046c3d5982, type: 3}
   maxHealth: 80
-  power: 20
-  attackSpeed: 1
+  power: 30
+  attackSpeed: 5
   moveSpeed: 1.5
   description: 
