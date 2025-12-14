@@ -90,7 +90,7 @@ MonoBehaviour:
     skillType: 0
     money: 20
     cost: 0
-  - name: "Lv.3 \u2013 \u201C\uC2DC\uAC04 \uCD08\uC6D4"
+  - name: "Lv.3 \u2013 \u201C\uC2DC\uAC04 \uCD08\uC6D4\""
     sprite: {fileID: 1337223480281915715, guid: 77cfc90704c1d8f419b2dad4bfbe1b7e, type: 3}
     type: 2
     weight: 0.3
@@ -101,7 +101,7 @@ MonoBehaviour:
     skillType: 0
     money: 30
     cost: 0
-  - name: "\uD30C\uB3D9 \uCC38\uACA9"
+  - name: "\"\uD30C\uB3D9 \uCC38\uACA9\""
     sprite: {fileID: 8911126120493467931, guid: 1cef277be82475141902c047d9748c0c, type: 3}
     type: 3
     weight: 0.05
@@ -113,7 +113,7 @@ MonoBehaviour:
     skillType: 1
     money: 40
     cost: 3
-  - name: "\uC2E0\uC131\uC758 \uC6B8\uB9BC"
+  - name: "\"\uC2E0\uC131\uC758 \uC6B8\uB9BC\""
     sprite: {fileID: 1359400890718279532, guid: 1bc15d9d4e6e64148a998009f79b6dc8, type: 3}
     type: 3
     weight: 0.05
@@ -125,7 +125,7 @@ MonoBehaviour:
     skillType: 2
     money: 40
     cost: 5
-  - name: "\uC751\uC218\uC758 \uC5F0\uC1C4"
+  - name: "\"\uC751\uC218\uC758 \uC5F0\uC1C4\""
     sprite: {fileID: 9122773147390894802, guid: 0b27a85e986395f4db04ce3a4baf5171, type: 3}
     type: 3
     weight: 0.05
@@ -138,7 +138,7 @@ MonoBehaviour:
     skillType: 3
     money: 45
     cost: 6
-  - name: "\uC544\uC774\uC5B8 \uAC00\uB4DC"
+  - name: "\"\uC544\uC774\uC5B8 \uAC00\uB4DC\""
     sprite: {fileID: -6856302887753845469, guid: 2c1e9bd1cdda48748a6a883951f4eb45, type: 3}
     type: 3
     weight: 0.05
@@ -150,7 +150,7 @@ MonoBehaviour:
     skillType: 4
     money: 30
     cost: 3
-  - name: "\uBC84\uC2A4\uD2B8 \uC0F7"
+  - name: "\"\uBC84\uC2A4\uD2B8 \uC0F7\""
     sprite: {fileID: 3199706069076383378, guid: 6c1ff228406b964478f0ce25c6de07fb, type: 3}
     type: 3
     weight: 0.05
@@ -183,7 +183,7 @@ MonoBehaviour:
     skillType: 0
     money: 30
     cost: 0
-  - name: "\uC9C4\uD64D\uC758 \uACC4\uC57D"
+  - name: "\"\uC9C4\uD64D\uC758 \uACC4\uC57D\""
     sprite: {fileID: 7115687815351687365, guid: e596a3755d3e55f4eb20467ed9af567c, type: 3}
     type: 3
     weight: 0.05
