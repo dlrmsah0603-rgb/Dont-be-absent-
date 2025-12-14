@@ -2,8 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using NUnit.Framework.Constraints;
-using Unity.Burst.CompilerServices;
+using Unity.Burst.Intrinsics;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
@@ -256,7 +255,16 @@ public class StrongEnemyAI : MonoBehaviour
         if (attackWasParried)
         {
             // 패링성공시 게이지바 축적 & 패링 카운트 축적
-            gaugeManger.AddCount(1);
+            if(GameManager.Instance.parryComboCount == 0)
+            {
+                gaugeManger.AddCount(Random.Range(1, 6));
+            }
+            else
+            {
+                float gain = 1f + Mathf.Sqrt(GameManager.Instance.parryComboCount);
+                gaugeManger.AddCount(Random.Range(1, 6) + (int)(gain));
+            }
+            
             GameManager.Instance.parryComboCount += 1;
 
             float x = Random.Range(-1.0F, 1.0F); float y = Random.Range(-1.0F, 1.0F);

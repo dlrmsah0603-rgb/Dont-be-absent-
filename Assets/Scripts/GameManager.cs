@@ -82,7 +82,10 @@ public class GameManager : MonoBehaviour
             lockers[5].SetActive(true);
         }
 
-        gaugeManager = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
+        GameObject go = GameObject.Find("GaugeManager");
+        if (go != null)
+            gaugeManager = go.GetComponent<GaugeManager>();
+
         firePoint = playerObject.transform.Find("FirePoint").gameObject;
         playerAnimator = playerObject.GetComponent<Animator>();
 
@@ -95,6 +98,8 @@ public class GameManager : MonoBehaviour
             playerSkillStat.currentSkills[i] = new SkillData();
             playerSkillStat.currentSkills[i].type = SkillType.None;
         }
+
+        UpdateImage();
     }
 
     private void Start()
@@ -121,22 +126,25 @@ public class GameManager : MonoBehaviour
             //Application.Quit();
         }
 
+        if (gaugeManager == null)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[0].cost);
-            Debug.Log("Q ?ㅽ궗 ?ъ슜");
+            Debug.Log("Q 스킬 사용");
             ExecuteSkill(playerSkillStat.currentSkills[0].type);
         }
         else if (Input.GetKeyDown(KeyCode.W) && playerSkillStat.currentSkills[1].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[1].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[1].cost);
-            Debug.Log("W ?ㅽ궗 ?ъ슜");
+            Debug.Log("W 스킬 사용");
             ExecuteSkill(playerSkillStat.currentSkills[1].type);
         }
         else if (Input.GetKeyDown(KeyCode.E) && playerSkillStat.currentSkills[2].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[2].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[2].cost);
-            Debug.Log("E ?ㅽ궗 ?ъ슜");
+            Debug.Log("E 스킬 사용");
             ExecuteSkill(playerSkillStat.currentSkills[2].type);
         }
     }
@@ -159,7 +167,7 @@ public class GameManager : MonoBehaviour
                 {
                     hitFlag = true;
 
-                    hit.GetComponent<StrongEnemyAI>().ApplyStunAndDamage(3.0F, 200);
+                    hit.GetComponent<StrongEnemyAI>().ApplyStunAndDamage(0.5F, CalcDamage(35.0F));
                 }
             }
 
@@ -192,7 +200,7 @@ public class GameManager : MonoBehaviour
                     UnitStats stat = hit.GetComponent<UnitStats>();
                     if (stat != null)
                     {
-                        hit.GetComponent<UnitStats>().Heal(80);
+                        hit.GetComponent<UnitStats>().Heal(50);
                     }
                 }
             }
@@ -210,18 +218,25 @@ public class GameManager : MonoBehaviour
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    hit.GetComponent<StrongEnemyAI>().TakeDamage(CalcDamage(100.0F));
+                    hit.GetComponent<StrongEnemyAI>().TakeDamage(CalcDamage(30.0F));
                 }
             }
 
             GameObject go = (GameObject)Instantiate(Resources.Load("lit"), playerObject.transform.position, Quaternion.identity);
             Destroy(go, 0.4F);
 
+            StartCoroutine(HitSuccessEffect(0.25F, 0.1F));
+
+            if (CameraShake.Instance != null)
+            {
+                CameraShake.Instance.Shake(0.3f, 0.1f);
+            }
+
             parryComboCount = 0;
         }
         else if (type == SkillType.Iron_Rebound)
         {
-            StartCoroutine(IRPhase(3.0F));
+            StartCoroutine(IRPhase(3.5F));
         }
         /*
         else if (type == SkillType.Reverse_Impact)
@@ -260,17 +275,83 @@ public class GameManager : MonoBehaviour
         {
             playerAnimator.SetTrigger("isAttacking");
 
-            GameObject go = (GameObject)Instantiate(Resources.Load("smoke"), firePoint.transform.position, Quaternion.identity);
+            GameObject go = (GameObject)Instantiate(Resources.Load("smokePrefab"), firePoint.transform.position, Quaternion.identity);
             Destroy(go, 0.4F);
 
-            GameObject ammo = Instantiate((GameObject)Resources.Load("Ammo"), firePoint.transform.position, Quaternion.identity);
+            GameObject ammo = Instantiate((GameObject)Resources.Load("ammo"), firePoint.transform.position, Quaternion.identity);
             ammo.GetComponent<AmmoCycle>().originDir = new Vector3(1.0F, 0.0F, 0.0F);
+        }
+        else if (type == SkillType.Crimson_Cataclysm)
+        {
+            float totalSacrificedHP = 0.0F;
+            const float sacrificeRatio = 1.0F;
+            const float damageMultiplier = 0.33F;
+
+            float radius = 2.0F;
+            Vector2 center = playerObject.transform.position;
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Ally"))
+                {
+                    UnitStats stat = hit.GetComponent<UnitStats>();
+                    if (stat != null)
+                    {
+                        float sacrifice = stat.currentHealth * sacrificeRatio;
+                        sacrifice = Mathf.Min(sacrifice, stat.currentHealth - 1);
+
+                        if (sacrifice <= 0) continue;
+
+                        stat.TakeDamage(Mathf.RoundToInt(sacrifice));
+                        totalSacrificedHP += sacrifice;
+
+                        // ???≪닔 ?댄럺??
+                    }
+                }
+            }
+
+            bool h = false;
+            Collider2D[] enemies = Physics2D.OverlapCircleAll(center, radius);
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Enemy"))
+                {
+                    float finalDamage = 10.0F + totalSacrificedHP * damageMultiplier;
+
+                    foreach (var col in enemies)
+                    {
+                        StrongEnemyAI enemy = col.GetComponent<StrongEnemyAI>();
+                        if (enemy != null)
+                        {
+                            enemy.TakeDamage(Mathf.RoundToInt(CalcDamage(finalDamage)));
+                        }
+                    }
+
+                    GameObject go1 = (GameObject)Instantiate(Resources.Load("blood_spt"), playerObject.transform.position, Quaternion.identity);
+                    GameObject go2 = (GameObject)Instantiate(Resources.Load("blood_spt"), playerObject.transform.position, Quaternion.identity);
+                    go2.transform.Rotate(Vector3.forward, 180.0F);
+                    Destroy(go1, 0.5F);
+                    Destroy(go2, 0.5F);
+
+                    h = true;
+                }
+            }
+
+            if (h)
+            {
+                StartCoroutine(HitSuccessEffect(0.25F, 0.1F));
+
+                if (CameraShake.Instance != null)
+                {
+                    CameraShake.Instance.Shake(0.3f, 0.1f);
+                }
+            }
         }
     }
 
     int CalcDamage(float damage)
     {
-        return Mathf.RoundToInt(100.0F * (1.0F + playerSkillStat.atk * 0.01F * (float)parryComboCount));
+        return Mathf.RoundToInt(damage * (1.0F + playerSkillStat.atk * 0.01F * (float)parryComboCount));
     }
 
     IEnumerator IRPhase(float seconds)
@@ -278,7 +359,7 @@ public class GameManager : MonoBehaviour
         GameObject go = (GameObject)Instantiate(Resources.Load("bubbleo"), playerObject.transform.position, Quaternion.identity, playerObject.transform);
 
         float prevArmorment = playerSkillStat.def;
-        playerSkillStat.def *= 3.0F;
+        playerSkillStat.def *= 1.5F;
 
         yield return new WaitForSeconds(seconds);
 
@@ -360,10 +441,5 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(duration);
 
         Time.timeScale = 1.0f;
-
-        //if (ParryEFXObject != null)
-        {
-
-        }
     }
 }
