@@ -133,24 +133,24 @@ public class BSPNode
     public bool type;
 
     // Shader
-    public GameObject nodeObject; // GradientAnimator¿¡¼­ ¾²±âÀ§ÇÑ ÀÓ½Ã ¿ÀºêÁ§Æ®
+    public GameObject nodeObject; // GradientAnimatorì—ì„œ ì“°ê¸°ìœ„í•œ ì„ì‹œ ì˜¤ë¸Œì íŠ¸
     public GameObject nodeChildObject;
 
-    public Image material;      // ³ëµåÀÇ ¸¶Å×¸®¾ó
-    public Image cmaterial;     // ³ëµåÀÇ ÀÚ½Ä ¸¶Å×¸®¾ó
+    public Image material;      // ë…¸ë“œì˜ ë§ˆí…Œë¦¬ì–¼
+    public Image cmaterial;     // ë…¸ë“œì˜ ìì‹ ë§ˆí…Œë¦¬ì–¼
 
     /*
-     * ½ÇÁ¦ visitMode ÄÁÆ®·ÑÀº GradientAnimator¿¡¼­ °ü¸®ÇÏ°í, ¿©±â¼± ÃÊ±â°ª¸¸ ¼³Á¤
-     * visitMode = 0 : ¹æ¹® ºÒ°¡ ³ëµå
-     * visitMode = 1 : ¹æ¹® °¡´É ³ëµå
-     * * visitMode = 2 : ¹æ¹®µÈ ³ëµå
+     * ì‹¤ì œ visitMode ì»¨íŠ¸ë¡¤ì€ GradientAnimatorì—ì„œ ê´€ë¦¬í•˜ê³ , ì—¬ê¸°ì„  ì´ˆê¸°ê°’ë§Œ ì„¤ì •
+     * visitMode = 0 : ë°©ë¬¸ ë¶ˆê°€ ë…¸ë“œ
+     * visitMode = 1 : ë°©ë¬¸ ê°€ëŠ¥ ë…¸ë“œ
+     * * visitMode = 2 : ë°©ë¬¸ëœ ë…¸ë“œ
      */
     public int visitMode = 0;
 
-    public Image lmaterial;     // ¿ŞÂÊ¼± ¸¶Å×¸®¾ó
-    public Image rmaterial;     // ¿À¸¥ÂÊ¼± ¸¶Å×¸®¾ó
-    public Image lcmaterial;    // ¿ŞÂÊ¼± ÀÚ½Ä ¸¶Å×¸®¾ó
-    public Image rcmaterial;    // ¿À¸¥ÂÊ¼± ÀÚ½Ä ¸¶Å×¸®¾ó
+    public Image lmaterial;     // ì™¼ìª½ì„  ë§ˆí…Œë¦¬ì–¼
+    public Image rmaterial;     // ì˜¤ë¥¸ìª½ì„  ë§ˆí…Œë¦¬ì–¼
+    public Image lcmaterial;    // ì™¼ìª½ì„  ìì‹ ë§ˆí…Œë¦¬ì–¼
+    public Image rcmaterial;    // ì˜¤ë¥¸ìª½ì„  ìì‹ ë§ˆí…Œë¦¬ì–¼
 }
 
 public static class UnitySpawner
@@ -163,7 +163,7 @@ public static class UnitySpawner
     }
 }
 
-public class ObjectGroup // SearchAndVisitÇÔ¼öÀü¿ë
+public class ObjectGroup // SearchAndVisití•¨ìˆ˜ì „ìš©
 {
     public GameObject obj;
     public GameObject oneObj;
@@ -172,9 +172,9 @@ public class ObjectGroup // SearchAndVisitÇÔ¼öÀü¿ë
 
 public class BSPTree
 {
-    // ¸¸¾à¿¡ ½ºÅ³Æ®¸®°¡ È­¸éÅ©±â¿¡ ¾È¸Â´Â´Ù ÇÏ¸é ÀÌ ÇÔ¼ö¿¡´Ù°¡ ¿øÇÏ´Â ½ºÅ³Æ®¸®ÀÇ ÀüÃ¼ Å©±â ÀÔ·ÂÇÏ½Ã¸éµË´Ï´Ù.
+    // ë§Œì•½ì— ìŠ¤í‚¬íŠ¸ë¦¬ê°€ í™”ë©´í¬ê¸°ì— ì•ˆë§ëŠ”ë‹¤ í•˜ë©´ ì´ í•¨ìˆ˜ì—ë‹¤ê°€ ì›í•˜ëŠ” ìŠ¤í‚¬íŠ¸ë¦¬ì˜ ì „ì²´ í¬ê¸° ì…ë ¥í•˜ì‹œë©´ë©ë‹ˆë‹¤.
     static private Vector2Int SKILLTREE_SCREEN_SIZE = new Vector2Int(1920, 1080); // origin: (992, 416)
-    static private float CONSTANT_SCALE = 2.5F; // UI Å©±â ´Ã¸®±â
+    static private float CONSTANT_SCALE = 2.5F; // UI í¬ê¸° ëŠ˜ë¦¬ê¸°
     // ================================================================================================================
     // ================================================================================================================
     // ================================================================================================================
@@ -213,28 +213,20 @@ public class BSPTree
                 {
                     node.nodeObject.GetComponent<IDRecognizer>().visit = 2;
 
-                    if (node.one.nodeObject == null) // ¸¶Áö¸· ³ëµå¿¡ ¿Ô´Ù¸é
-                    {
-                        // Æ®¸® ÃÊ±âÈ­
-                    }
-                    else
+                    if (node.one != null && node.one.nodeObject != null) // ìì‹ ë…¸ë“œê°€ ì¡´ì¬í•  ë•Œë§Œ ë°©ë¬¸ ê°€ëŠ¥ í‘œì‹œ
                     {
                         node.one.nodeObject.GetComponent<IDRecognizer>().visit = 1;
                     }
 
-                    if (node.two.nodeObject == null) // ¸¶Áö¸· ³ëµå¿¡ ¿Ô´Ù¸é
-                    {
-                        // Æ®¸® ÃÊ±âÈ­
-                    }
-                    else
+                    if (node.two != null && node.two.nodeObject != null) // ìì‹ ë…¸ë“œê°€ ì¡´ì¬í•  ë•Œë§Œ ë°©ë¬¸ ê°€ëŠ¥ í‘œì‹œ
                     {
                         node.two.nodeObject.GetComponent<IDRecognizer>().visit = 1;
                     }
 
                     ObjectGroup group = new ObjectGroup();
                     group.obj = node.nodeObject;
-                    group.oneObj = node.one.nodeObject;
-                    group.twoObj = node.two.nodeObject;
+                    group.oneObj = (node.one != null) ? node.one.nodeObject : null;
+                    group.twoObj = (node.two != null) ? node.two.nodeObject : null;
 
                     return group;
                 }
@@ -243,14 +235,14 @@ public class BSPTree
 
         ObjectGroup result = null;
 
-        // ¿ŞÂÊ subtree
+        // ì™¼ìª½ subtree
         if (node.one != null)
         {
             result = SearchAndCheckVisit(currentNode, node.one);
             if (result != null) return result;
         }
 
-        // ¿À¸¥ÂÊ subtree
+        // ì˜¤ë¥¸ìª½ subtree
         if (node.two != null)
         {
             result = SearchAndCheckVisit(currentNode, node.two);
@@ -282,7 +274,7 @@ public class BSPTree
         if (depth == 0)
             return;
 
-        // »çÀü Ãæµ¹ Å×½ºÆ®
+        // ì‚¬ì „ ì¶©ëŒ í…ŒìŠ¤íŠ¸
         bool isCollidedOne = false;
         bool isCollidedTwo = false;
 

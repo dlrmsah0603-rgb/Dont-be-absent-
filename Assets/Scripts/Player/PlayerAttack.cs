@@ -8,16 +8,16 @@ public class PlayerAttack : MonoBehaviour
     public AudioClip attackSound;
     public AudioClip jumpAttackSound;
 
-    [Header("¿¬°á ÇÊ¿ä")]
+    [Header("ì—°ê²° í•„ìš”")]
     public GameObject slashEffectObject;
     public string groundObjectName = "ground";
     public Transform attackPoint;
 
-    [Header("°ø°İ ¼³Á¤")]
+    [Header("ê³µê²© ì„¤ì •")]
     public float jumpForce = 10f;
     public float normalAttackDuration = 0.5f;
 
-    [Header("µ¥¹ÌÁö ¹× ¹üÀ§")]
+    [Header("ë°ë¯¸ì§€ ë° ë²”ìœ„")]
     public int normalAttackDamage = 25;
     public int jumpAttackDamage = 40;
     public float attackRange = 0.8f;
@@ -46,7 +46,7 @@ public class PlayerAttack : MonoBehaviour
         }
         else
         {
-            Destroy(gameObject); // Áßº¹ ¹æÁö
+            Destroy(gameObject); // ì¤‘ë³µ ë°©ì§€
         }
 
         if (slashEffectObject != null)
@@ -57,7 +57,7 @@ public class PlayerAttack : MonoBehaviour
 
         if (attackPoint == null)
         {
-            Debug.LogError("AttackPoint°¡ PlayerAttack ½ºÅ©¸³Æ®¿¡ ¿¬°áµÇÁö ¾Ê¾Ò½À´Ï´Ù!");
+            Debug.LogError("AttackPointê°€ PlayerAttack ìŠ¤í¬ë¦½íŠ¸ì— ì—°ê²°ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤!");
         }
         else
         {
@@ -66,13 +66,13 @@ public class PlayerAttack : MonoBehaviour
 
         if (enemyLayer.value == 0)
         {
-            Debug.LogWarning("Enemy Layer°¡ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù. Inspector¿¡¼­ ¼³Á¤ÇØÁÖ¼¼¿ä.");
+            Debug.LogWarning("Enemy Layerê°€ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤. Inspectorì—ì„œ ì„¤ì •í•´ì£¼ì„¸ìš”.");
         }
     }
 
     void Update()
     {
-        // ¡Ú 1. (»õ·Î Ãß°¡!) Á×¾úÀ¸¸é ¾Æ¹«°Íµµ ¸øÇÏ°Ô Áï½Ã ¸®ÅÏ!
+        // â˜… 1. (ìƒˆë¡œ ì¶”ê°€!) ì£½ì—ˆìœ¼ë©´ ì•„ë¬´ê²ƒë„ ëª»í•˜ê²Œ ì¦‰ì‹œ ë¦¬í„´!
         if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead == true)
         {
             canControl = false;
@@ -81,7 +81,7 @@ public class PlayerAttack : MonoBehaviour
 
         if (!canControl) return;
 
-        if (false && isGrounded && PlayerStats.Instance.IsDead == false) //±â´É Á¦°Å
+        if (false && isGrounded && PlayerStats.Instance.IsDead == false) //ê¸°ëŠ¥ ì œê±°
         {
             if (Input.GetKey(KeyCode.S))
             {
@@ -96,55 +96,63 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    // ¡Ú¡Ú¡Ú ¿©±â°¡ ¼öÁ¤µÇ¾ú½À´Ï´Ù! (PerformAttack) ¡Ú¡Ú¡Ú
-    public void PerformAttack(int damage)
+    // â˜…â˜…â˜… ì—¬ê¸°ê°€ ìˆ˜ì •ë˜ì—ˆìŠµë‹ˆë‹¤! (PerformAttack) â˜…â˜…â˜…
+    public bool PerformAttack(int damage, StrongEnemyAI checkTarget = null)
     {
-        // 1. Enemy Layer¿¡ ¼ÓÇÑ ¸ğµç Äİ¶óÀÌ´õ¸¦ °¨Áö
+        SetAttackDirection();
+        bool hitSpecificTarget = false;
+
+        // 1. Enemy Layerì— ì†í•œ ëª¨ë“  ì½œë¼ì´ë”ë¥¼ ê°ì§€
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
 
-        // 2. °¨ÁöµÈ ¸ğµç Àûµé¿¡°Ô µ¥¹ÌÁö
+        float atk = GameManager.Instance != null ? GameManager.Instance.playerSkillStat.atk : 0f;
+        int finalDamage = Mathf.RoundToInt(damage * (1.0F + atk * 0.01F));
+
+        // 2. ê°ì§€ëœ ëª¨ë“  ì ë“¤ì—ê²Œ ë°ë¯¸ì§€
         foreach (Collider2D enemy in hitEnemies)
         {
-            Debug.Log(enemy.name + " ÇÇ°İ!");
+            Debug.Log(enemy.name + " í”¼ê²©!");
 
-            int finalDamage = Mathf.RoundToInt(damage * (1.0F + GameManager.Instance.playerSkillStat.atk * 0.01F));
-
-            // 3. ÀûÀÇ UnitStats ½ºÅ©¸³Æ®¸¦ °¡Á®¿Í¼­ TakeDamage ÇÔ¼ö È£Ãâ
+            // 3. ì ì˜ UnitStats ìŠ¤í¬ë¦½íŠ¸ë¥¼ ê°€ì ¸ì™€ì„œ TakeDamage í•¨ìˆ˜ í˜¸ì¶œ
             UnitStats enemyStats = enemy.GetComponent<UnitStats>();
             if (enemyStats != null)
             {
                 enemyStats.TakeDamage(finalDamage);
             }
 
-            // ¡Ú 4. (»õ·Î Ãß°¡) ÀûÀÇ StrongEnemyAI ½ºÅ©¸³Æ®µµ °¡Á®¿Í¼­ TakeDamage ÇÔ¼ö È£Ãâ
+            // â˜… 4. (ìƒˆë¡œ ì¶”ê°€) ì ì˜ StrongEnemyAI ìŠ¤í¬ë¦½íŠ¸ë„ ê°€ì ¸ì™€ì„œ TakeDamage í•¨ìˆ˜ í˜¸ì¶œ
             StrongEnemyAI strongEnemyStats = enemy.GetComponent<StrongEnemyAI>();
             if (strongEnemyStats != null)
             {
                 strongEnemyStats.TakeDamage(finalDamage);
+                if (checkTarget != null && strongEnemyStats == checkTarget)
+                    hitSpecificTarget = true;
             }
         }
+
+        return hitSpecificTarget;
     }
 
-    // (ÀÌÇÏ ³ª¸ÓÁö ÄÚµå´Â µ¿ÀÏÇÕ´Ï´Ù)
-    #region ±âÁ¸ ÄÚµå (¼öÁ¤ ¾øÀ½)
+    // (ì´í•˜ ë‚˜ë¨¸ì§€ ì½”ë“œëŠ” ë™ì¼í•©ë‹ˆë‹¤)
+    #region ê¸°ì¡´ ì½”ë“œ (ìˆ˜ì • ì—†ìŒ)
     void SetAttackDirection()
     {
         bool isPlayerFlipped = playerSpriteRenderer.flipX;
 
         if (slashEffectRenderer != null)
         {
-            slashEffectRenderer.flipX = !isPlayerFlipped; // (ÀÌÆåÆ® ¹İÀü ·ÎÁ÷)
+            slashEffectRenderer.flipX = !isPlayerFlipped; // (ì´í™íŠ¸ ë°˜ì „ ë¡œì§)
         }
 
         if (attackPoint != null)
         {
-            if (isPlayerFlipped) // ¿À¸¥ÂÊÀ» º¸°í ÀÖÀ» ¶§ (flipX = true)
+            if (isPlayerFlipped) // ì˜¤ë¥¸ìª½ì„ ë³´ê³  ìˆì„ ë•Œ (flipX = true)
             {
                 attackPoint.localPosition = new Vector3(Mathf.Abs(attackPointOriginalLocalPos.x),
                                                         attackPointOriginalLocalPos.y,
                                                         attackPointOriginalLocalPos.z);
             }
-            else // ¿ŞÂÊÀ» º¸°í ÀÖÀ» ¶§ (flipX = false)
+            else // ì™¼ìª½ì„ ë³´ê³  ìˆì„ ë•Œ (flipX = false)
             {
                 attackPoint.localPosition = new Vector3(-Mathf.Abs(attackPointOriginalLocalPos.x),
                                                         attackPointOriginalLocalPos.y,
@@ -155,7 +163,7 @@ public class PlayerAttack : MonoBehaviour
 
     IEnumerator NormalAttackRoutine()
     {
-        Debug.Log("ÀÏ¹İ °ø°İ! Á¶ÀÛ ºÒ°¡!");
+        Debug.Log("ì¼ë°˜ ê³µê²©! ì¡°ì‘ ë¶ˆê°€!");
 
         canControl = false;
         playerMovement.canMove = false;
@@ -169,7 +177,7 @@ public class PlayerAttack : MonoBehaviour
         PerformAttack(normalAttackDamage);
         yield return new WaitForSeconds(normalAttackDuration);
 
-        Debug.Log("ÀÏ¹İ °ø°İ ³¡! Á¶ÀÛ °¡´É!");
+        Debug.Log("ì¼ë°˜ ê³µê²© ë! ì¡°ì‘ ê°€ëŠ¥!");
 
         canControl = true;
         playerMovement.canMove = true;
@@ -178,7 +186,7 @@ public class PlayerAttack : MonoBehaviour
 
     IEnumerator JumpAttackRoutine()
     {
-        Debug.Log("Á¡ÇÁ °ø°İ! Á¶ÀÛ ºÒ°¡ »óÅÂ!");
+        Debug.Log("ì í”„ ê³µê²©! ì¡°ì‘ ë¶ˆê°€ ìƒíƒœ!");
 
         isGrounded = false;
         canControl = false;
@@ -209,9 +217,9 @@ public class PlayerAttack : MonoBehaviour
         if (collision.gameObject.name == groundObjectName)
         {
             isGrounded = true;
-            if (!canControl)
+            if (!canControl && (PlayerStats.Instance == null || !PlayerStats.Instance.IsDead))
             {
-                Debug.Log("ÂøÁö! Á¶ÀÛ °¡´É!");
+                Debug.Log("ì°©ì§€! ì¡°ì‘ ê°€ëŠ¥!");
                 canControl = true;
                 playerMovement.canMove = true;
                 playerParry.SetCanParry(true);

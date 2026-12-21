@@ -105,13 +105,13 @@
 
 **목표:** 플레이 중 체감되는 잔버그, 엣지 케이스 예외, 미연결 연출을 모두 정리
 
-- [ ] **2-1. 스킬트리 리프 노드·툴팁·토글 안정화**
+- [x] **2-1. 스킬트리 리프 노드·툴팁·토글 안정화**
   - 대상: `Assets/Scripts/BSP.cs`, `Assets/Scripts/UIHoverSpawner.cs`, `Assets/Scripts/SkillTreeButtonEvent.cs`, `Assets/Scenes/GameStageScene.unity`
   - 내용:
     - `BSP.SearchAndCheckVisit`에서 `node.one == null` / `node.two == null` 가드 추가
     - `UIHoverSpawner`에서 노드 A → 노드 B 직접 이동 시 툴팁 텍스트 갱신
     - `GameStageScene`에 중복 부착된 `SkillTreeButtonEvent`를 1개로 통합하고, 버튼 클릭(`ClickEvent`)·`PauseManager`·히트스톱 간 `Time.timeScale` 관리 일원화
-- [ ] **2-2. 패링·히트스톱·스턴·카메라 안정화**
+- [x] **2-2. 패링·히트스톱·스턴·카메라 안정화**
   - 대상: `Assets/Scripts/Player/PlayerParry.cs`, `Assets/Scripts/Player/PlayerAttack.cs`, `Assets/Scripts/Enemy/enemy_strong/StrongEnemyAI.cs`, `Assets/Scripts/Camera/CameraShake.cs`
   - 내용:
     - 패링 시 `rb.linearVelocity = Vector2.zero` 처리로 미끄러짐 방지
@@ -120,10 +120,10 @@
     - `StrongAttackPattern_Player()`의 `targetTR` null 체크 보강
     - `isStunned`가 실제 이동/공격 패턴을 일시 정지하도록 수정
     - `CameraShake`에 `Time.unscaledDeltaTime` 적용 및 `CameraFollow`와의 위치 충돌 해소
-- [ ] **2-3. 적 스폰 가속 시스템 실제 반영**
+- [x] **2-3. 적 스폰 가속 시스템 실제 반영**
   - 대상: `Assets/Scripts/Enemy/EnemySpawner.cs`, `Assets/Scripts/UnitStats.cs`, `Assets/Scripts/GameTimerManager.cs`
   - 내용: `InvokeRepeating` 고정 주기 대신 코루틴 또는 간격 변경 시 `CancelInvoke` 후 재등록(최소 간격 하한선 포함)으로 전환하여 타워 HP 2/3 이하·90초 경과 가속이 실제로 동작하게 수정
-- [ ] **2-4. DNA Lab & 아군/적 유닛 보정**
+- [x] **2-4. DNA Lab & 아군/적 유닛 보정**
   - 대상: `Assets/Scripts/Ally/PhysicsUnit/PhysicsUnitAttack.cs`, `Assets/Scripts/Ally/MusicUnit/MusicUnitAttack.cs`, `Assets/Scripts/DNALab/CharacterSelectionUI.cs`, `Assets/Sprites/Enemy_unit/Enemy_prefab/FlyingEye.prefab`, `Assets/Scripts/AmmoCycle.cs`
   - 내용:
     - `PhysicsUnitAttack`에서 생성한 `Apple`에 `this.attackDamage` 전달 (Mage 업그레이드 반영)
@@ -131,7 +131,7 @@
     - `CharacterSelectionUI`에서 최대 레벨(`level >= 5`) 시 `"최대 레벨입니다."` 경고 분기 추가
     - `FlyingEye.prefab` 사망 시 빈 부모 오브젝트 누수 제거 및 `gemPrefab` 연결
     - `AmmoCycle`에 자동 소멸 수명(`Destroy(gameObject, 5f)`) 및 플레이어 바라보는 방향 반영
-- [ ] **2-5. 엔딩 크레딧 · 튜토리얼 · 싱글톤 정리**
+- [x] **2-5. 엔딩 크레딧 · 튜토리얼 · 싱글톤 정리**
   - 대상: `Assets/Scenes/CreditScene.unity`, `Assets/Tutorial/TutorialManager.cs`, `Assets/Tutorial/Enemy Prefab.prefab`, `Assets/Scripts/ProgramStarter.cs`
   - 내용:
     - `CreditScene.unity`의 `CreditScroller.creditText` 연결 (`{0}`, `{1}`, `{2}` 통계 정상 치환)

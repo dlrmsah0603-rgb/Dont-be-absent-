@@ -6,9 +6,9 @@ using UnityEngine.UI;
 [RequireComponent(typeof(AutoWalk))]
 public class UnitStats : MonoBehaviour
 {
-    // ¡Ú 1. "Instance" º¯¼ö
+    // â˜… 1. "Instance" ë³€ìˆ˜
     public static UnitStats Instance { get; private set; }
-    [Header("µ¥ÀÌÅÍ ¿¬°á")]
+    [Header("ë°ì´í„° ì—°ê²°")]
     public CharacterData myData;
 
     [Header("Stats")]
@@ -18,12 +18,12 @@ public class UnitStats : MonoBehaviour
     public int defence = 0;
     public int enemyKillBounus = 5;
 
-    // ¡Ú 2. "»ç°Å¸®" º¯¼ö
-    // (ÀÌ ¹üÀ§ ¾È¿¡ ÀÖ¾î¾ß "°ø°İ"À» ÇÕ´Ï´Ù)
+    // â˜… 2. "ì‚¬ê±°ë¦¬" ë³€ìˆ˜
+    // (ì´ ë²”ìœ„ ì•ˆì— ìˆì–´ì•¼ "ê³µê²©"ì„ í•©ë‹ˆë‹¤)
     public float attackRange = 1.5f;
 
-    // ¡Ú 4. (»õ·Î Ãß°¡!) °ø°İÇÒ ´ë»ó ·¹ÀÌ¾î
-    public LayerMask enemyLayerMask; // (ÀÎ½ºÆåÅÍ¿¡¼­ Player, Enemy, StrongEnemy µî ¼±ÅÃ)
+    // â˜… 4. (ìƒˆë¡œ ì¶”ê°€!) ê³µê²©í•  ëŒ€ìƒ ë ˆì´ì–´
+    public LayerMask enemyLayerMask; // (ì¸ìŠ¤í™í„°ì—ì„œ Player, Enemy, StrongEnemy ë“± ì„ íƒ)
 
     [Header("UI")]
     public Slider healthSlider;
@@ -36,14 +36,14 @@ public class UnitStats : MonoBehaviour
     [HideInInspector]
     public bool IsGameCleared = false;
     [Header("Tower Crumble Settings")]
-    public float crumbleDuration = 250.0f; // ¹«³ÊÁö´Â µ¥ °É¸®´Â ½Ã°£
-    public float crumbleSinkDistance = 300.0f; // ¾Æ·¡·Î ²¨Áö´Â ±íÀÌ
-    public float crumbleShakeIntensity = 0.2f; // Èçµé¸² °­µµ
+    public float crumbleDuration = 250.0f; // ë¬´ë„ˆì§€ëŠ” ë° ê±¸ë¦¬ëŠ” ì‹œê°„
+    public float crumbleSinkDistance = 300.0f; // ì•„ë˜ë¡œ êº¼ì§€ëŠ” ê¹Šì´
+    public float crumbleShakeIntensity = 0.2f; // í”ë“¤ë¦¼ ê°•ë„
 
     [Header("Loot Settings")]
     public GameObject gemPrefab;
 
-    // --- ³»ºÎ º¯¼ö ---
+    // --- ë‚´ë¶€ ë³€ìˆ˜ ---
     public int currentHealth;
     protected AutoWalk autoWalkScript;
     protected Rigidbody2D rb;
@@ -55,7 +55,7 @@ public class UnitStats : MonoBehaviour
 
     protected Animator anim;
 
-    // ¡Ú 5. "Instance"¸¦ Á¦´ë·Î ¼³Á¤ÇÏ´Â "Awake" ÇÔ¼ö!
+    // â˜… 5. "Instance"ë¥¼ ì œëŒ€ë¡œ ì„¤ì •í•˜ëŠ” "Awake" í•¨ìˆ˜!
     void Awake()
     {
         if (IsTower && gameObject.layer == 8)
@@ -106,7 +106,7 @@ public class UnitStats : MonoBehaviour
         }
     }
 
-    // ¡Ú¡Ú¡Ú ¿©±â°¡ ¼öÁ¤µÇ¾ú½À´Ï´Ù! (Update) ¡Ú¡Ú¡Ú
+    // â˜…â˜…â˜… ì—¬ê¸°ê°€ ìˆ˜ì •ë˜ì—ˆìŠµë‹ˆë‹¤! (Update) â˜…â˜…â˜…
     void Update()
     {
         if (IsGameCleared == true)
@@ -117,46 +117,46 @@ public class UnitStats : MonoBehaviour
 
         if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true && this.gameObject.layer == 8)
         {
-            Die(); // ¡Ú »ç¸Á Ã³¸® ½ÃÀÛ
-            return; // °ÔÀÓ ³¡³µÀ¸´Ï Å¸°Ù Ã£±â ·ÎÁ÷ ¹«½Ã
+            Die(); // â˜… ì‚¬ë§ ì²˜ë¦¬ ì‹œì‘
+            return; // ê²Œì„ ëë‚¬ìœ¼ë‹ˆ íƒ€ê²Ÿ ì°¾ê¸° ë¡œì§ ë¬´ì‹œ
         }
 
-        // 1. ÀÌ¹Ì ½Î¿ì°í ÀÖ°Å³ª, Å¸¿ö°Å³ª, ¿òÁ÷ÀÏ ¼ö ¾øÀ¸¸é
+        // 1. ì´ë¯¸ ì‹¸ìš°ê³  ìˆê±°ë‚˜, íƒ€ì›Œê±°ë‚˜, ì›€ì§ì¼ ìˆ˜ ì—†ìœ¼ë©´
         if (isEngaged || IsTower || autoWalkScript == null)
         {
             if (anim != null) anim.SetBool("isWalking", false);
-            return; // Update Á¾·á (»õ Å¸°Ù ¾È Ã£À½)
+            return; // Update ì¢…ë£Œ (ìƒˆ íƒ€ê²Ÿ ì•ˆ ì°¾ìŒ)
         }
 
-        // 2. (»õ ·ÎÁ÷) "¾î±×·Î ¹üÀ§" ¾È¿¡ ÀÖ´Â ¸ğµç ÀûÀ» ½ºÄµ
+        // 2. (ìƒˆ ë¡œì§) "ì–´ê·¸ë¡œ ë²”ìœ„" ì•ˆì— ìˆëŠ” ëª¨ë“  ì ì„ ìŠ¤ìº”
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayerMask);
 
-        // 3. ½ºÄµÇÑ ÀûÀÌ 0¸íÀÌ¸é ¹«½Ã
+        // 3. ìŠ¤ìº”í•œ ì ì´ 0ëª…ì´ë©´ ë¬´ì‹œ
         if (hitEnemies.Length == 0)
         {
-            if (isEngaged == false) // (ÀÌ¹Ì ±³Àü ÁßÀÌ ¾Æ´Ï¾ú´Ù¸é)
+            if (isEngaged == false) // (ì´ë¯¸ êµì „ ì¤‘ì´ ì•„ë‹ˆì—ˆë‹¤ë©´)
             {
                 autoWalkScript.StartMoving();
                 if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
-                if (anim != null) anim.SetBool("isWalking", true); // ¡Ú °È±â ¾Ö´Ï ÄÑ±â
+                if (anim != null) anim.SetBool("isWalking", true); // â˜… ê±·ê¸° ì• ë‹ˆ ì¼œê¸°
             }
-            return; // ¾Æ¹«µµ ¾øÀ¸¸é °è¼Ó °É¾î°¨
+            return; // ì•„ë¬´ë„ ì—†ìœ¼ë©´ ê³„ì† ê±¸ì–´ê°
         }
 
-        // 4. (Å¸°Ù ¿ì¼±¼øÀ§ Àû¿ë!)
+        // 4. (íƒ€ê²Ÿ ìš°ì„ ìˆœìœ„ ì ìš©!)
         GameObject bestTarget = FindBestTarget(hitEnemies);
 
-        // 5. Å¸°ÙÀ» Ã£¾ÒÀ¸¸é ±³Àü ½ÃÀÛ!
+        // 5. íƒ€ê²Ÿì„ ì°¾ì•˜ìœ¼ë©´ êµì „ ì‹œì‘!
         if (bestTarget != null)
         {
-            //Debug.Log(gameObject.name + "°¡ " + bestTarget.name + "¸¦ ¹ß°ß! ±³Àü ½ÃÀÛ!");
+            //Debug.Log(gameObject.name + "ê°€ " + bestTarget.name + "ë¥¼ ë°œê²¬! êµì „ ì‹œì‘!");
 
             currentTargetObject = bestTarget;
             isEngaged = true;
             autoWalkScript.StopMoving();
             attackCoroutine = StartCoroutine(AttackRoutine());
 
-            // ¡Ú (¼öÁ¤!) KinematicÀ¸·Î º¯°æ (¹°¸® Ãæµ¹Àº À¯ÁöÇÏµÇ, ¹Ğ·Á³ªÁö ¾Ê°Ô)
+            // â˜… (ìˆ˜ì •!) Kinematicìœ¼ë¡œ ë³€ê²½ (ë¬¼ë¦¬ ì¶©ëŒì€ ìœ ì§€í•˜ë˜, ë°€ë ¤ë‚˜ì§€ ì•Šê²Œ)
             if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
         }
     }
@@ -165,39 +165,38 @@ public class UnitStats : MonoBehaviour
     {
         while (true)
         {
-            // 1. UnitStats.Instance°¡ ¾ÈÀüÇÑÁö È®ÀÎ
+            // 1. UnitStats.Instanceê°€ ì•ˆì „í•œì§€ í™•ì¸
             if (UnitStats.Instance == null)
             {
                 yield return null;
-                continue; // ¾Æ·¡ ÄÚµå ½ÇÇàÇÏÁö ¾Ê°í ·çÇÁ Ã³À½À¸·Î µ¹¾Æ°¨
+                continue; // ì•„ë˜ ì½”ë“œ ì‹¤í–‰í•˜ì§€ ì•Šê³  ë£¨í”„ ì²˜ìŒìœ¼ë¡œ ëŒì•„ê°
             }
 
-            // 2. Ã¼·Â Á¶°Ç È®ÀÎ
+            // 2. ì²´ë ¥ ì¡°ê±´ í™•ì¸
             if (UnitStats.Instance.currentHealth <= UnitStats.Instance.maxHealth * (2.0f / 3.0f))
             {
-                // ¡Ú¡Ú¡Ú ¾ÈÀüÀåÄ¡ Ãß°¡! EnemySpawner¿Í data°¡ ¸ğµÎ ÀÖ´ÂÁö È®ÀÎ ¡Ú¡Ú¡Ú
+                // â˜…â˜…â˜… ì•ˆì „ì¥ì¹˜ ì¶”ê°€! EnemySpawnerì™€ dataê°€ ëª¨ë‘ ìˆëŠ”ì§€ í™•ì¸ â˜…â˜…â˜…
                 if (EnemySpawner.Instance != null && EnemySpawner.Instance.data != null)
                 {
-                    Debug.Log("Àû Å¸¿ö Ã¼·Â 2/3 ÀÌÇÏ! ½ºÆù °£°İ ´ÜÃà!");
-                    EnemySpawner.Instance.data.spawnInterval -= 1.0f;
-                    EnemySpawner.Instance.data.strongEnemySpawnInterval -= 5.0f;
+                    Debug.Log("ì  íƒ€ì›Œ ì²´ë ¥ 2/3 ì´í•˜! ìŠ¤í° ê°„ê²© ë‹¨ì¶•!");
+                    EnemySpawner.Instance.AdjustSpawnIntervals(-1.0f, -5.0f);
                 }
                 else
                 {
-                    // ¸¸¾à EnemySpawner³ª data°¡ ¾øÀ¸¸é °æ°í ·Î±×¸¦ ¶ç¿öÁİ´Ï´Ù.
-                    //Debug.LogWarning("EnemySpawner.Instance ¶Ç´Â EnemySpawner.Instance.data°¡ ºñ¾îÀÖ½À´Ï´Ù! ½ºÆù °£°İÀ» Á¶ÀıÇÒ ¼ö ¾ø½À´Ï´Ù.");
+                    // ë§Œì•½ EnemySpawnerë‚˜ dataê°€ ì—†ìœ¼ë©´ ê²½ê³  ë¡œê·¸ë¥¼ ë„ì›Œì¤ë‹ˆë‹¤.
+                    //Debug.LogWarning("EnemySpawner.Instance ë˜ëŠ” EnemySpawner.Instance.dataê°€ ë¹„ì–´ìˆìŠµë‹ˆë‹¤! ìŠ¤í° ê°„ê²©ì„ ì¡°ì ˆí•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
                 }
 
-                // Á¶°ÇÀ» ÇÑ ¹ø ¸¸Á·ÇßÀ¸¹Ç·Î ÄÚ·çÆ¾À» ¿ÏÀüÈ÷ Á¾·áÇÕ´Ï´Ù.
+                // ì¡°ê±´ì„ í•œ ë²ˆ ë§Œì¡±í–ˆìœ¼ë¯€ë¡œ ì½”ë£¨í‹´ì„ ì™„ì „íˆ ì¢…ë£Œí•©ë‹ˆë‹¤.
                 yield break;
             }
 
-            // ¸Å ÇÁ·¹ÀÓ ´ë±â
+            // ë§¤ í”„ë ˆì„ ëŒ€ê¸°
             yield return null;
         }
     }
 
-    // ¡Ú (»õ·Î Ãß°¡!) Å¸°Ù ¿ì¼±¼øÀ§ ÇÔ¼ö
+    // â˜… (ìƒˆë¡œ ì¶”ê°€!) íƒ€ê²Ÿ ìš°ì„ ìˆœìœ„ í•¨ìˆ˜
     GameObject FindBestTarget(Collider2D[] targets)
     {
         GameObject unitTarget = null;
@@ -206,18 +205,18 @@ public class UnitStats : MonoBehaviour
 
         foreach (Collider2D target in targets)
         {
-            // 1¼øÀ§: UnitStats (¾Æ±ºÀÌ Àû À¯´ÖÀ», Àû±ºÀÌ ¾Æ±º À¯´ÖÀ»)
+            // 1ìˆœìœ„: UnitStats (ì•„êµ°ì´ ì  ìœ ë‹›ì„, ì êµ°ì´ ì•„êµ° ìœ ë‹›ì„)
             if (target.GetComponent<UnitStats>() != null)
             {
                 unitTarget = target.gameObject;
-                break; // 1¼øÀ§ Ã£¾ÒÀ¸´Ï ¹Ù·Î Á¾·á
+                break; // 1ìˆœìœ„ ì°¾ì•˜ìœ¼ë‹ˆ ë°”ë¡œ ì¢…ë£Œ
             }
-            // 2¼øÀ§: StrongEnemyAI
+            // 2ìˆœìœ„: StrongEnemyAI
             if (strongTarget == null && target.GetComponent<StrongEnemyAI>() != null)
             {
                 strongTarget = target.gameObject;
             }
-            // 3¼øÀ§: PlayerStats
+            // 3ìˆœìœ„: PlayerStats
             if (playerTarget == null && target.GetComponent<PlayerStats>() != null)
             {
                 playerTarget = target.gameObject;
@@ -227,22 +226,22 @@ public class UnitStats : MonoBehaviour
         if (unitTarget != null) return unitTarget;
         if (strongTarget != null) return strongTarget;
         if (playerTarget != null) return playerTarget;
-        return null; // (¾Æ¹«µµ ¸ø Ã£À½)
+        return null; // (ì•„ë¬´ë„ ëª» ì°¾ìŒ)
     }
 
 
-    // ¡Ú¡Ú¡Ú OnCollision ÇÔ¼öµé (ÀÌÁ¦ ¹æ¾î¿ëÀ¸·Î¸¸ ¾¸) ¡Ú¡Ú¡Ú
+    // â˜…â˜…â˜… OnCollision í•¨ìˆ˜ë“¤ (ì´ì œ ë°©ì–´ìš©ìœ¼ë¡œë§Œ ì”€) â˜…â˜…â˜…
 
-    // (Update¿¡¼­ Å¸°ÙÀ» ¸ø Ã£°í ºÎµúÇûÀ» ¶§¸¦ ´ëºñÇÑ '¹é¾÷' ·ÎÁ÷)
+    // (Updateì—ì„œ íƒ€ê²Ÿì„ ëª» ì°¾ê³  ë¶€ë”ªí˜”ì„ ë•Œë¥¼ ëŒ€ë¹„í•œ 'ë°±ì—…' ë¡œì§)
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // 1. (ÇÃ·¹ÀÌ¾î ±æ¸·Àº Ç×»ó È®ÀÎ)
+        // 1. (í”Œë ˆì´ì–´ ê¸¸ë§‰ì€ í•­ìƒ í™•ì¸)
         CheckPlayerCollision(collision, true);
 
-        // 2. (Update¿¡¼­ ÀÌ¹Ì ±³ÀüÀÌ ½ÃÀÛµÆÀ¸¸é ¹«½Ã)
+        // 2. (Updateì—ì„œ ì´ë¯¸ êµì „ì´ ì‹œì‘ëìœ¼ë©´ ë¬´ì‹œ)
         if (isEngaged) return;
 
-        // (Update¿¡¼­ ¹ÌÃ³ °¨Áö ¸øÇÏ°í ºÎµúÇûÀ» ¶§ÀÇ ·ÎÁ÷)
+        // (Updateì—ì„œ ë¯¸ì²˜ ê°ì§€ ëª»í•˜ê³  ë¶€ë”ªí˜”ì„ ë•Œì˜ ë¡œì§)
         UnitStats opponentUnit = collision.gameObject.GetComponent<UnitStats>();
         if (opponentUnit != null)
         {
@@ -262,11 +261,11 @@ public class UnitStats : MonoBehaviour
         }
     }
 
-    // (»õ·Î Ãß°¡!) ±³Àü ½ÃÀÛ ÇÔ¼ö (Áßº¹ Á¦°Å)
+    // (ìƒˆë¡œ ì¶”ê°€!) êµì „ ì‹œì‘ í•¨ìˆ˜ (ì¤‘ë³µ ì œê±°)
     void EngageTarget(GameObject target)
     {
-        // (Å¸°Ù ¿ì¼±¼øÀ§ ·ÎÁ÷À» ¿©±â¿¡ ´õ ³ÖÀ» ¼ö ÀÖÁö¸¸, ÀÏ´ÜÀº ºÎµúÈù ³ğÀ» °ø°İ)
-        Debug.Log(gameObject.name + "°¡ " + target.name + "¿Í 'Ãæµ¹'ÇÏ¿© ±³Àü ½ÃÀÛ!");
+        // (íƒ€ê²Ÿ ìš°ì„ ìˆœìœ„ ë¡œì§ì„ ì—¬ê¸°ì— ë” ë„£ì„ ìˆ˜ ìˆì§€ë§Œ, ì¼ë‹¨ì€ ë¶€ë”ªíŒ ë†ˆì„ ê³µê²©)
+        Debug.Log(gameObject.name + "ê°€ " + target.name + "ì™€ 'ì¶©ëŒ'í•˜ì—¬ êµì „ ì‹œì‘!");
 
         currentTargetObject = target;
         isEngaged = true;
@@ -278,10 +277,10 @@ public class UnitStats : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        // (ÇÃ·¹ÀÌ¾î ±æ¸· ÇØÁ¦ ·ÎÁ÷Àº ¿©ÀüÈ÷ ÇÊ¿ä)
+        // (í”Œë ˆì´ì–´ ê¸¸ë§‰ í•´ì œ ë¡œì§ì€ ì—¬ì „íˆ í•„ìš”)
         CheckPlayerCollision(collision, false);
 
-        // (ÇÃ·¹ÀÌ¾î°¡ µµ¸Á°¬À» ¶§ÀÇ ·ÎÁ÷µµ ¿©ÀüÈ÷ ÇÊ¿ä)
+        // (í”Œë ˆì´ì–´ê°€ ë„ë§ê°”ì„ ë•Œì˜ ë¡œì§ë„ ì—¬ì „íˆ í•„ìš”)
         PlayerMovement player = collision.gameObject.GetComponent<PlayerMovement>();
         if (player != null && currentTargetObject != null && collision.gameObject == currentTargetObject)
         {
@@ -294,20 +293,20 @@ public class UnitStats : MonoBehaviour
     }
 
 
-    // ¡Ú "AttackRoutine" (»ç°Å¸® Ã¼Å© ·ÎÁ÷!)
+    // â˜… "AttackRoutine" (ì‚¬ê±°ë¦¬ ì²´í¬ ë¡œì§!)
     virtual protected IEnumerator AttackRoutine()
     {
         while (currentTargetObject != null)
         {
             float distance = Mathf.Abs(transform.position.x - currentTargetObject.transform.position.x);
-            // ¡Ú 1. (Áß¿ä!) Å¸°ÙÀÌ "¾î±×·Î ¹üÀ§" ¹ÛÀ¸·Î ³ª°¬´ÂÁö °Ë»ç
+            // â˜… 1. (ì¤‘ìš”!) íƒ€ê²Ÿì´ "ì–´ê·¸ë¡œ ë²”ìœ„" ë°–ìœ¼ë¡œ ë‚˜ê°”ëŠ”ì§€ ê²€ì‚¬
             if (distance > attackRange)
             {
-                //Debug.Log(currentTargetObject.name + "°¡ ¾î±×·Î ¹üÀ§ ¹ÛÀ¸·Î ¹ş¾î³²! ±³Àü ÁßÁö!");
-                break; // while ·çÇÁ Å»Ãâ
+                //Debug.Log(currentTargetObject.name + "ê°€ ì–´ê·¸ë¡œ ë²”ìœ„ ë°–ìœ¼ë¡œ ë²—ì–´ë‚¨! êµì „ ì¤‘ì§€!");
+                break; // while ë£¨í”„ íƒˆì¶œ
             }
 
-            // ¡Ú 2. Å¸°ÙÀÌ "°ø°İ »ç°Å¸®" ¾È¿¡ ÀÖ´ÂÁö °Ë»ç
+            // â˜… 2. íƒ€ê²Ÿì´ "ê³µê²© ì‚¬ê±°ë¦¬" ì•ˆì— ìˆëŠ”ì§€ ê²€ì‚¬
             if (distance <= attackRange)
             {
                 if (anim != null) anim.SetBool("isWalking", false);
@@ -316,7 +315,7 @@ public class UnitStats : MonoBehaviour
                     anim.SetTrigger("doAttack");
                 }
 
-                // (»ç°Å¸® ¾ÈÀÌ¸é °ø°İ!)
+                // (ì‚¬ê±°ë¦¬ ì•ˆì´ë©´ ê³µê²©!)
                 PlayerStats player = currentTargetObject.GetComponent<PlayerStats>();
                 UnitStats unit = currentTargetObject.GetComponent<UnitStats>();
                 StrongEnemyAI strong = currentTargetObject.GetComponent<StrongEnemyAI>();
@@ -324,21 +323,21 @@ public class UnitStats : MonoBehaviour
                 if (player != null) { player.TakeDamage(attackDamage); ; }
                 else if (unit != null) { unit.TakeDamage(attackDamage); }
                 else if (strong != null) { strong.TakeDamage(attackDamage); }
-                else { break; } // °ø°İÇÒ ½ºÅ©¸³Æ®°¡ ¾øÀ½
+                else { break; } // ê³µê²©í•  ìŠ¤í¬ë¦½íŠ¸ê°€ ì—†ìŒ
             }
             else
             {
-                // (»ç°Å¸® ¹Û, ¾î±×·Î ¹üÀ§ ¾È -> ´ë±â)
-                // (ÀÌ¶§ autoWalkScript.StartMoving()À» È£ÃâÇÏ¸é Å¸°ÙÀ» ÂÑ¾Æ°¥ ¼öµµ ÀÖÀ½!)
+                // (ì‚¬ê±°ë¦¬ ë°–, ì–´ê·¸ë¡œ ë²”ìœ„ ì•ˆ -> ëŒ€ê¸°)
+                // (ì´ë•Œ autoWalkScript.StartMoving()ì„ í˜¸ì¶œí•˜ë©´ íƒ€ê²Ÿì„ ì«“ì•„ê°ˆ ìˆ˜ë„ ìˆìŒ!)
             }
 
             yield return new WaitForSeconds(attackInterval);
         }
 
-        // 3. Å¸°ÙÀÌ Á×°Å³ª "¾î±×·Î ¹üÀ§ ¹ÛÀ¸·Î" ¹ş¾î³ª¸é
+        // 3. íƒ€ê²Ÿì´ ì£½ê±°ë‚˜ "ì–´ê·¸ë¡œ ë²”ìœ„ ë°–ìœ¼ë¡œ" ë²—ì–´ë‚˜ë©´
         currentTargetObject = null;
         isEngaged = false;
-        if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic; // ¡Ú Kinematic ¿ø»óº¹±¸
+        if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic; // â˜… Kinematic ì›ìƒë³µêµ¬
         autoWalkScript.StartMoving();
 
         if (anim != null) anim.SetBool("isWalking", true);
@@ -351,11 +350,11 @@ public class UnitStats : MonoBehaviour
         {
             currentHealth = maxHealth;
         }
-        UpdateHealthBar(); // UI ¾÷µ¥ÀÌÆ®
+        UpdateHealthBar(); // UI ì—…ë°ì´íŠ¸
     }
 
-    // (TakeDamage, Die, FadeInGameClearPanel, UpdateHealthBar, CheckPlayerCollisionÀº ±âÁ¸°ú µ¿ÀÏ)
-    #region ±âÁ¸ ÇÔ¼öµé (¼öÁ¤ ¾øÀ½)
+    // (TakeDamage, Die, FadeInGameClearPanel, UpdateHealthBar, CheckPlayerCollisionì€ ê¸°ì¡´ê³¼ ë™ì¼)
+    #region ê¸°ì¡´ í•¨ìˆ˜ë“¤ (ìˆ˜ì • ì—†ìŒ)
     public void TakeDamage(int damage)
     {
         if (PlayerStats.Instance.IsDead == true) return;
@@ -382,42 +381,42 @@ public class UnitStats : MonoBehaviour
         if (IsTower == true)
         {
             if (IsGameCleared || IsBossSpawned) return;
-            if (gameObject.layer == 8) //Àû Å¸¿ö
+            if (gameObject.layer == 8) //ì  íƒ€ì›Œ
             {
-                Debug.Log("Àû Å¸¿ö ÆÄ±«µÊ! EnemySpawner¿¡°Ô º¸½º ¼ÒÈ¯ ¸í·É!");
+                Debug.Log("ì  íƒ€ì›Œ íŒŒê´´ë¨! EnemySpawnerì—ê²Œ ë³´ìŠ¤ ì†Œí™˜ ëª…ë ¹!");
 
-                // EnemySpawnerÀÇ ½Ì±ÛÅæ ÀÎ½ºÅÏ½º¸¦ Ã£¾Æ¼­ SpawnBoss() È£Ãâ
+                // EnemySpawnerì˜ ì‹±ê¸€í†¤ ì¸ìŠ¤í„´ìŠ¤ë¥¼ ì°¾ì•„ì„œ SpawnBoss() í˜¸ì¶œ
                 if (IsBossSpawned == false)
                 {
                     if (EnemySpawner.Instance != null)
                     {
-                        Debug.Log("Àû Å¸¿ö ÆÄ±« ¿¬Ãâ ½ÃÀÛ!");
+                        Debug.Log("ì  íƒ€ì›Œ íŒŒê´´ ì—°ì¶œ ì‹œì‘!");
 
-                        // A. Ã¼·Â¹Ù UI Áï½Ã ¼û±â±â
+                        // A. ì²´ë ¥ë°” UI ì¦‰ì‹œ ìˆ¨ê¸°ê¸°
                         if (healthSlider != null) healthSlider.gameObject.SetActive(false);
 
                         StartCoroutine(CrumbleRoutine());
 
                         if (BossWarningManager.Instance != null)
                         {
-                            // º¸½º ÀÌ¸§Àº ³ªÁß¿¡ µ¥ÀÌÅÍ¿¡¼­ °¡Á®¿À°Å³ª Á÷Á¢ ÀÔ·ÂÇÏ¼¼¿ä.
+                            // ë³´ìŠ¤ ì´ë¦„ì€ ë‚˜ì¤‘ì— ë°ì´í„°ì—ì„œ ê°€ì ¸ì˜¤ê±°ë‚˜ ì§ì ‘ ì…ë ¥í•˜ì„¸ìš”.
                             BossWarningManager.Instance.StartBossSequence();
                         }
                         else
                         {
-                            // ¸Å´ÏÀú°¡ ¾øÀ¸¸é ±×³É ¹Ù·Î º¸½º ½ºÆù (¾ÈÀüÀåÄ¡)
-                            Debug.LogError("BossWarningManager°¡ ¾ø½À´Ï´Ù! ¿¬Ãâ ½ºÅµÇÏ°í ¹Ù·Î ½ºÆùÇÕ´Ï´Ù.");
+                            // ë§¤ë‹ˆì €ê°€ ì—†ìœ¼ë©´ ê·¸ëƒ¥ ë°”ë¡œ ë³´ìŠ¤ ìŠ¤í° (ì•ˆì „ì¥ì¹˜)
+                            Debug.LogError("BossWarningManagerê°€ ì—†ìŠµë‹ˆë‹¤! ì—°ì¶œ ìŠ¤í‚µí•˜ê³  ë°”ë¡œ ìŠ¤í°í•©ë‹ˆë‹¤.");
                             if (EnemySpawner.Instance != null) EnemySpawner.Instance.SpawnBoss();
                         }
                         IsBossSpawned = true;
                     }
                     else
                     {
-                        Debug.LogError("EnemySpawner¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù! º¸½º ¼ÒÈ¯ ½ÇÆĞ!");
+                        Debug.LogError("EnemySpawnerë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤! ë³´ìŠ¤ ì†Œí™˜ ì‹¤íŒ¨!");
                     }
                 }
             }
-            else if (gameObject.layer == 6) //¾Æ±º Å¸¿ö
+            else if (gameObject.layer == 6) //ì•„êµ° íƒ€ì›Œ
             {
                 PlayerStats.Instance.Die();
             }
@@ -431,11 +430,18 @@ public class UnitStats : MonoBehaviour
                 if (gemPrefab != null && Random.value <= 0.05f)
                 {
                     Instantiate(gemPrefab, transform.position, Quaternion.identity);
-                    Debug.Log("ÁªÀÌ µå¶øµÇ¾ú½À´Ï´Ù!");
+                    Debug.Log("ì ¬ì´ ë“œëë˜ì—ˆìŠµë‹ˆë‹¤!");
                 }
             }
 
-            Destroy(gameObject);
+            if (transform.parent != null && transform.parent.name.StartsWith("FlyingEye"))
+            {
+                Destroy(transform.parent.gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
     
     }
@@ -445,7 +451,7 @@ public class UnitStats : MonoBehaviour
         //anim.SetTrigger("die");
 
         Vector3 startPos = transform.position;
-        // ¸ñÇ¥ À§Ä¡: ÇöÀç À§Ä¡¿¡¼­ ¾Æ·¡·Î sinkDistance¸¸Å­ ³»·Á°£ °÷
+        // ëª©í‘œ ìœ„ì¹˜: í˜„ì¬ ìœ„ì¹˜ì—ì„œ ì•„ë˜ë¡œ sinkDistanceë§Œí¼ ë‚´ë ¤ê°„ ê³³
         Vector3 endPos = startPos + Vector3.down * crumbleSinkDistance;
         float elapsed = 0f;
 
@@ -453,21 +459,21 @@ public class UnitStats : MonoBehaviour
         {
             float t = elapsed / crumbleDuration;
 
-            // 1. ¼­¼­È÷ ¾Æ·¡·Î ³»·Á°¡±â (Lerp)
+            // 1. ì„œì„œíˆ ì•„ë˜ë¡œ ë‚´ë ¤ê°€ê¸° (Lerp)
             Vector3 currentBasePos = Vector3.Lerp(startPos, endPos, t);
 
-            // 2. ¸¶±¸ Èçµé±â (Random ÁöÅÍ¸µ Ãß°¡)
-            // insideUnitCircleÀº ¹İÁö¸§ 1Â¥¸® ¿ø ¾ÈÀÇ ·£´ıÇÑ Á¡À» ¹İÈ¯ÇÕ´Ï´Ù.
+            // 2. ë§ˆêµ¬ í”ë“¤ê¸° (Random ì§€í„°ë§ ì¶”ê°€)
+            // insideUnitCircleì€ ë°˜ì§€ë¦„ 1ì§œë¦¬ ì› ì•ˆì˜ ëœë¤í•œ ì ì„ ë°˜í™˜í•©ë‹ˆë‹¤.
             Vector3 shakeOffset = (Vector3)(Random.insideUnitCircle * crumbleShakeIntensity);
 
-            // ÃÖÁ¾ À§Ä¡ Àû¿ë
+            // ìµœì¢… ìœ„ì¹˜ ì ìš©
             transform.position = currentBasePos + shakeOffset;
 
             elapsed += Time.deltaTime;
-            yield return null; // ´ÙÀ½ ÇÁ·¹ÀÓ±îÁö ´ë±â
+            yield return null; // ë‹¤ìŒ í”„ë ˆì„ê¹Œì§€ ëŒ€ê¸°
         }
 
-        // ¿¬Ãâ ³¡³­ ÈÄ À§Ä¡ È®½ÇÇÏ°Ô °íÁ¤
+        // ì—°ì¶œ ëë‚œ í›„ ìœ„ì¹˜ í™•ì‹¤í•˜ê²Œ ê³ ì •
         transform.position = endPos;
     }
 

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -52,6 +52,7 @@ public class StrongEnemyAI : MonoBehaviour
     private bool isEngaged = false;
     private bool isMoving = true;
     private bool isStunned = false;
+    private bool isInHitstop = false;
     private UnitStats currentTarget_Unit;
     private PlayerStats currentTarget_Player;
     private Coroutine attackPatternCoroutine;
@@ -72,10 +73,23 @@ public class StrongEnemyAI : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        gaugeManger = GameObject.Find("GaugeManager").GetComponent<GaugeManager>();
+        GameObject gmObj = GameObject.Find("GaugeManager");
+        if (gmObj != null) gaugeManger = gmObj.GetComponent<GaugeManager>();
 
         comboDigits = (GameObject)Resources.Load("ComboDigits");
         canvas = GameObject.Find("EmptyCanvas");
+    }
+
+    private void OnDestroy()
+    {
+        RestoreTimeScaleIfInHitstop();
+    }
+
+    private void RestoreTimeScaleIfInHitstop()
+    {
+        if (!isInHitstop) return;
+        isInHitstop = false;
+        Time.timeScale = (PauseManager.IsPaused || SkillTreeButtonEvent.IsSkillTreeOpen) ? 0f : 1.0f;
     }
 
     void Start()
@@ -91,6 +105,13 @@ public class StrongEnemyAI : MonoBehaviour
     void FixedUpdate()
     {
         if (isPhysicsControlledByPattern) return;
+
+        if (isStunned)
+        {
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
 
         if (isMoving && !isEngaged)
         {
@@ -109,7 +130,7 @@ public class StrongEnemyAI : MonoBehaviour
     // ★★★ 여기가 수정되었습니다! (Update) ★★★
     void Update()
     {
-        if (UnitStats.Instance.IsGameCleared == true)
+        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true)
         {
             Destroy(gameObject); //StartCoroutine(Die()); // ★ 사망 처리 시작
             return; // 게임 끝났으니 타겟 찾기 로직 무시
@@ -320,13 +341,15 @@ public class StrongEnemyAI : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        currentHealth -= (damage - defence);
+        int actualDamage = Mathf.Max(0, damage - defence);
+        currentHealth -= actualDamage;
         if (currentHealth < 0) currentHealth = 0;
         UpdateHealthBar();
         if (currentHealth <= 0 && IsDead == false)
         {
             IsDead = true;
 
+            RestoreTimeScaleIfInHitstop();
             StopAllCoroutines();
 
             StartCoroutine(Die());
@@ -384,19 +407,21 @@ public class StrongEnemyAI : MonoBehaviour
     }
     IEnumerator ParrySuccessEffect(float duration, float slowMoFactor)
     {
-        ParryEFXObject.SetActive(false);
+        if (ParryEFXObject != null) ParryEFXObject.SetActive(false);
 
         // 1. (선택) 여기에 "팅!" 하는 패링 성공 사운드 재생
-        AudioSource.PlayClipAtPoint(parrySound, transform.position, 3.0f);
+        if (parrySound != null)
+            AudioSource.PlayClipAtPoint(parrySound, transform.position, 3.0f);
 
         // 3. 시간 느리게 (0.1f = 10% 속도, 0.0f = 완전 멈춤)
+        isInHitstop = true;
         Time.timeScale = slowMoFactor;
 
         // 4. (중요!) Time.timeScale이 0이어도 기다릴 수 있는 Realtime으로 대기
         yield return new WaitForSecondsRealtime(duration); // 멈춤
 
         // 5. 시간 원래대로
-        Time.timeScale = 1.0f;
+        RestoreTimeScaleIfInHitstop();
 
         // 2. 패리 이펙트 켜기 (기존 로직)
         if (ParryEFXObject != null)
@@ -404,8 +429,11 @@ public class StrongEnemyAI : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
             ParryEFXObject.SetActive(true);
             yield return new WaitForSeconds(0.1f);
-            TakeDamage(100);
-            PlayerAttack.Instance.PerformAttack(100);
+            bool hitByPlayerAttack = PlayerAttack.Instance != null && PlayerAttack.Instance.PerformAttack(100, this);
+            if (!hitByPlayerAttack)
+            {
+                TakeDamage(100);
+            }
         }
     }
     public void TurnOffParryEffect()
@@ -425,6 +453,9 @@ public class StrongEnemyAI : MonoBehaviour
         // 1. (수정) 타겟이 "공격 사거리" 안에 있는 동안
         while (currentTarget_Unit != null && Vector2.Distance(transform.position, currentTarget_Unit.transform.position) <= attackRange)
         {
+            while (isStunned) yield return null;
+            if (currentTarget_Unit == null) break;
+
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
 
@@ -558,8 +589,14 @@ public class StrongEnemyAI : MonoBehaviour
         // 1. (수정) 타겟이 "공격 사거리" 안에 있는 동안
         while (currentTarget_Player != null && Vector2.Distance(transform.position, currentTarget_Player.transform.position) <= attackRange)
         {
+            while (isStunned) yield return null;
+            if (currentTarget_Player == null) break;
+
             // 2. (수정) 타겟이 "공격 사거리" 안에 있으므로, 바로 공격
             yield return new WaitForSeconds(1.0f);
+
+            Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : (currentTarget_Unit != null ? currentTarget_Unit.transform : null);
+            if (targetTR == null) break;
             
             switch (enemyType)
             {
@@ -572,7 +609,6 @@ public class StrongEnemyAI : MonoBehaviour
                     if (WerewolfPatterns.Instance != null)
                     {
                         // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(WerewolfPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
@@ -580,15 +616,12 @@ public class StrongEnemyAI : MonoBehaviour
                     if (GorgonPatterns.Instance != null)
                     {
                         // 보스의 Transform, Rigidbody, 그리고 타겟의 Transform을 넘겨줍니다.
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(GorgonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.KingSkeleton: // ★ 추가!
                     if (KingSkeletonPatterns.Instance != null)
                     {
-                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         // Bringer 패턴 시작! (this.transform과 playerTR을 전달)
                         yield return StartCoroutine(KingSkeletonPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
@@ -596,32 +629,24 @@ public class StrongEnemyAI : MonoBehaviour
                 case EnemyType.Bringer: // ★ 추가!
                     if (BringerPatterns.Instance != null)
                     {
-                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(BringerPatterns.Instance.Patterns(anim, this.transform, targetTR));
                     }
                     break;
                 case EnemyType.EvilWizard: // ★ 추가!
                     if (EvilWizardPatterns.Instance != null)
                     {
-                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(EvilWizardPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.Betrayer: // ★ 추가!
                     if (BetrayerPatterns.Instance != null)
                     {
-                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(BetrayerPatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;
                 case EnemyType.NightBorne: // ★ 추가!
                     if (NightBornePatterns.Instance != null)
                     {
-                        // PlayerTransform이 필요하므로 임시로 찾아서 전달 (없으면 null)
-                        Transform targetTR = currentTarget_Player != null ? currentTarget_Player.transform : currentTarget_Unit.transform;
                         yield return StartCoroutine(NightBornePatterns.Instance.Patterns(anim, this.transform, rb, targetTR));
                     }
                     break;

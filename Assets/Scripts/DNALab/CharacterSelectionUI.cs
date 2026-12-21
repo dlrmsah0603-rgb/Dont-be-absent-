@@ -96,7 +96,7 @@ public class CharacterSelectionUI : MonoBehaviour
         portraitImage.sprite = data.portrait;
         nameText.text = data.displayName;
 
-        gemCostText.text = "ºñ¿ë: " + upgradeCost;
+        gemCostText.text = "ë¹„ìš©: " + upgradeCost;
         healthText.text = health.ToString();
         powerText.text = power.ToString();
         attackSpeedText.text = attackSpeed.ToString("0.00");
@@ -112,14 +112,25 @@ public class CharacterSelectionUI : MonoBehaviour
         // GEM CHECK
         // -------------------------------
         int level = levels[currentIndex];
-        if (gems < upgradeCost || level >= 5)
+        if (level >= 5)
         {
             if (warningText == null) return;
             if (warningCoroutine != null)
             {
                 StopCoroutine(warningCoroutine);
             }
-            warningCoroutine = StartCoroutine(ShowWarningText("ÁªÀÌ ºÎÁ·ÇÕ´Ï´Ù."));
+            warningCoroutine = StartCoroutine(ShowWarningText("ìµœëŒ€ ë ˆë²¨ìž…ë‹ˆë‹¤."));
+            Debug.Log("Character is already at max level!");
+            return; // stop upgrade
+        }
+        if (gems < upgradeCost)
+        {
+            if (warningText == null) return;
+            if (warningCoroutine != null)
+            {
+                StopCoroutine(warningCoroutine);
+            }
+            warningCoroutine = StartCoroutine(ShowWarningText("ì ¬ì´ ë¶€ì¡±í•©ë‹ˆë‹¤."));
             Debug.Log("Not enough gems to upgrade!");
             return; // stop upgrade
         }
@@ -143,7 +154,7 @@ public class CharacterSelectionUI : MonoBehaviour
         if (gemText != null)
             gemText.text = "Gems: " + gems;
         if (gemCostText != null)
-            gemCostText.text = "ºñ¿ë: " + upgradeCost;
+            gemCostText.text = "ë¹„ìš©: " + upgradeCost;
     }
 
     IEnumerator ShowWarningText(string message)

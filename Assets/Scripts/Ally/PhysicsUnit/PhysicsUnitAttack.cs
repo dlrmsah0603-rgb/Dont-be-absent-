@@ -1,52 +1,63 @@
 using System.Collections;
 using UnityEngine;
 
-// ¡Ú 1. (ÇÙ½É!) MonoBehaviour°¡ ¾Æ´Ï¶ó "UnitStats"¸¦ »ó¼Ó¹Ş½À´Ï´Ù!
+// â˜… 1. (í•µì‹¬!) MonoBehaviourê°€ ì•„ë‹ˆë¼ "UnitStats"ë¥¼ ìƒì†ë°›ìŠµë‹ˆë‹¤!
 public class PhysicsUnitAttack : UnitStats
 {
-    [Header("»ç°ú ÆøÅº ¼³Á¤")]
-    public GameObject applePrefab; // (ÀÎ½ºÆåÅÍ¿¡¼­ 1´Ü°èÀÇ »ç°ú ÇÁ¸®ÆÕ ¿¬°á)
-    public float spawnHeightOffset = 5.0f; // Å¸°Ù ¸Ó¸® À§ 5À¯´Ö ³ôÀÌ¿¡¼­ ¼ÒÈ¯
+    [Header("ì‚¬ê³¼ í­íƒ„ ì„¤ì •")]
+    public GameObject applePrefab; // (ì¸ìŠ¤í™í„°ì—ì„œ 1ë‹¨ê³„ì˜ ì‚¬ê³¼ í”„ë¦¬íŒ¹ ì—°ê²°)
+    public float spawnHeightOffset = 5.0f; // íƒ€ê²Ÿ ë¨¸ë¦¬ ìœ„ 5ìœ ë‹› ë†’ì´ì—ì„œ ì†Œí™˜
 
-    // ¡Ú 2. (ÇÙ½É!) ºÎ¸ğ(UnitStats)ÀÇ AttackRoutineÀ» "override"(µ¤¾î¾²±â)ÇÕ´Ï´Ù!
+    // â˜… 2. (í•µì‹¬!) ë¶€ëª¨(UnitStats)ì˜ AttackRoutineì„ "override"(ë®ì–´ì“°ê¸°)í•©ë‹ˆë‹¤!
     override protected IEnumerator AttackRoutine()
     {
-        // (UnitStatsÀÇ AttackRoutineÀº ¹«½ÃµÇ°í, ÀÌ ÄÚµå°¡ ´ë½Å ½ÇÇàµË´Ï´Ù)
+        // (UnitStatsì˜ AttackRoutineì€ ë¬´ì‹œë˜ê³ , ì´ ì½”ë“œê°€ ëŒ€ì‹  ì‹¤í–‰ë©ë‹ˆë‹¤)
 
         while (currentTargetObject != null)
         {
-            // 1. »ç°Å¸®(attackRange) ¾È¿¡ ÀÖ´ÂÁö °Ë»ç
+            // 1. ì‚¬ê±°ë¦¬(attackRange) ì•ˆì— ìˆëŠ”ì§€ ê²€ì‚¬
             float distance = Mathf.Abs(transform.position.x - currentTargetObject.transform.position.x);
             if (distance > attackRange)
             {
-                //Debug.Log(currentTargetObject.name + "°¡ »ç°Å¸® ¹ÛÀ¸·Î ¹ş¾î³²! ±³Àü ÁßÁö!");
-                break; // while ·çÇÁ Å»Ãâ
+                //Debug.Log(currentTargetObject.name + "ê°€ ì‚¬ê±°ë¦¬ ë°–ìœ¼ë¡œ ë²—ì–´ë‚¨! êµì „ ì¤‘ì§€!");
+                break; // while ë£¨í”„ íƒˆì¶œ
             }
 
-            // 2. »ç°Å¸® ¾ÈÀÌ¸é "»ç°ú ¼ÒÈ¯" °ø°İ!
+            // 2. ì‚¬ê±°ë¦¬ ì•ˆì´ë©´ "ì‚¬ê³¼ ì†Œí™˜" ê³µê²©!
             if (distance <= attackRange)
             {
-                //Debug.Log(gameObject.name + "°¡ " + currentTargetObject.name + "¿¡°Ô »ç°ú¸¦ ¶³¾î¶ß¸³´Ï´Ù!");
+                if (anim != null)
+                {
+                    anim.SetBool("isWalking", false);
+                    anim.SetTrigger("doAttack");
+                }
+                //Debug.Log(gameObject.name + "ê°€ " + currentTargetObject.name + "ì—ê²Œ ì‚¬ê³¼ë¥¼ ë–¨ì–´ëœ¨ë¦½ë‹ˆë‹¤!");
 
-                // 3. Å¸°ÙÀÇ ¸Ó¸® À§ À§Ä¡ °è»ê
+                // 3. íƒ€ê²Ÿì˜ ë¨¸ë¦¬ ìœ„ ìœ„ì¹˜ ê³„ì‚°
                 Vector3 spawnPos = currentTargetObject.transform.position;
                 spawnPos.y += spawnHeightOffset;
 
-                // 4. »ç°ú ÇÁ¸®ÆÕ »ı¼º
+                // 4. ì‚¬ê³¼ í”„ë¦¬íŒ¹ ìƒì„±
                 if (applePrefab != null)
                 {
-                    Instantiate(applePrefab, spawnPos, Quaternion.identity);
+                    GameObject appleGO = Instantiate(applePrefab, spawnPos, Quaternion.identity);
+                    Apple appleScript = appleGO.GetComponent<Apple>();
+                    if (appleScript != null)
+                    {
+                        appleScript.explosionDamage = this.attackDamage;
+                    }
                 }
             }
 
-            // 5. °ø°İ °£°İ(attackInterval)¸¸Å­ ´ë±â
+            // 5. ê³µê²© ê°„ê²©(attackInterval)ë§Œí¼ ëŒ€ê¸°
             yield return new WaitForSeconds(attackInterval);
         }
 
-        // 6. (±³Àü Á¾·á ·ÎÁ÷ - ºÎ¸ğ¿Í µ¿ÀÏ)
+        // 6. (êµì „ ì¢…ë£Œ ë¡œì§ - ë¶€ëª¨ì™€ ë™ì¼)
         currentTargetObject = null;
         isEngaged = false;
         if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
         autoWalkScript.StartMoving();
+        if (anim != null) anim.SetBool("isWalking", true);
     }
 }

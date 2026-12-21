@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement; // '씬' 관리를 위해 필요
 
 public class PauseManager : MonoBehaviour
 {
+    public static bool IsPaused { get; private set; } = false;
+
     // 1. 인스펙터 창에서 비활성화된 PauseMenuPanel을 연결할 변수
     public GameObject pauseMenuPanel;
 
@@ -18,12 +20,19 @@ public class PauseManager : MonoBehaviour
         }
         Time.timeScale = 1f; // 시간 정상 속도
         isPaused = false;
+        IsPaused = false;
+    }
+
+    void OnDestroy()
+    {
+        if (isPaused)
+            IsPaused = false;
     }
 
     // 4. 매 프레임 ESC 키 입력을 감지
     void Update()
     {
-        if (UnitStats.Instance.IsGameCleared == true) return;
+        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared == true) return;
         if (isPaused) Time.timeScale = 0f;
 
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -47,14 +56,16 @@ public class PauseManager : MonoBehaviour
         pauseMenuPanel.SetActive(true); // 일시정지 메뉴 UI 활성화
         Time.timeScale = 0f;           // 게임 내의 시간을 0배속 (멈춤)
         isPaused = true;
+        IsPaused = true;
     }
 
     // 6. 게임 재개 로직 (public으로 선언해야 버튼에서 사용 가능)
     public void ResumeGame()
     {
         pauseMenuPanel.SetActive(false); // 일시정지 메뉴 UI 비활성화
-        Time.timeScale = 1f;             // 게임 내의 시간을 1배속 (정상)
         isPaused = false;
+        IsPaused = false;
+        Time.timeScale = SkillTreeButtonEvent.IsSkillTreeOpen ? 0f : 1f;
     }
 
     // --- (기존 버튼 기능들) ---

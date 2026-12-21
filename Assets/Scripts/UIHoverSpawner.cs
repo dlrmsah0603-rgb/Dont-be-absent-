@@ -5,10 +5,11 @@ using UnityEngine.EventSystems;
 
 public class UIHoverSpawner : MonoBehaviour
 {
-    public Canvas canvas;             // ¿”Ω√ UI∏¶ ∫Ÿ¿œ ƒµπˆΩ∫
-    public GameObject tempUIPrefab;   // ª˝º∫«“ UI Prefab
+    public Canvas canvas;             // ÏûÑÏãú UIÎ•º Î∂ôÏùº Ï∫îÎ≤ÑÏä§
+    public GameObject tempUIPrefab;   // ÏÉùÏÑ±Ìï† UI Prefab
 
     private GameObject currentTempUI;
+    private GameObject lastHoveredNode;
 
     // HARD CODE
     private TMP_Text text;
@@ -21,6 +22,9 @@ public class UIHoverSpawner : MonoBehaviour
 
     public GameObject GetUIObjectUnderMouse()
     {
+        if (EventSystem.current == null)
+            return null;
+
         PointerEventData pointerData = new PointerEventData(EventSystem.current);
         pointerData.position = Input.mousePosition;
 
@@ -28,14 +32,17 @@ public class UIHoverSpawner : MonoBehaviour
         EventSystem.current.RaycastAll(pointerData, results);
 
         if (results.Count > 1)
-            return results[1].gameObject;  // ∞°¿Â ¿ßø° ¿÷¥¬ UI
+            return results[1].gameObject;  // Í∞ÄÏû• ÏúÑÏóê ÏûàÎäî UI
 
         return null;
     }
 
     void Update()
     {
-        // ∏∂øÏΩ∫ ¿ßƒ° ∞°¡Æø¿±‚
+        if (EventSystem.current == null)
+            return;
+
+        // ÎßàÏö∞Ïä§ ÏúÑÏπò Í∞ÄÏ†∏Ïò§Í∏∞
         Vector2 mousePos = Input.mousePosition;
         
         if (IsPointerOverUI())
@@ -46,40 +53,48 @@ public class UIHoverSpawner : MonoBehaviour
             {
                 if (currentTempUI == null)
                 {
-                    // ¿”Ω√ UI ª˝º∫
+                    // ÏûÑÏãú UI ÏÉùÏÑ±
                     currentTempUI = Instantiate(tempUIPrefab, canvas.transform);
-                    if(text == null)
-                        text = currentTempUI.transform.Find("Text").GetComponent<TMP_Text>();
-
-                    cachedSkillStats = obj.transform.Find("Button").GetComponent<AutoSelector>().skillStat;
-                    if (cachedSkillStats.type == SkillNodeType.DefenseUp)
-                    {
-                        text.text = $"{cachedSkillStats.name}\nDEF °„ +{cachedSkillStats.def}%\nMoney {cachedSkillStats.money}$";
-                    }
-                    else if (cachedSkillStats.type == SkillNodeType.PowerUp)
-                    {
-                        text.text = $"{cachedSkillStats.name}\nATK °„ +{cachedSkillStats.atk}%\nMoney {cachedSkillStats.money}$";
-                    }
-                    else if (cachedSkillStats.type == SkillNodeType.CoolDown)
-                    {
-                        text.text = $"{cachedSkillStats.name}\nCTM °Â -{cachedSkillStats.cd}s\nMoney {cachedSkillStats.money}$";
-                    }
-                    else if (cachedSkillStats.type == SkillNodeType.Skill)
-                    {
-                        text.text = $"{cachedSkillStats.name}\n{cachedSkillStats.description}\nMoney {cachedSkillStats.money}$\nCost {cachedSkillStats.cost}";
-                    }
-
-                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 110.0F);
+                    text = currentTempUI.transform.Find("Text").GetComponent<TMP_Text>();
                 }
-                else
+
+                if (lastHoveredNode != obj)
                 {
-                    // ∏∂øÏΩ∫ µ˚∂Û øÚ¡˜¿Ã∞‘
-                    currentTempUI.transform.position = mousePos + new Vector2(0.0F, 110.0F);
+                    lastHoveredNode = obj;
+                    cachedSkillStats = obj.transform.Find("Button").GetComponent<AutoSelector>().skillStat;
+                    if (cachedSkillStats != null && text != null)
+                    {
+                        if (cachedSkillStats.type == SkillNodeType.DefenseUp)
+                        {
+                            text.text = $"{cachedSkillStats.name}\nDEF ‚ñ≤ +{cachedSkillStats.def}%\nMoney {cachedSkillStats.money}$";
+                        }
+                        else if (cachedSkillStats.type == SkillNodeType.PowerUp)
+                        {
+                            text.text = $"{cachedSkillStats.name}\nATK ‚ñ≤ +{cachedSkillStats.atk}%\nMoney {cachedSkillStats.money}$";
+                        }
+                        else if (cachedSkillStats.type == SkillNodeType.CoolDown)
+                        {
+                            text.text = $"{cachedSkillStats.name}\nCTM ‚ñº -{cachedSkillStats.cd}s\nMoney {cachedSkillStats.money}$";
+                        }
+                        else if (cachedSkillStats.type == SkillNodeType.Skill)
+                        {
+                            text.text = $"{cachedSkillStats.name}\n{cachedSkillStats.description}\nMoney {cachedSkillStats.money}$\nCost {cachedSkillStats.cost}";
+                        }
+                    }
                 }
+
+                // ÎßàÏö∞Ïä§ Îî∞Îùº ÏõÄÏßÅÏù¥Í≤å
+                currentTempUI.transform.position = mousePos + new Vector2(0.0F, 110.0F);
             }
             else
             {
-                Destroy(currentTempUI);
+                if (currentTempUI != null)
+                {
+                    Destroy(currentTempUI);
+                    currentTempUI = null;
+                    text = null;
+                }
+                lastHoveredNode = null;
             }
         }
         else
@@ -87,7 +102,10 @@ public class UIHoverSpawner : MonoBehaviour
             if (currentTempUI != null)
             {
                 Destroy(currentTempUI);
+                currentTempUI = null;
+                text = null;
             }
+            lastHoveredNode = null;
         }
     }
 

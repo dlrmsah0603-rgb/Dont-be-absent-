@@ -5,14 +5,14 @@ using UnityEngine.SceneManagement;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public static EnemySpawner Instance; // (½Ì±ÛÅæ Ãß°¡: Å¸¿ö¿¡¼­ Á¢±ÙÇÏ±â À§ÇØ)
+    public static EnemySpawner Instance; // (ì‹±ê¸€í†¤ ì¶”ê°€: íƒ€ì›Œì—ì„œ ì ‘ê·¼í•˜ê¸° ìœ„í•´)
 
     [System.Serializable]
     public class EnemyEntry
     {
         public string enemyName;
         public GameObject enemyPrefab;
-        [Range(0f, 100f)] public float spawnWeight; // °¡ÁßÄ¡ (È®·ü)
+        [Range(0f, 100f)] public float spawnWeight; // ê°€ì¤‘ì¹˜ (í™•ë¥ )
     }
 
     [System.Serializable]
@@ -21,13 +21,13 @@ public class EnemySpawner : MonoBehaviour
         public string stageName;
         public Sprite BGImage;
         public float spawnInterval;
-        public List<EnemyEntry> enemies; // ÀÏ¹İ Àû ¸ñ·Ï (°¡ÁßÄ¡ Àû¿ë)
+        public List<EnemyEntry> enemies; // ì¼ë°˜ ì  ëª©ë¡ (ê°€ì¤‘ì¹˜ ì ìš©)
 
-        // ¡Ú 1. °­È­ ÀûÀ» "¸®½ºÆ®"·Î º¯°æ (2Á¾·ù ÀÌ»ó ³ÖÀ» ¼ö ÀÖ°Ô)
+        // â˜… 1. ê°•í™” ì ì„ "ë¦¬ìŠ¤íŠ¸"ë¡œ ë³€ê²½ (2ì¢…ë¥˜ ì´ìƒ ë„£ì„ ìˆ˜ ìˆê²Œ)
         public List<GameObject> strongEnemyPrefabs;
-        public float strongEnemySpawnInterval; // °­È­ Àû µîÀå ÁÖ±â (ÃÊ)
+        public float strongEnemySpawnInterval; // ê°•í™” ì  ë“±ì¥ ì£¼ê¸° (ì´ˆ)
 
-        // ¡Ú 2. º¸½º ÇÁ¸®ÆÕ Ãß°¡
+        // â˜… 2. ë³´ìŠ¤ í”„ë¦¬íŒ¹ ì¶”ê°€
         public GameObject bossPrefab;
     }
 
@@ -35,7 +35,7 @@ public class EnemySpawner : MonoBehaviour
     public Transform spawnPoint;
     public Transform bossSpawnPoint;
 
-    // (ÇöÀç ½ºÅ×ÀÌÁö Á¤º¸)
+    // (í˜„ì¬ ìŠ¤í…Œì´ì§€ ì •ë³´)
     private List<EnemyEntry> currentEnemies;
     private List<GameObject> currentStrongEnemies;
     private GameObject currentBoss;
@@ -45,6 +45,7 @@ public class EnemySpawner : MonoBehaviour
 
     public bool changeStage = false;
     public int stageNum = 0;
+    private bool isBossSpawned = false;
 
     void Awake()
     {
@@ -70,19 +71,19 @@ public class EnemySpawner : MonoBehaviour
             BG.sprite = data.BGImage;
 
             currentEnemies = data.enemies;
-            currentStrongEnemies = data.strongEnemyPrefabs; // °­È­ Àû ¸®½ºÆ® ÀúÀå
-            currentBoss = data.bossPrefab; // º¸½º ÀúÀå
+            currentStrongEnemies = data.strongEnemyPrefabs; // ê°•í™” ì  ë¦¬ìŠ¤íŠ¸ ì €ì¥
+            currentBoss = data.bossPrefab; // ë³´ìŠ¤ ì €ì¥
 
-            // ÀÏ¹İ Àû ½ºÆù ½ÃÀÛ
+            // ì¼ë°˜ ì  ìŠ¤í° ì‹œì‘
             InvokeRepeating("SpawnRandomEnemy", 1f, data.spawnInterval);
 
-            // ¡Ú 3. °­È­ Àû ½ºÆù ½ÃÀÛ (RepeatingÀ¸·Î ÁÖ±âÀû ¼ÒÈ¯)
-            // (Ã¹ ¼ÒÈ¯Àº strongEnemySpawnTime ÈÄ, ±× µÚ·Îµµ °°Àº °£°İÀ¸·Î °è¼Ó ³ª¿È)
+            // â˜… 3. ê°•í™” ì  ìŠ¤í° ì‹œì‘ (Repeatingìœ¼ë¡œ ì£¼ê¸°ì  ì†Œí™˜)
+            // (ì²« ì†Œí™˜ì€ strongEnemySpawnTime í›„, ê·¸ ë’¤ë¡œë„ ê°™ì€ ê°„ê²©ìœ¼ë¡œ ê³„ì† ë‚˜ì˜´)
             InvokeRepeating("SpawnRandomStrongEnemy", 30.0f, data.strongEnemySpawnInterval);
         }
     }
 
-    // ÀÏ¹İ Àû (°¡ÁßÄ¡ ·£´ı)
+    // ì¼ë°˜ ì  (ê°€ì¤‘ì¹˜ ëœë¤)
     void SpawnRandomEnemy()
     {
         if (currentEnemies == null || currentEnemies.Count == 0) return;
@@ -104,12 +105,12 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    // ¡Ú 4. °­È­ Àû (¿ÏÀü ·£´ı)
+    // â˜… 4. ê°•í™” ì  (ì™„ì „ ëœë¤)
     void SpawnRandomStrongEnemy()
     {
         if (currentStrongEnemies == null || currentStrongEnemies.Count == 0) return;
 
-        // ¸®½ºÆ®¿¡¼­ ·£´ıÇÏ°Ô ÇÏ³ª »Ì±â
+        // ë¦¬ìŠ¤íŠ¸ì—ì„œ ëœë¤í•˜ê²Œ í•˜ë‚˜ ë½‘ê¸°
         int randomIndex = Random.Range(0, currentStrongEnemies.Count);
         GameObject selectedPrefab = currentStrongEnemies[randomIndex];
 
@@ -119,12 +120,27 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    // ¡Ú 5. º¸½º ¼ÒÈ¯ ÇÔ¼ö (¿ÜºÎ¿¡¼­ È£Ãâ)
+    public void AdjustSpawnIntervals(float normalDelta, float strongDelta)
+    {
+        if (data == null || isBossSpawned) return;
+
+        data.spawnInterval = Mathf.Max(1.0f, data.spawnInterval + normalDelta);
+        data.strongEnemySpawnInterval = Mathf.Max(5.0f, data.strongEnemySpawnInterval + strongDelta);
+
+        CancelInvoke("SpawnRandomEnemy");
+        InvokeRepeating("SpawnRandomEnemy", data.spawnInterval, data.spawnInterval);
+
+        CancelInvoke("SpawnRandomStrongEnemy");
+        InvokeRepeating("SpawnRandomStrongEnemy", data.strongEnemySpawnInterval, data.strongEnemySpawnInterval);
+    }
+
+    // â˜… 5. ë³´ìŠ¤ ì†Œí™˜ í•¨ìˆ˜ (ì™¸ë¶€ì—ì„œ í˜¸ì¶œ)
     public void SpawnBoss()
     {
-        Debug.Log("º¸½º µîÀå!");
+        Debug.Log("ë³´ìŠ¤ ë“±ì¥!");
+        isBossSpawned = true;
 
-        // (¼±ÅÃ) º¸½º ³ª¿Ã ¶© Àâ¸÷ ½ºÆù ¸ØÃß±â?
+        // (ì„ íƒ) ë³´ìŠ¤ ë‚˜ì˜¬ ë• ì¡ëª¹ ìŠ¤í° ë©ˆì¶”ê¸°?
         CancelInvoke("SpawnRandomEnemy"); 
         CancelInvoke("SpawnRandomStrongEnemy");
 
@@ -134,8 +150,8 @@ public class EnemySpawner : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("º¸½º ÇÁ¸®ÆÕÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò½À´Ï´Ù!");
-            // º¸½º°¡ ¾øÀ¸¸é ±×³É °ÔÀÓ Å¬¸®¾î Ã³¸®?
+            Debug.LogWarning("ë³´ìŠ¤ í”„ë¦¬íŒ¹ì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤!");
+            // ë³´ìŠ¤ê°€ ì—†ìœ¼ë©´ ê·¸ëƒ¥ ê²Œì„ í´ë¦¬ì–´ ì²˜ë¦¬?
             //if (UnitStats.Instance != null) UnitStats.Instance.ForceGameClear();
         }
     }

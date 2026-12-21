@@ -49,6 +49,11 @@ public class ProgramStarter : MonoBehaviour
                 ResetSaveData();
             DontDestroyOnLoad(this);
         }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
     
     public void ResetSaveData()

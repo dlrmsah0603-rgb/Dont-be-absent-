@@ -316,7 +316,7 @@ MonoBehaviour:
   nextSceneName: MainMenuScene
   endYPosition: 3300
   creditContent: {fileID: 1671144445}
-  creditText: {fileID: 0}
+  creditText: {fileID: 1200697537}
 --- !u!82 &554675189
 AudioSource:
   m_ObjectHideFlags: 0

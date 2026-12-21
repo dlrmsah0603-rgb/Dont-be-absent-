@@ -13,6 +13,7 @@ public class AmmoCycle : MonoBehaviour
     private void Start()
     {
         blood = (GameObject)Resources.Load("bloodo");
+        Destroy(gameObject, 5.0f);
     }
 
     void Update()

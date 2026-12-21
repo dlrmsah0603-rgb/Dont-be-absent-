@@ -3,19 +3,26 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    // µû¶ó°¥ ´ë»óÀ» ´ãÀ» º¯¼öÀÔ´Ï´Ù. Inspector Ã¢¿¡¼­ ¼³Á¤ÇÕ´Ï´Ù.
+    // ë”°ë¼ê°ˆ ëŒ€ìƒì„ ë‹´ì„ ë³€ìˆ˜ì…ë‹ˆë‹¤. Inspector ì°½ì—ì„œ ì„¤ì •í•©ë‹ˆë‹¤.
     public Transform target;
 
-    // Ä«¸Ş¶ó°¡ ¾ó¸¶³ª ºÎµå·´°Ô µû¶ó°¥Áö Á¤ÇÏ´Â °ªÀÔ´Ï´Ù. ¼ıÀÚ°¡ Å¬¼ö·Ï »¡¸® µû¶ó°©´Ï´Ù.
+    // ì¹´ë©”ë¼ê°€ ì–¼ë§ˆë‚˜ ë¶€ë“œëŸ½ê²Œ ë”°ë¼ê°ˆì§€ ì •í•˜ëŠ” ê°’ì…ë‹ˆë‹¤. ìˆ«ìê°€ í´ìˆ˜ë¡ ë¹¨ë¦¬ ë”°ë¼ê°‘ë‹ˆë‹¤.
     public float smoothSpeed = 10.0f;
 
     public float cameraMax = 23.0f;
 
-    // ¸ğµç Update ÇÔ¼ö°¡ ½ÇÇàµÈ ÈÄ ¸¶Áö¸·¿¡ È£ÃâµÇ´Â ÇÔ¼öÀÔ´Ï´Ù.
-    // Ä³¸¯ÅÍÀÇ ¿òÁ÷ÀÓÀÌ ¸ğµÎ ³¡³­ ÈÄ¿¡ Ä«¸Ş¶ó¸¦ ÀÌµ¿½ÃÄÑ ¶³¸²À» ¹æÁöÇÕ´Ï´Ù.
+    private Vector3 basePosition;
+
+    void Start()
+    {
+        basePosition = transform.position;
+    }
+
+    // ëª¨ë“  Update í•¨ìˆ˜ê°€ ì‹¤í–‰ëœ í›„ ë§ˆì§€ë§‰ì— í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜ì…ë‹ˆë‹¤.
+    // ìºë¦­í„°ì˜ ì›€ì§ì„ì´ ëª¨ë‘ ëë‚œ í›„ì— ì¹´ë©”ë¼ë¥¼ ì´ë™ì‹œì¼œ ë–¨ë¦¼ì„ ë°©ì§€í•©ë‹ˆë‹¤.
     void LateUpdate()
     {
-        // targetÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò´Ù¸é ÇÔ¼ö¸¦ Á¾·áÇÕ´Ï´Ù.
+        // targetì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ë‹¤ë©´ í•¨ìˆ˜ë¥¼ ì¢…ë£Œí•©ë‹ˆë‹¤.
         if (target == null)
         {
             return;
@@ -23,14 +30,16 @@ public class CameraFollow : MonoBehaviour
 
         if (UnitStats.Instance != null && UnitStats.Instance.IsBossSpawned) cameraMax = 43.0f;
 
-        // Ä«¸Ş¶ó°¡ µû¶ó°¡¾ß ÇÒ ¸ñÇ¥ À§Ä¡¸¦ °è»êÇÕ´Ï´Ù.
-        // XÃàÀº Ä³¸¯ÅÍÀÇ À§Ä¡¸¦ µû¶ó°¡°í, YÃà°ú ZÃàÀº ÇöÀç Ä«¸Ş¶óÀÇ À§Ä¡¸¦ ±×´ë·Î À¯ÁöÇÕ´Ï´Ù.
+        // ì¹´ë©”ë¼ê°€ ë”°ë¼ê°€ì•¼ í•  ëª©í‘œ ìœ„ì¹˜ë¥¼ ê³„ì‚°í•©ë‹ˆë‹¤.
+        // Xì¶•ì€ ìºë¦­í„°ì˜ ìœ„ì¹˜ë¥¼ ë”°ë¼ê°€ê³ , Yì¶•ê³¼ Zì¶•ì€ í˜„ì¬ ì¹´ë©”ë¼ì˜ ìœ„ì¹˜ë¥¼ ê·¸ëŒ€ë¡œ ìœ ì§€í•©ë‹ˆë‹¤.
         Vector3 targetPosition = new Vector3(target.position.x, 0.0f, -10.0f);
         if (0f > target.position.x) targetPosition = new Vector3(0f, 0f, -10.0f);
         if (target.position.x > cameraMax) targetPosition = new Vector3(cameraMax , 0.0f, -10.0f);
 
-        // Vector3.Lerp¸¦ »ç¿ëÇØ ÇöÀç Ä«¸Ş¶ó À§Ä¡¿¡¼­ ¸ñÇ¥ À§Ä¡·Î ºÎµå·´°Ô ÀÌµ¿½ÃÅµ´Ï´Ù.
-        // Time.deltaTimeÀ» °öÇØ ÄÄÇ»ÅÍ ¼º´É°ú »ó°ü¾øÀÌ ÀÏÁ¤ÇÑ ¼Óµµ·Î ¿òÁ÷ÀÌ°Ô ÇÕ´Ï´Ù.
-        transform.position = Vector3.Lerp(transform.position, targetPosition, smoothSpeed * Time.deltaTime);
+        // Vector3.Lerpë¥¼ ì‚¬ìš©í•´ í˜„ì¬ ì¹´ë©”ë¼ ìœ„ì¹˜ì—ì„œ ëª©í‘œ ìœ„ì¹˜ë¡œ ë¶€ë“œëŸ½ê²Œ ì´ë™ì‹œí‚µë‹ˆë‹¤.
+        // Time.deltaTimeì„ ê³±í•´ ì»´í“¨í„° ì„±ëŠ¥ê³¼ ìƒê´€ì—†ì´ ì¼ì •í•œ ì†ë„ë¡œ ì›€ì§ì´ê²Œ í•©ë‹ˆë‹¤.
+        basePosition = Vector3.Lerp(basePosition, targetPosition, smoothSpeed * Time.deltaTime);
+        Vector3 shake = CameraShake.Instance != null ? CameraShake.Instance.ShakeOffset : Vector3.zero;
+        transform.position = basePosition + shake;
     }
 }

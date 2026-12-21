@@ -7,8 +7,14 @@ public class PlayerParry : MonoBehaviour
     public PlayerMovement playerMovement;
     public GameObject shieldObject;
     private bool canParry = true;
+    private Rigidbody2D rb;
 
     private float parryCooltime = 0.5F;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
     void Start()
     {
@@ -20,7 +26,7 @@ public class PlayerParry : MonoBehaviour
 
     void Update()
     {
-        // ¡Ú 1. (»õ·Î Ãß°¡!) Á×¾úÀ¸¸é ¾Æ¹«°Íµµ(ÆĞ¸µ) ¸øÇÏ°Ô Áï½Ã ¸®ÅÏ!
+        // â˜… 1. (ìƒˆë¡œ ì¶”ê°€!) ì£½ì—ˆìœ¼ë©´ ì•„ë¬´ê²ƒë„(íŒ¨ë§) ëª»í•˜ê²Œ ì¦‰ì‹œ ë¦¬í„´!
         if (PlayerStats.Instance != null && PlayerStats.Instance.IsDead)
         {
             return;
@@ -36,29 +42,32 @@ public class PlayerParry : MonoBehaviour
     {
         canParry = false;
         playerMovement.enabled = false;
-        //(Âü°í: playerMovement.enabled = false; º¸´Ù 
-        // playerMovement.canMove = false;·Î Á¦¾îÇÏ´Â °ÍÀÌ ´õ ¾ÈÀüÇÕ´Ï´Ù)
+        if (rb != null)
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        //(ì°¸ê³ : playerMovement.enabled = false; ë³´ë‹¤ 
+        // playerMovement.canMove = false;ë¡œ ì œì–´í•˜ëŠ” ê²ƒì´ ë” ì•ˆì „í•©ë‹ˆë‹¤)
 
         //yield return new WaitForSeconds(0.05f);
 
         IsInParryWindow = true;
         if (shieldObject != null) shieldObject.SetActive(true);
-        Debug.Log("ÆĞ¸µ È°¼ºÈ­!");
+        Debug.Log("íŒ¨ë§ í™œì„±í™”!");
 
         yield return new WaitForSeconds(0.25f);
 
         IsInParryWindow = false;
         if (shieldObject != null) shieldObject.SetActive(false);
-        Debug.Log("ÆĞ¸µ ºñÈ°¼ºÈ­!");
+        Debug.Log("íŒ¨ë§ ë¹„í™œì„±í™”!");
 
-        yield return new WaitForSeconds(Mathf.Max(parryCooltime - GameManager.Instance.playerSkillStat.cd, 0.02F));
+        float cd = GameManager.Instance != null ? GameManager.Instance.playerSkillStat.cd : 0f;
+        yield return new WaitForSeconds(Mathf.Max(parryCooltime - cd, 0.02F));
 
         canParry = true;
         playerMovement.enabled = true;
     }
 
-    // ¡Ú¡Ú¡Ú ÀÌ ÇÔ¼ö¸¦ ¸Ç ¾Æ·¡¿¡ Ãß°¡ÇÏ¼¼¿ä! ¡Ú¡Ú¡Ú
-    // PlayerAttack ½ºÅ©¸³Æ®°¡ ÀÌ ÇÔ¼ö¸¦ È£ÃâÇØ¼­ ÆĞ¸µÀ» ²ô°í ÄÓ °Ì´Ï´Ù.
+    // â˜…â˜…â˜… ì´ í•¨ìˆ˜ë¥¼ ë§¨ ì•„ë˜ì— ì¶”ê°€í•˜ì„¸ìš”! â˜…â˜…â˜…
+    // PlayerAttack ìŠ¤í¬ë¦½íŠ¸ê°€ ì´ í•¨ìˆ˜ë¥¼ í˜¸ì¶œí•´ì„œ íŒ¨ë§ì„ ë„ê³  ì¼¤ ê²ë‹ˆë‹¤.
     public void SetCanParry(bool state)
     {
         canParry = state;

@@ -1,35 +1,40 @@
 using System.Collections;
 using UnityEngine;
 
-// ¡Ú 1. (ÇÙ½É!) "UnitStats"¸¦ »ó¼Ó¹Ş½À´Ï´Ù!
+// â˜… 1. (í•µì‹¬!) "UnitStats"ë¥¼ ìƒì†ë°›ìŠµë‹ˆë‹¤!
 public class MusicUnitAttack : UnitStats
 {
-    [Header("À½Ç¥ Èú·¯ ¼³Á¤")]
-    public GameObject musicalNotePrefab; // (ÀÎ½ºÆåÅÍ¿¡¼­ 2´Ü°èÀÇ À½Ç¥ ÇÁ¸®ÆÕ ¿¬°á)
-    public Transform shootPoint; // (ÀÎ½ºÆåÅÍ¿¡¼­ À½Ç¥°¡ ³ª°¥ À§Ä¡ ¿¬°á)
-    public LayerMask healLayerMask; // (ÀÎ½ºÆåÅÍ¿¡¼­ Player + Ally ·¹ÀÌ¾î ¼³Á¤)
+    [Header("ìŒí‘œ íëŸ¬ ì„¤ì •")]
+    public GameObject musicalNotePrefab; // (ì¸ìŠ¤í™í„°ì—ì„œ 2ë‹¨ê³„ì˜ ìŒí‘œ í”„ë¦¬íŒ¹ ì—°ê²°)
+    public Transform shootPoint; // (ì¸ìŠ¤í™í„°ì—ì„œ ìŒí‘œê°€ ë‚˜ê°ˆ ìœ„ì¹˜ ì—°ê²°)
+    public LayerMask healLayerMask; // (ì¸ìŠ¤í™í„°ì—ì„œ Player + Ally ë ˆì´ì–´ ì„¤ì •)
 
-    // ¡Ú 2. (ÇÙ½É!) ºÎ¸ğ(UnitStats)ÀÇ AttackRoutineÀ» "override"(µ¤¾î¾²±â)ÇÕ´Ï´Ù!
+    // â˜… 2. (í•µì‹¬!) ë¶€ëª¨(UnitStats)ì˜ AttackRoutineì„ "override"(ë®ì–´ì“°ê¸°)í•©ë‹ˆë‹¤!
     override protected IEnumerator AttackRoutine()
     {
-        // (UnitStatsÀÇ AttackRoutineÀº ¹«½ÃµÇ°í, ÀÌ ÄÚµå°¡ ´ë½Å ½ÇÇàµË´Ï´Ù)
+        // (UnitStatsì˜ AttackRoutineì€ ë¬´ì‹œë˜ê³ , ì´ ì½”ë“œê°€ ëŒ€ì‹  ì‹¤í–‰ë©ë‹ˆë‹¤)
 
         while (currentTargetObject != null)
         {
-            // 1. »ç°Å¸®(attackRange) ¾È¿¡ ÀÖ´ÂÁö °Ë»ç
+            // 1. ì‚¬ê±°ë¦¬(attackRange) ì•ˆì— ìˆëŠ”ì§€ ê²€ì‚¬
             float distance = Mathf.Abs(transform.position.x - currentTargetObject.transform.position.x);
             if (distance > attackRange)
             {
-                Debug.Log(currentTargetObject.name + "°¡ »ç°Å¸® ¹ÛÀ¸·Î ¹ş¾î³²! ±³Àü ÁßÁö!");
-                break; // while ·çÇÁ Å»Ãâ
+                Debug.Log(currentTargetObject.name + "ê°€ ì‚¬ê±°ë¦¬ ë°–ìœ¼ë¡œ ë²—ì–´ë‚¨! êµì „ ì¤‘ì§€!");
+                break; // while ë£¨í”„ íƒˆì¶œ
             }
 
-            // 2. »ç°Å¸® ¾ÈÀÌ¸é "À½Ç¥ ¹ß»ç" (Èú!)
+            // 2. ì‚¬ê±°ë¦¬ ì•ˆì´ë©´ "ìŒí‘œ ë°œì‚¬" (í!)
             if (distance <= attackRange)
             {
-                Debug.Log(gameObject.name + "°¡ ¾Æ±ºÀ» ÈúÇÏ±â À§ÇØ À½Ç¥¸¦ ¹ß»çÇÕ´Ï´Ù!");
+                if (anim != null)
+                {
+                    anim.SetBool("isWalking", false);
+                    anim.SetTrigger("doAttack");
+                }
+                Debug.Log(gameObject.name + "ê°€ ì•„êµ°ì„ íí•˜ê¸° ìœ„í•´ ìŒí‘œë¥¼ ë°œì‚¬í•©ë‹ˆë‹¤!");
 
-                // 3. À½Ç¥ ÇÁ¸®ÆÕ »ı¼º
+                // 3. ìŒí‘œ í”„ë¦¬íŒ¹ ìƒì„±
                 if (musicalNotePrefab != null && shootPoint != null)
                 {
                     GameObject noteGO = Instantiate(musicalNotePrefab, shootPoint.position, shootPoint.rotation);
@@ -37,22 +42,23 @@ public class MusicUnitAttack : UnitStats
 
                     if (noteScript != null)
                     {
-                        // 4. (Áß¿ä!) À½Ç¥ ½ºÅ©¸³Æ®¿¡ "Èú·®"°ú "Èú ´ë»ó"À» ¾Ë·ÁÁÜ
-                        // (UnitStatsÀÇ attackDamage º¯¼ö¸¦ "Èú·®"À¸·Î ÀçÈ°¿ë!)
+                        // 4. (ì¤‘ìš”!) ìŒí‘œ ìŠ¤í¬ë¦½íŠ¸ì— "íëŸ‰"ê³¼ "í ëŒ€ìƒ"ì„ ì•Œë ¤ì¤Œ
+                        // (UnitStatsì˜ attackDamage ë³€ìˆ˜ë¥¼ "íëŸ‰"ìœ¼ë¡œ ì¬í™œìš©!)
                         noteScript.healAmount = this.attackDamage;
                         noteScript.allyLayerMask = this.healLayerMask;
                     }
                 }
             }
 
-            // 5. °ø°İ °£°İ(attackInterval)¸¸Å­ ´ë±â
+            // 5. ê³µê²© ê°„ê²©(attackInterval)ë§Œí¼ ëŒ€ê¸°
             yield return new WaitForSeconds(attackInterval);
         }
 
-        // 6. (±³Àü Á¾·á ·ÎÁ÷ - ºÎ¸ğ¿Í µ¿ÀÏ)
+        // 6. (êµì „ ì¢…ë£Œ ë¡œì§ - ë¶€ëª¨ì™€ ë™ì¼)
         currentTargetObject = null;
         isEngaged = false;
         if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
         autoWalkScript.StartMoving();
+        if (anim != null) anim.SetBool("isWalking", true);
     }
 }

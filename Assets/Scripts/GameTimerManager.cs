@@ -1,18 +1,18 @@
 using System.Collections;
 using UnityEngine;
-using TMPro; // TextMeshPro¸¦ ¾´´Ù¸é Ãß°¡
+using TMPro; // TextMeshProë¥¼ ì“´ë‹¤ë©´ ì¶”ê°€
 
 public class GameTimerManager : MonoBehaviour
 {
     public static GameTimerManager Instance { get; private set; }
 
-    // ¡Ú ÇÙ½É: ´Ù¸¥ ¸ğµç ½ºÅ©¸³Æ®¿¡¼­ ÀÌ º¯¼ö¸¦ ÅëÇØ ½Ã°£¿¡ Á¢±ÙÇÕ´Ï´Ù.
-    // staticÀ¸·Î ¼±¾ğÇØ¼­ ¾îµğ¼­µç 'GameTimerManager.CurrentTime'À¸·Î ¹Ù·Î Á¢±Ù °¡´ÉÇÕ´Ï´Ù.
-    // private setÀ¸·Î ¼³Á¤ÇØ¼­ ´Ù¸¥ ½ºÅ©¸³Æ®°¡ ½Ç¼ö·Î ½Ã°£À» ¼öÁ¤ÇÏ´Â °ÍÀ» ¸·½À´Ï´Ù.
+    // â˜… í•µì‹¬: ë‹¤ë¥¸ ëª¨ë“  ìŠ¤í¬ë¦½íŠ¸ì—ì„œ ì´ ë³€ìˆ˜ë¥¼ í†µí•´ ì‹œê°„ì— ì ‘ê·¼í•©ë‹ˆë‹¤.
+    // staticìœ¼ë¡œ ì„ ì–¸í•´ì„œ ì–´ë””ì„œë“  'GameTimerManager.CurrentTime'ìœ¼ë¡œ ë°”ë¡œ ì ‘ê·¼ ê°€ëŠ¥í•©ë‹ˆë‹¤.
+    // private setìœ¼ë¡œ ì„¤ì •í•´ì„œ ë‹¤ë¥¸ ìŠ¤í¬ë¦½íŠ¸ê°€ ì‹¤ìˆ˜ë¡œ ì‹œê°„ì„ ìˆ˜ì •í•˜ëŠ” ê²ƒì„ ë§‰ìŠµë‹ˆë‹¤.
     public static float CurrentTime { get; private set; }
 
     [Header("UI Reference")]
-    // 1´Ü°è¿¡¼­ ¸¸µç TextMeshPro ¿ÀºêÁ§Æ®¸¦ ¿©±â¿¡ ¿¬°áÇÒ °Ì´Ï´Ù.
+    // 1ë‹¨ê³„ì—ì„œ ë§Œë“  TextMeshPro ì˜¤ë¸Œì íŠ¸ë¥¼ ì—¬ê¸°ì— ì—°ê²°í•  ê²ë‹ˆë‹¤.
     public TextMeshProUGUI timerText;
 
     void Start()
@@ -27,18 +27,18 @@ public class GameTimerManager : MonoBehaviour
 
     void Update()
     {
-        // 1. °æ°ú ½Ã°£ °è»ê (¾ÀÀÌ ½ÃÀÛµÈ ÈÄ Áö³­ ½Ã°£)
-        // Time.timeSinceLevelLoad´Â °ÔÀÓÀÌ ÀÏ½ÃÁ¤ÁöµÇ¸é °°ÀÌ ¸ØÃß´Â µî °ÔÀÓ Å¸ÀÌ¸Ó¿¡ ÀûÇÕÇÕ´Ï´Ù.
+        // 1. ê²½ê³¼ ì‹œê°„ ê³„ì‚° (ì”¬ì´ ì‹œì‘ëœ í›„ ì§€ë‚œ ì‹œê°„)
+        // Time.timeSinceLevelLoadëŠ” ê²Œì„ì´ ì¼ì‹œì •ì§€ë˜ë©´ ê°™ì´ ë©ˆì¶”ëŠ” ë“± ê²Œì„ íƒ€ì´ë¨¸ì— ì í•©í•©ë‹ˆë‹¤.
         CurrentTime += Time.deltaTime;
 
-        // 2. UI ¾÷µ¥ÀÌÆ®
+        // 2. UI ì—…ë°ì´íŠ¸
         if (timerText != null)
         {
-            // ¼Ò¼öÁ¡À» ¹ö¸®°í Á¤¼ö(ÃÊ ´ÜÀ§)·Î¸¸ Ç¥½ÃÇÕ´Ï´Ù.
-            // $"..." Àº ¹®ÀÚ¿­ º¸°£(String Interpolation)ÀÌ¶ó´Â Æí¸®ÇÑ ±â´ÉÀÔ´Ï´Ù.
+            // ì†Œìˆ˜ì ì„ ë²„ë¦¬ê³  ì •ìˆ˜(ì´ˆ ë‹¨ìœ„)ë¡œë§Œ í‘œì‹œí•©ë‹ˆë‹¤.
+            // $"..." ì€ ë¬¸ìì—´ ë³´ê°„(String Interpolation)ì´ë¼ëŠ” í¸ë¦¬í•œ ê¸°ëŠ¥ì…ë‹ˆë‹¤.
             timerText.text = $"Time: {Mathf.FloorToInt(CurrentTime)}s";
 
-            // ¸¸¾à 00:00 ºĞ:ÃÊ Çü½ÄÀ¸·Î Ç¥½ÃÇÏ°í ½Í´Ù¸é ¾Æ·¡ ÁÖ¼®À» ÇØÁ¦ÇØ¼­ ¾²¼¼¿ä.
+            // ë§Œì•½ 00:00 ë¶„:ì´ˆ í˜•ì‹ìœ¼ë¡œ í‘œì‹œí•˜ê³  ì‹¶ë‹¤ë©´ ì•„ë˜ ì£¼ì„ì„ í•´ì œí•´ì„œ ì“°ì„¸ìš”.
             
             int minutes = Mathf.FloorToInt(CurrentTime / 60F);
             int seconds = Mathf.FloorToInt(CurrentTime % 60F);
@@ -52,15 +52,17 @@ public class GameTimerManager : MonoBehaviour
         {
             if (CurrentTime >= 90.0f)
             {
-                EnemySpawner.Instance.data.spawnInterval -= 2.0f;
-                EnemySpawner.Instance.data.strongEnemySpawnInterval -= 10.0f;
+                if (EnemySpawner.Instance != null)
+                {
+                    EnemySpawner.Instance.AdjustSpawnIntervals(-2.0f, -10.0f);
+                }
                 yield break;
             }
             yield return null;
         }
     }
 
-    // (¼±ÅÃ»çÇ×) °ÔÀÓ Àç½ÃÀÛ½Ã Å¸ÀÌ¸Ó ÃÊ±âÈ­°¡ ÇÊ¿äÇÏ´Ù¸é »ç¿ë
+    // (ì„ íƒì‚¬í•­) ê²Œì„ ì¬ì‹œì‘ì‹œ íƒ€ì´ë¨¸ ì´ˆê¸°í™”ê°€ í•„ìš”í•˜ë‹¤ë©´ ì‚¬ìš©
     public void ResetTimer()
     {
         CurrentTime = 0f;

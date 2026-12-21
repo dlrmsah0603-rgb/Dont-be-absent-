@@ -4,27 +4,41 @@ using UnityEngine;
 public class CameraShake : MonoBehaviour
 {
     public static CameraShake Instance { get; private set; }
-    private Vector3 originalPos;
-    private Camera cam; // Ä«¸Ş¶ó ÄÄÆ÷³ÍÆ®
+    public Vector3 ShakeOffset { get; private set; } = Vector3.zero;
 
-    private float originalOrthoSize; // ¿ø·¡ Ä«¸Ş¶ó ÁÜ °ª ÀúÀå
+    private Vector3 originalPos;
+    private Camera cam; // ì¹´ë©”ë¼ ì»´í¬ë„ŒíŠ¸
+    private float originalOrthoSize; // ì›ë˜ ì¹´ë©”ë¼ ì¤Œ ê°’ ì €ì¥
+    private Coroutine shakeCoroutine;
+    private bool hasCameraFollow;
 
     void Awake()
     {
         if (Instance == null)
             Instance = this;
-        cam = GetComponent<Camera>(); // Ä«¸Ş¶ó ÄÄÆ÷³ÍÆ® °¡Á®¿À±â
+        cam = GetComponent<Camera>(); // ì¹´ë©”ë¼ ì»´í¬ë„ŒíŠ¸ ê°€ì ¸ì˜¤ê¸°
+        hasCameraFollow = GetComponent<CameraFollow>() != null;
         if (cam != null)
         {
-            originalOrthoSize = cam.orthographicSize; // ¿ø·¡ ÁÜ °ª ÀúÀå
+            originalOrthoSize = cam.orthographicSize; // ì›ë˜ ì¤Œ ê°’ ì €ì¥
         }
     }
 
-    // (¿¹: duration = 0.2f, magnitude = 0.1f, zoomAmount = 0.5f)
-    // zoomAmount´Â ¿ø·¡ orthographicSize¿¡¼­ ¾ó¸¶¸¸Å­ ÁÙ¾îµéÁö (ÁÜÀÎ)
-    public void Shake(float duration, float magnitude, float zoomAmount = 0.5f) // zoomAmount ±âº»°ª 0
+    // (ì˜ˆ: duration = 0.2f, magnitude = 0.1f, zoomAmount = 0.5f)
+    // zoomAmountëŠ” ì›ë˜ orthographicSizeì—ì„œ ì–¼ë§ˆë§Œí¼ ì¤„ì–´ë“¤ì§€ (ì¤Œì¸)
+    public void Shake(float duration, float magnitude, float zoomAmount = 0.5f) // zoomAmount ê¸°ë³¸ê°’ 0
     {
-        StartCoroutine(DoShake(duration, magnitude, zoomAmount));
+        if (shakeCoroutine != null)
+        {
+            StopCoroutine(shakeCoroutine);
+            shakeCoroutine = null;
+            ShakeOffset = Vector3.zero;
+            if (!hasCameraFollow)
+                transform.localPosition = originalPos;
+            if (cam != null)
+                cam.orthographicSize = originalOrthoSize;
+        }
+        shakeCoroutine = StartCoroutine(DoShake(duration, magnitude, zoomAmount));
     }
 
     IEnumerator DoShake(float duration, float magnitude, float zoomAmount)
@@ -32,31 +46,40 @@ public class CameraShake : MonoBehaviour
         float elapsed = 0.0f;
         originalPos = transform.localPosition;
 
-        // ¡Ú 1. (¼öÁ¤) ÁÜ °ªÀ» "¹Ì¸®" ¼³Á¤ (¿¹: ÁÜÀÎ ±âÁØ)
+        // â˜… 1. (ìˆ˜ì •) ì¤Œ ê°’ì„ "ë¯¸ë¦¬" ì„¤ì • (ì˜ˆ: ì¤Œì¸ ê¸°ì¤€)
         float targetOrthoSize = originalOrthoSize - zoomAmount;
         if (targetOrthoSize < 1f) targetOrthoSize = 1f;
 
         if (cam != null && zoomAmount != 0)
         {
-            cam.orthographicSize = targetOrthoSize; // ¡Ú ÆÅ! ÁÜÀÎ
+            cam.orthographicSize = targetOrthoSize; // â˜… íŒ! ì¤Œì¸
         }
 
         while (elapsed < duration)
         {
-            // Èçµé±â
+            // í”ë“¤ê¸°
             float x = Random.Range(-1f, 1f) * magnitude;
             float y = Random.Range(-1f, 1f) * magnitude;
-            transform.localPosition = new Vector3(originalPos.x + x, originalPos.y + y, originalPos.z);
+            ShakeOffset = new Vector3(x, y, 0f);
+            if (!hasCameraFollow)
+            {
+                transform.localPosition = originalPos + ShakeOffset;
+            }
 
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             yield return null;
         }
 
-        // ³¡³µÀ» ¶§ ¿ø·¡ À§Ä¡/ÁÜÀ¸·Î º¹±¸
-        transform.localPosition = originalPos;
+        // ëë‚¬ì„ ë•Œ ì›ë˜ ìœ„ì¹˜/ì¤Œìœ¼ë¡œ ë³µêµ¬
+        ShakeOffset = Vector3.zero;
+        if (!hasCameraFollow)
+        {
+            transform.localPosition = originalPos;
+        }
         if (cam != null)
         {
-            cam.orthographicSize = originalOrthoSize; // ¡Ú ÆÅ! ÁÜ ¾Æ¿ô (¿ø»óº¹±¸)
+            cam.orthographicSize = originalOrthoSize; // â˜… íŒ! ì¤Œ ì•„ì›ƒ (ì›ìƒë³µêµ¬)
         }
+        shakeCoroutine = null;
     }
 }

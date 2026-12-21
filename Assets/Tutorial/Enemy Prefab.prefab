@@ -536,7 +536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e12030325814f54fbaad4270cb88d9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
-  myData: {fileID: 11400000, guid: 5844a3ea1e6ff4c3284b49440b80e638, type: 2}
+  myData: {fileID: 0}
   maxHealth: 150
   attackDamage: 50
   attackInterval: 1

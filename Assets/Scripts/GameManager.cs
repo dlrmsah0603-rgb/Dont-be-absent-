@@ -317,8 +317,15 @@ public class GameManager : MonoBehaviour
             GameObject go = (GameObject)Instantiate(Resources.Load("smokePrefab"), firePoint.transform.position, Quaternion.identity);
             Destroy(go, 0.4F);
 
+            SpriteRenderer playerSr = playerObject.GetComponent<SpriteRenderer>();
+            bool facingRight = playerSr == null || playerSr.flipX;
+            Vector3 shootDir = facingRight ? Vector3.right : Vector3.left;
+
             GameObject ammo = Instantiate((GameObject)Resources.Load("ammo"), firePoint.transform.position, Quaternion.identity);
-            ammo.GetComponent<AmmoCycle>().originDir = new Vector3(1.0F, 0.0F, 0.0F);
+            ammo.GetComponent<AmmoCycle>().originDir = shootDir;
+            SpriteRenderer ammoSr = ammo.GetComponent<SpriteRenderer>();
+            if (ammoSr != null)
+                ammoSr.flipX = !facingRight;
         }
         else if (type == SkillType.Crimson_Cataclysm)
         {
@@ -506,6 +513,6 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(duration);
 
-        Time.timeScale = 1.0f;
+        Time.timeScale = (PauseManager.IsPaused || SkillTreeButtonEvent.IsSkillTreeOpen) ? 0f : 1.0f;
     }
 }

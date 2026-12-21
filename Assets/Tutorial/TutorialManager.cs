@@ -10,24 +10,24 @@ public class TutorialManager : MonoBehaviour
 
     public enum TutorialStep
     {
-        Move,           // 1. ÀÌµ¿ (A, D)
-        SummonWait,     // 2. Àû µîÀå ´ë±â
-        Summon,         // 3. ¾Æ±º ¼ÒÈ¯ (¹öÆ° Å¬¸¯)
-        TabOpen,        // 4. ½ºÅ³Ã¢ ¿­±â (Tab)
-        SkillSelect,    // 5. ½ºÅ³ Âï±â (¹öÆ° Å¬¸¯)
-        BossSpawn,      // 6. º¸½º µîÀå ¹× ÀÌµ¿ ´ë±â
-        ParryTime,      // 7. °ø°İ ¼ø°£ ½Ã°£ Á¤Áö (½ºÆäÀÌ½º¹Ù À¯µµ)
-        Loot,           // 8. Áª µå¶ø ¹× È¹µæ
-        Finished        // 9. ³¡
+        Move,           // 1. ì´ë™ (A, D)
+        SummonWait,     // 2. ì  ë“±ì¥ ëŒ€ê¸°
+        Summon,         // 3. ì•„êµ° ì†Œí™˜ (ë²„íŠ¼ í´ë¦­)
+        TabOpen,        // 4. ìŠ¤í‚¬ì°½ ì—´ê¸° (Tab)
+        SkillSelect,    // 5. ìŠ¤í‚¬ ì°ê¸° (ë²„íŠ¼ í´ë¦­)
+        BossSpawn,      // 6. ë³´ìŠ¤ ë“±ì¥ ë° ì´ë™ ëŒ€ê¸°
+        ParryTime,      // 7. ê³µê²© ìˆœê°„ ì‹œê°„ ì •ì§€ (ìŠ¤í˜ì´ìŠ¤ë°” ìœ ë„)
+        Loot,           // 8. ì ¬ ë“œë ë° íšë“
+        Finished        // 9. ë
     }
 
     [Header("Current Status")]
     public TutorialStep currentStep;
 
     [Header("UI References")]
-    public GameObject tutorialPanel;    // ÀüÃ¼ ÆĞ³Î
-    public TMP_Text instructionText;    // Áö½Ã »çÇ× ÅØ½ºÆ® ("A, D·Î ÀÌµ¿ÇÏ¼¼¿ä" µî)
-    //public GameObject summonButtonHighlight; // ¼ÒÈ¯ ¹öÆ° °­Á¶¿ë È­»ìÇ¥ µî
+    public GameObject tutorialPanel;    // ì „ì²´ íŒ¨ë„
+    public TMP_Text instructionText;    // ì§€ì‹œ ì‚¬í•­ í…ìŠ¤íŠ¸ ("A, Dë¡œ ì´ë™í•˜ì„¸ìš”" ë“±)
+    //public GameObject summonButtonHighlight; // ì†Œí™˜ ë²„íŠ¼ ê°•ì¡°ìš© í™”ì‚´í‘œ ë“±
 
     [Header("Game Objects")]
     public GameObject enemyPrefab;
@@ -35,7 +35,7 @@ public class TutorialManager : MonoBehaviour
     public Transform enemySpawnPoint;
     public GameObject locker;
 
-    // ¡Ú 1. ÁÖ¼® ÇØÁ¦! (Áßº¹ ½ÇÇà ¹æÁö¿ë Àá±İÀåÄ¡)
+    // â˜… 1. ì£¼ì„ í•´ì œ! (ì¤‘ë³µ ì‹¤í–‰ ë°©ì§€ìš© ì ê¸ˆì¥ì¹˜)
     private bool isStepLocked = false;
 
     void Awake()
@@ -45,60 +45,68 @@ public class TutorialManager : MonoBehaviour
 
     void Start()
     {
+        if (tutorialPanel != null) tutorialPanel.SetActive(false);
         locker.SetActive(true);
         StartStep(TutorialStep.Move);
     }
 
     void Update()
     {
-        // ¡Ú 2. Àá°ÜÀÖÀ¸¸é ÀÔ·Â Ã¼Å© ¾È ÇÔ (´ÙÀ½ ´Ü°è·Î ³Ñ¾î°¡´Â ÁßÀÌ¶ó´Â ¶æ)
+        // â˜… 2. ì ê²¨ìˆìœ¼ë©´ ì…ë ¥ ì²´í¬ ì•ˆ í•¨ (ë‹¤ìŒ ë‹¨ê³„ë¡œ ë„˜ì–´ê°€ëŠ” ì¤‘ì´ë¼ëŠ” ëœ»)
         if (isStepLocked) return;
 
         CheckInput();
     }
 
-    // --- ´Ü°èº° ÀÔ·Â Ã¼Å© ¹× ÇØ±İ ·ÎÁ÷ ---
+    // --- ë‹¨ê³„ë³„ ì…ë ¥ ì²´í¬ ë° í•´ê¸ˆ ë¡œì§ ---
     void CheckInput()
     {
         switch (currentStep)
         {
             case TutorialStep.Move:
-                // ½Ã°£Àº ¸ØÃçÀÖ°í, A³ª D¸¦ ´­·¯¾ß Ç®¸²
+                // ì‹œê°„ì€ ë©ˆì¶°ìˆê³ , Aë‚˜ Dë¥¼ ëˆŒëŸ¬ì•¼ í’€ë¦¼
                 if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
                 {
-                    // ¡Ú 3. Á¶°ÇÀ» ¸¸Á·ÇÏÀÚ¸¶ÀÚ Àá±İ! (ÀÌÁ¦ 2ÃÊ µ¿¾È Å° ´­·¯µµ ¹«½ÃµÊ)
+                    // â˜… 3. ì¡°ê±´ì„ ë§Œì¡±í•˜ìë§ˆì ì ê¸ˆ! (ì´ì œ 2ì´ˆ ë™ì•ˆ í‚¤ ëˆŒëŸ¬ë„ ë¬´ì‹œë¨)
                     isStepLocked = true;
 
                     UnlockTime();
-                    instructionText.text = "ÁÁ¾Æ, ³»°¡ µµ¿ÍÁÙÅ×´Ï ÀüÅõ¸¦ ½ÃÀÛÇØº¸ÀÚ°í.";
+                    instructionText.text = "ì¢‹ì•„, ë‚´ê°€ ë„ì™€ì¤„í…Œë‹ˆ ì „íˆ¬ë¥¼ ì‹œì‘í•´ë³´ìê³ .";
                     StartCoroutine(WaitAndNextStep(2.0f, TutorialStep.SummonWait));
                 }
                 break;
 
             case TutorialStep.Summon:
-                // ¹öÆ° Å¬¸¯Àº UI ÀÌº¥Æ®·Î Ã³¸®
+                // ë²„íŠ¼ í´ë¦­ì€ UI ì´ë²¤íŠ¸ë¡œ ì²˜ë¦¬
                 break;
 
             case TutorialStep.TabOpen:
                 if (Input.GetKeyDown(KeyCode.Tab))
                 {
-                    isStepLocked = true; // ¡Ú Àá±İ
+                    isStepLocked = true; // â˜… ì ê¸ˆ
                     UnlockTime();
                     // UIManager.Instance.ToggleSkillWindow(); 
                     // if (skillWindow != null) skillWindow.SetActive(true);
-                    instructionText.text = "ÀÌ°÷¿¡¼­ ¸¶¹ıÀÇ ÈûÀ¸·Î ½ºÅ³À» ¾ò¾î °­ÇØÁú ¼ö ÀÖ³×.";
+                    instructionText.text = "ì´ê³³ì—ì„œ ë§ˆë²•ì˜ í˜ìœ¼ë¡œ ìŠ¤í‚¬ì„ ì–»ì–´ ê°•í•´ì§ˆ ìˆ˜ ìˆë„¤.";
                     StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.SkillSelect));
                 }
                 break;
 
             case TutorialStep.SkillSelect:
-                if (Input.GetKeyDown(KeyCode.Tab))
+                if (!SkillTreeButtonEvent.IsSkillTreeOpen)
                 {
-                    isStepLocked = true; // ¡Ú Àá±İ
+                    isStepLocked = true;
+                    UnlockTime();
+                    instructionText.text = "ë‹¤ìŒì€ ìš°ë¦¬ ì„¸ê³„ì˜ ê¸°ìˆ ì¸ \'íŒ¨ë§\'ì— ëŒ€í•´ ë°°ì›Œë³´ì§€.";
+                    StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.BossSpawn));
+                }
+                else if (Input.GetKeyDown(KeyCode.Tab))
+                {
+                    isStepLocked = true; // â˜… ì ê¸ˆ
                     UnlockTime();
                     // UIManager.Instance.ToggleSkillWindow(); 
                     // if (skillWindow != null) skillWindow.SetActive(true);
-                    instructionText.text = "´ÙÀ½Àº ¿ì¸® ¼¼°èÀÇ ±â¼úÀÎ \'ÆĞ¸µ\'¿¡ ´ëÇØ ¹è¿öº¸Áö.";
+                    instructionText.text = "ë‹¤ìŒì€ ìš°ë¦¬ ì„¸ê³„ì˜ ê¸°ìˆ ì¸ \'íŒ¨ë§\'ì— ëŒ€í•´ ë°°ì›Œë³´ì§€.";
                     StartCoroutine(WaitAndNextStep(5.0f, TutorialStep.BossSpawn));
                 }
                 break;
@@ -109,21 +117,20 @@ public class TutorialManager : MonoBehaviour
             case TutorialStep.ParryTime:
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
-                    isStepLocked = true; // ¡Ú Àá±İ
+                    isStepLocked = true; // â˜… ì ê¸ˆ
                     UnlockTime();
                     // if (PlayerParry.Instance != null) PlayerParry.Instance.TryParry();
 
-                    instructionText.text = "¿Ïº®ÇÑ ÆĞ¸µÀÌ¿´³×!\nÆĞ¸µÀ» ÅëÇØ ¾òÀº ÆĞ¸µ °ÔÀÌÁö(¿ìÃøÇÏ´Ü)¸¦\n¼Ò¸ğÇØ ½ºÅ³À» »ç¿ëÇÒ ¼ö ÀÖ³×.";
+                    instructionText.text = "ì™„ë²½í•œ íŒ¨ë§ì´ì˜€ë„¤!\níŒ¨ë§ì„ í†µí•´ ì–»ì€ íŒ¨ë§ ê²Œì´ì§€(ìš°ì¸¡í•˜ë‹¨)ë¥¼\nì†Œëª¨í•´ ìŠ¤í‚¬ì„ ì‚¬ìš©í•  ìˆ˜ ìˆë„¤.";
                     StartCoroutine(WaitAndNextStep(7.0f, TutorialStep.Finished));
                 }
                 break;
         }
-        tutorialPanel.SetActive(false);
     }
 
     public void StartStep(TutorialStep step)
     {
-        // ¡Ú 4. »õ·Î¿î ´Ü°è°¡ ½ÃÀÛµÇ¾úÀ¸´Ï Àá±İ ÇØÁ¦!
+        // â˜… 4. ìƒˆë¡œìš´ ë‹¨ê³„ê°€ ì‹œì‘ë˜ì—ˆìœ¼ë‹ˆ ì ê¸ˆ í•´ì œ!
         isStepLocked = false;
 
         currentStep = step;
@@ -133,16 +140,16 @@ public class TutorialManager : MonoBehaviour
         {
             case TutorialStep.Move:
                 FreezeTime();
-                instructionText.text = "¿ì¼± ¸ÛÇÏ´Ï ¼­ÀÖÁö ¸»°í [A] ¶Ç´Â [D] Å°¸¦ ´­·¯ ¸öÀ» ¿òÁ÷¿©º¸°Ô.";
+                instructionText.text = "ìš°ì„  ë©í•˜ë‹ˆ ì„œìˆì§€ ë§ê³  [A] ë˜ëŠ” [D] í‚¤ë¥¼ ëˆŒëŸ¬ ëª¸ì„ ì›€ì§ì—¬ë³´ê²Œ.";
                 break;
 
             case TutorialStep.SummonWait:
-                // ¡Ú 5. ¿©±â¼­ ÀÌÁ¦ µü ÇÑ ¹ø¸¸ ½ÇÇàµÊ
+                // â˜… 5. ì—¬ê¸°ì„œ ì´ì œ ë”± í•œ ë²ˆë§Œ ì‹¤í–‰ë¨
                 SpawnEnemy(enemyPrefab);
-                instructionText.text = "ÀûÀÌ ³ªÅ¸³µ³×!";
+                instructionText.text = "ì ì´ ë‚˜íƒ€ë‚¬ë„¤!";
 
-                // ¿©±â¼­´Â »ç¿ëÀÚ ÀÔ·ÂÀÌ ¾Æ´Ï¶ó ½Ã°£ Áö³ª¸é ÀÚµ¿À¸·Î ³Ñ¾î°¡¹Ç·Î
-                // Àá±İÀ» °É¾îµÎ´Â °Ô ¾ÈÀüÇÔ (Update¿¡¼­ ´Ù¸¥ ÀÔ·Â ¾È ¹Ş°Ô)
+                // ì—¬ê¸°ì„œëŠ” ì‚¬ìš©ì ì…ë ¥ì´ ì•„ë‹ˆë¼ ì‹œê°„ ì§€ë‚˜ë©´ ìë™ìœ¼ë¡œ ë„˜ì–´ê°€ë¯€ë¡œ
+                // ì ê¸ˆì„ ê±¸ì–´ë‘ëŠ” ê²Œ ì•ˆì „í•¨ (Updateì—ì„œ ë‹¤ë¥¸ ì…ë ¥ ì•ˆ ë°›ê²Œ)
                 isStepLocked = true;
                 StartCoroutine(WaitAndNextStep(1.5f, TutorialStep.Summon));
                 break;
@@ -150,53 +157,53 @@ public class TutorialManager : MonoBehaviour
             case TutorialStep.Summon:
                 FreezeTime();
                 locker.SetActive(false);
-                instructionText.text = "ÇÏ´ÜÀÇ \'Soldier\' ¹öÆ°À» ´­·¯ ¾Æ±ºÀ» ¼ÒÈ¯ÇØº¸°Ô.";
+                instructionText.text = "í•˜ë‹¨ì˜ \'Soldier\' ë²„íŠ¼ì„ ëˆŒëŸ¬ ì•„êµ°ì„ ì†Œí™˜í•´ë³´ê²Œ.";
                 break;
 
             case TutorialStep.TabOpen:
                 FreezeTime();
-                instructionText.text = "[Tab] Å°¸¦ ´­·¯ ½ºÅ³Ã¢À» ¿­¾îº¸°Ô.";
+                instructionText.text = "[Tab] í‚¤ë¥¼ ëˆŒëŸ¬ ìŠ¤í‚¬ì°½ì„ ì—´ì–´ë³´ê²Œ.";
                 break;
 
             case TutorialStep.SkillSelect:
                 //FreezeTime();
-                instructionText.text = "Áö±İÀº ÀçÈ­°¡ ºÎÁ·ÇØ ¾òÀ» ¼ö ÀÖ´Â ½ºÅ³ÀÌ ¾ø±º.\n´Ù½Ã [Tab] Å°¸¦ ´­·¯ ½ºÅ³Ã¢À» ´İ°Ô.";
+                instructionText.text = "ì§€ê¸ˆì€ ì¬í™”ê°€ ë¶€ì¡±í•´ ì–»ì„ ìˆ˜ ìˆëŠ” ìŠ¤í‚¬ì´ ì—†êµ°.\në‹¤ì‹œ [Tab] í‚¤ë¥¼ ëˆŒëŸ¬ ìŠ¤í‚¬ì°½ì„ ë‹«ê²Œ.";
                 break;
 
             case TutorialStep.BossSpawn:
                 SpawnEnemy(tutorialBossPrefab);
-                instructionText.text = "°­ÇÑ ÀûÀÌ ¿À°í ÀÖ³×! ÇÔºÎ·Î ´ıº­¼± ¾ÈµÅ!\nÅ¸ÀÌ¹ÖÀ» ±â´Ù¸®°Ô.";
-                // º¸½º°¡ ³ª¿Ã ¶§µµ »ç¿ëÀÚ ÀÔ·ÂÀ¸·Î ³Ñ¾î°¡´Â °Ô ¾Æ´Ï¹Ç·Î Àá±İ À¯Áö ÃßÃµ
-                // ÇÏÁö¸¸ TriggerParryPhase°¡ ¿ÜºÎ¿¡¼­ È£ÃâµÇ¹Ç·Î ±¦ÂúÀ½
+                instructionText.text = "ê°•í•œ ì ì´ ì˜¤ê³  ìˆë„¤! í•¨ë¶€ë¡œ ë¤ë²¼ì„  ì•ˆë¼!\níƒ€ì´ë°ì„ ê¸°ë‹¤ë¦¬ê²Œ.";
+                // ë³´ìŠ¤ê°€ ë‚˜ì˜¬ ë•Œë„ ì‚¬ìš©ì ì…ë ¥ìœ¼ë¡œ ë„˜ì–´ê°€ëŠ” ê²Œ ì•„ë‹ˆë¯€ë¡œ ì ê¸ˆ ìœ ì§€ ì¶”ì²œ
+                // í•˜ì§€ë§Œ TriggerParryPhaseê°€ ì™¸ë¶€ì—ì„œ í˜¸ì¶œë˜ë¯€ë¡œ ê´œì°®ìŒ
                 break;
 
             case TutorialStep.ParryTime:
                 FreezeTime();
-                instructionText.text = "Áö±İÀÌ³×! [Space] Å°¸¦ ´­·¯ ÃÄ³»°Ô!";
+                instructionText.text = "ì§€ê¸ˆì´ë„¤! [Space] í‚¤ë¥¼ ëˆŒëŸ¬ ì³ë‚´ê²Œ!";
                 break;
 
             case TutorialStep.Loot:
-                instructionText.text = "¶³¾îÁø ÁªÀ» È¹µæÇÏ¼¼¿ä!";
+                instructionText.text = "ë–¨ì–´ì§„ ì ¬ì„ íšë“í•˜ì„¸ìš”!";
                 break;
 
             case TutorialStep.Finished:
-                instructionText.text = "¿¬½ÀÀº ÀÌ Á¤µµ¸é ÃæºĞÇÑ°Í °°±º.\nÇĞ±³·Î °¡º¸ÀÚ°í.";
+                instructionText.text = "ì—°ìŠµì€ ì´ ì •ë„ë©´ ì¶©ë¶„í•œê²ƒ ê°™êµ°.\ní•™êµë¡œ ê°€ë³´ìê³ .";
                 StartCoroutine(EndTutorial());
                 break;
         }
     }
 
-    // --- ¿ÜºÎ È£Ãâ ÇÔ¼öµé ---
+    // --- ì™¸ë¶€ í˜¸ì¶œ í•¨ìˆ˜ë“¤ ---
 
     public void OnSummonButtonClicked()
     {
-        // ¡Ú 6. ¹öÆ°µµ ´õºí Å¬¸¯ ¹æÁö
+        // â˜… 6. ë²„íŠ¼ë„ ë”ë¸” í´ë¦­ ë°©ì§€
         if (currentStep == TutorialStep.Summon && !isStepLocked)
         {
-            isStepLocked = true; // ¡Ú Àá±İ
+            isStepLocked = true; // â˜… ì ê¸ˆ
 
             UnlockTime();
-            instructionText.text = "Àû ÀÏ¹İ À¯´ÖÀº ¾Æ±º ÀÏ¹İ À¯´ÖÀ» ÅëÇØ ¹æ¾îÇÒ ¼ö ÀÖ´Ù³×.";
+            instructionText.text = "ì  ì¼ë°˜ ìœ ë‹›ì€ ì•„êµ° ì¼ë°˜ ìœ ë‹›ì„ í†µí•´ ë°©ì–´í•  ìˆ˜ ìˆë‹¤ë„¤.";
             StartCoroutine(WaitAndNextStep(11.0f, TutorialStep.TabOpen));
         }
     }
@@ -205,13 +212,13 @@ public class TutorialManager : MonoBehaviour
     {
         if (currentStep == TutorialStep.SkillSelect && !isStepLocked)
         {
-            isStepLocked = true; // ¡Ú Àá±İ
+            isStepLocked = true; // â˜… ì ê¸ˆ
             UnlockTime();
             NextStep(TutorialStep.BossSpawn);
         }
     }
 
-    // ... (³ª¸ÓÁö ÇÔ¼öµéÀº ±×´ë·Î) ...
+    // ... (ë‚˜ë¨¸ì§€ í•¨ìˆ˜ë“¤ì€ ê·¸ëŒ€ë¡œ) ...
 
     public void TriggerParryPhase()
     {
