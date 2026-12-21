@@ -1,27 +1,26 @@
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement; // '¾À' °ü¸®¸¦ À§ÇØ ÇÊ¿ä
+using UnityEngine.SceneManagement; // 'ì”¬' ê´€ë¦¬ë¥¼ ìœ„í•´ í•„ìš”
 
 public class PauseManager : MonoBehaviour
 {
-    // 1. ÀÎ½ºÆåÅÍ Ã¢¿¡¼­ ºñÈ°¼ºÈ­µÈ PauseMenuPanelÀ» ¿¬°áÇÒ º¯¼ö
+    // 1. ì¸ìŠ¤í™í„° ì°½ì—ì„œ ë¹„í™œì„±í™”ëœ PauseMenuPanelì„ ì—°ê²°í•  ë³€ìˆ˜
     public GameObject pauseMenuPanel;
 
-    // 2. ÇöÀç ÀÏ½ÃÁ¤Áö »óÅÂÀÎÁö È®ÀÎÇÏ´Â º¯¼ö
+    // 2. í˜„ì¬ ì¼ì‹œì •ì§€ ìƒíƒœì¸ì§€ í™•ì¸í•˜ëŠ” ë³€ìˆ˜
     private bool isPaused = false;
 
-    // 3. °ÔÀÓ ½ÃÀÛ ½Ã, ÆĞ³ÎÀÌ È®½ÇÈ÷ ´İÇôÀÖ°í ½Ã°£ÀÌ Èå¸£µµ·Ï ¼³Á¤
+    // 3. ê²Œì„ ì‹œì‘ ì‹œ, íŒ¨ë„ì´ í™•ì‹¤íˆ ë‹«í˜€ìˆê³  ì‹œê°„ì´ íë¥´ë„ë¡ ì„¤ì •
     void Start()
     {
         if (pauseMenuPanel != null)
         {
-            pauseMenuPanel.SetActive(false); // ºñÈ°¼ºÈ­
+            pauseMenuPanel.SetActive(false); // ë¹„í™œì„±í™”
         }
-        Time.timeScale = 1f; // ½Ã°£ Á¤»ó ¼Óµµ
+        Time.timeScale = 1f; // ì‹œê°„ ì •ìƒ ì†ë„
         isPaused = false;
     }
 
-    // 4. ¸Å ÇÁ·¹ÀÓ ESC Å° ÀÔ·ÂÀ» °¨Áö
+    // 4. ë§¤ í”„ë ˆì„ ESC í‚¤ ì…ë ¥ì„ ê°ì§€
     void Update()
     {
         if (UnitStats.Instance.IsGameCleared == true) return;
@@ -31,60 +30,60 @@ public class PauseManager : MonoBehaviour
         {
             if (isPaused)
             {
-                // ÀÌ¹Ì ¸ØÃá »óÅÂ¶ó¸é, °ÔÀÓ Àç°³
+                // ì´ë¯¸ ë©ˆì¶˜ ìƒíƒœë¼ë©´, ê²Œì„ ì¬ê°œ
                 ResumeGame();
             }
             else
             {
-                // °ÔÀÓÀÌ ½ÇÇà ÁßÀÌ¶ó¸é, ÀÏ½ÃÁ¤Áö
+                // ê²Œì„ì´ ì‹¤í–‰ ì¤‘ì´ë¼ë©´, ì¼ì‹œì •ì§€
                 PauseGame();
             }
         }
     }
 
-    // 5. ÀÏ½ÃÁ¤Áö ·ÎÁ÷ (publicÀ¸·Î ¼±¾ğÇØ¾ß ¹öÆ°¿¡¼­ »ç¿ë °¡´É)
+    // 5. ì¼ì‹œì •ì§€ ë¡œì§ (publicìœ¼ë¡œ ì„ ì–¸í•´ì•¼ ë²„íŠ¼ì—ì„œ ì‚¬ìš© ê°€ëŠ¥)
     public void PauseGame()
     {
-        pauseMenuPanel.SetActive(true); // ÀÏ½ÃÁ¤Áö ¸Ş´º UI È°¼ºÈ­
-        Time.timeScale = 0f;           // °ÔÀÓ ³»ÀÇ ½Ã°£À» 0¹è¼Ó (¸ØÃã)
+        pauseMenuPanel.SetActive(true); // ì¼ì‹œì •ì§€ ë©”ë‰´ UI í™œì„±í™”
+        Time.timeScale = 0f;           // ê²Œì„ ë‚´ì˜ ì‹œê°„ì„ 0ë°°ì† (ë©ˆì¶¤)
         isPaused = true;
     }
 
-    // 6. °ÔÀÓ Àç°³ ·ÎÁ÷ (publicÀ¸·Î ¼±¾ğÇØ¾ß ¹öÆ°¿¡¼­ »ç¿ë °¡´É)
+    // 6. ê²Œì„ ì¬ê°œ ë¡œì§ (publicìœ¼ë¡œ ì„ ì–¸í•´ì•¼ ë²„íŠ¼ì—ì„œ ì‚¬ìš© ê°€ëŠ¥)
     public void ResumeGame()
     {
-        pauseMenuPanel.SetActive(false); // ÀÏ½ÃÁ¤Áö ¸Ş´º UI ºñÈ°¼ºÈ­
-        Time.timeScale = 1f;             // °ÔÀÓ ³»ÀÇ ½Ã°£À» 1¹è¼Ó (Á¤»ó)
+        pauseMenuPanel.SetActive(false); // ì¼ì‹œì •ì§€ ë©”ë‰´ UI ë¹„í™œì„±í™”
+        Time.timeScale = 1f;             // ê²Œì„ ë‚´ì˜ ì‹œê°„ì„ 1ë°°ì† (ì •ìƒ)
         isPaused = false;
     }
 
-    // --- (±âÁ¸ ¹öÆ° ±â´Éµé) ---
+    // --- (ê¸°ì¡´ ë²„íŠ¼ ê¸°ëŠ¥ë“¤) ---
     public void GoToOptions()
     {
-        Debug.Log("¿É¼Ç Ã¢ ¿­±â (³ªÁß¿¡ ±¸Çö)");
+        Debug.Log("ì˜µì…˜ ì°½ ì—´ê¸° (ë‚˜ì¤‘ì— êµ¬í˜„)");
     }
 
     public void GoToStageSelect()
     {
-        Time.timeScale = 1f; // ¾ÀÀ» ¶°³¯ ¶© ½Ã°£À» µÇµ¹·Á¾ß ÇÔ
-        SceneManager.LoadScene("StageSelectScene"); // ¾À ÀÌ¸§ È®ÀÎ!
+        Time.timeScale = 1f; // ì”¬ì„ ë– ë‚  ë• ì‹œê°„ì„ ë˜ëŒë ¤ì•¼ í•¨
+        SceneManager.LoadScene("StageSelectScene"); // ì”¬ ì´ë¦„ í™•ì¸!
     }
 
-    // ¡Ú¡Ú¡Ú ´Ù½Ã ½ÃÀÛ ±â´É (»õ·Î Ãß°¡) ¡Ú¡Ú¡Ú
+    // â˜…â˜…â˜… ë‹¤ì‹œ ì‹œì‘ ê¸°ëŠ¥ (ìƒˆë¡œ ì¶”ê°€) â˜…â˜…â˜…
     public void RestartScene()
     {
-        // 1. (°¡Àå Áß¿ä!) ¸ØÃè´ø ½Ã°£À» ´Ù½Ã 1¹è¼ÓÀ¸·Î µ¹·Á³õ½À´Ï´Ù.
-        //    ÀÌ°É ¾È ÇÏ¸é ¾ÀÀÌ ´Ù½Ã ·ÎµåµÅµµ ¸ØÃçÀÖ¾î¿ä!
+        // 1. (ê°€ì¥ ì¤‘ìš”!) ë©ˆì·„ë˜ ì‹œê°„ì„ ë‹¤ì‹œ 1ë°°ì†ìœ¼ë¡œ ëŒë ¤ë†“ìŠµë‹ˆë‹¤.
+        //    ì´ê±¸ ì•ˆ í•˜ë©´ ì”¬ì´ ë‹¤ì‹œ ë¡œë“œë¼ë„ ë©ˆì¶°ìˆì–´ìš”!
         Time.timeScale = 1f;
 
-        // 2. ÇöÀç ¾ÀÀÇ ÀÌ¸§À» °¡Á®¿Í¼­, ±× ¾ÀÀ» ´Ù½Ã ·ÎµåÇÕ´Ï´Ù.
+        // 2. í˜„ì¬ ì”¬ì˜ ì´ë¦„ì„ ê°€ì ¸ì™€ì„œ, ê·¸ ì”¬ì„ ë‹¤ì‹œ ë¡œë“œí•©ë‹ˆë‹¤.
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void QuitGame()
     {
-        Debug.Log("°ÔÀÓ Á¾·á");
-        Application.Quit(); // (¿¡µğÅÍ¿¡¼­´Â ÀÛµ¿ ¾È ÇÔ, ºôµå ÈÄ ÀÛµ¿)
+        Debug.Log("ê²Œì„ ì¢…ë£Œ");
+        Application.Quit(); // (ì—ë””í„°ì—ì„œëŠ” ì‘ë™ ì•ˆ í•¨, ë¹Œë“œ í›„ ì‘ë™)
         //EditorApplication.isPlaying = false;
     }
 }

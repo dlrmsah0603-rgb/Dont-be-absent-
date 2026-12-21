@@ -26,22 +26,37 @@ public class AmmoCycle : MonoBehaviour
         {
             Destroy(gameObject);
 
-            // ¿˚ ««∞› ¿Ã∫•∆Æ
+            // Ï†Å ÌîºÍ≤© Ïù¥Î≤§Ìä∏
             float atk = GameManager.Instance.playerSkillStat.atk;
             float pc = (float)GameManager.Instance.parryComboCount;
+            int damage = Mathf.RoundToInt(60.0F * (1.0F + atk * 0.01F * pc));
 
-            var enemy = collider.GetComponent<StrongEnemyAI>();
-            if (enemy != null)
+            var strongEnemy = collider.GetComponent<StrongEnemyAI>();
+            if (strongEnemy != null)
             {
-                enemy.TakeDamage(Mathf.RoundToInt(60.0F * (1.0F + atk * 0.01F * pc)));
+                strongEnemy.TakeDamage(damage);
+            }
+            else
+            {
+                var normalEnemy = collider.GetComponent<UnitStats>();
+                if (normalEnemy != null)
+                {
+                    normalEnemy.TakeDamage(damage);
+                }
             }
 
-            GameObject bloodObj = Instantiate(blood, collider.gameObject.transform.position, Quaternion.identity);
-            Destroy(bloodObj, 0.4F);
+            if (blood != null)
+            {
+                GameObject bloodObj = Instantiate(blood, collider.gameObject.transform.position, Quaternion.identity);
+                Destroy(bloodObj, 0.4F);
+            }
 
-            CameraShake.Instance.Shake(0.5f, 0.2f);
+            if (CameraShake.Instance != null)
+            {
+                CameraShake.Instance.Shake(0.5f, 0.2f);
+            }
 
-            // ªÁøÓµÂ
+            // ÏÇ¨Ïö¥Îìú
         }
     }
 }

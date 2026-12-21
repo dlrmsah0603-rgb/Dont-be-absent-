@@ -5040,7 +5040,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   healthSlider: {fileID: 1307819831}
-  IsTower: 0
+  IsTower: 1
   Invincible: 0
   IsBossSpawned: 0
   IsGameCleared: 0

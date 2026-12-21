@@ -28,11 +28,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    // �� ���� ���õ� �������� ��ȣ (�⺻�� 1)
+    // 占쏙옙 占쏙옙占쏙옙 占쏙옙占시듸옙 占쏙옙占쏙옙占쏙옙占쏙옙 占쏙옙호 (占썩본占쏙옙 1)
     public int currentStageIndex = 1;
     public int unlockedStage = 1;
 
-    // �÷��̾� ���� ����
+    // 占시뤄옙占싱억옙 占쏙옙占쏙옙 占쏙옙占쏙옙
     public PlayerStatData playerSkillStat = new PlayerStatData();
 
     [SerializeField]
@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // �ν��Ͻ� ���� �� ����
+        // 인스턴스 지정 및 유지
         Instance = this;
 
         currentStageIndex = MoveScene.currentStage;
@@ -132,19 +132,19 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q) && playerSkillStat.currentSkills[0].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[0].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[0].cost);
-            Debug.Log("Q ��ų ���");
+            Debug.Log("Q 스킬 사용");
             ExecuteSkill(playerSkillStat.currentSkills[0].type);
         }
         else if (Input.GetKeyDown(KeyCode.W) && playerSkillStat.currentSkills[1].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[1].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[1].cost);
-            Debug.Log("W ��ų ���");
+            Debug.Log("W 스킬 사용");
             ExecuteSkill(playerSkillStat.currentSkills[1].type);
         }
         else if (Input.GetKeyDown(KeyCode.E) && playerSkillStat.currentSkills[2].type != SkillType.None && gaugeManager.gaugeBarCount >= playerSkillStat.currentSkills[2].cost)
         {
             gaugeManager.SubCount(playerSkillStat.currentSkills[2].cost);
-            Debug.Log("E ��ų ���");
+            Debug.Log("E 스킬 사용");
             ExecuteSkill(playerSkillStat.currentSkills[2].type);
         }
     }
@@ -165,9 +165,21 @@ public class GameManager : MonoBehaviour
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    hitFlag = true;
+                    int damage = CalcDamage(35.0F);
+                    StrongEnemyAI strongEnemy = hit.GetComponent<StrongEnemyAI>();
+                    if (strongEnemy != null)
+                    {
+                        hitFlag = true;
+                        strongEnemy.ApplyStunAndDamage(0.5F, damage);
+                        continue;
+                    }
 
-                    hit.GetComponent<StrongEnemyAI>().ApplyStunAndDamage(0.5F, CalcDamage(35.0F));
+                    UnitStats normalEnemy = hit.GetComponent<UnitStats>();
+                    if (normalEnemy != null)
+                    {
+                        hitFlag = true;
+                        normalEnemy.TakeDamage(damage);
+                    }
                 }
             }
 
@@ -176,7 +188,7 @@ public class GameManager : MonoBehaviour
                 GameObject go = (GameObject)Instantiate(Resources.Load("AttackFx"), playerObject.transform.position, Quaternion.identity);
                 Destroy(go, 0.4F);
 
-                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5�� ���� ����)
+                StartCoroutine(HitSuccessEffect(0.5F, 0F));// (0.5占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙)
 
                 if (CameraShake.Instance != null)
                 {
@@ -218,7 +230,19 @@ public class GameManager : MonoBehaviour
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    hit.GetComponent<StrongEnemyAI>().TakeDamage(CalcDamage(30.0F));
+                    int damage = CalcDamage(30.0F);
+                    StrongEnemyAI strongEnemy = hit.GetComponent<StrongEnemyAI>();
+                    if (strongEnemy != null)
+                    {
+                        strongEnemy.TakeDamage(damage);
+                        continue;
+                    }
+
+                    UnitStats normalEnemy = hit.GetComponent<UnitStats>();
+                    if (normalEnemy != null)
+                    {
+                        normalEnemy.TakeDamage(damage);
+                    }
                 }
             }
 
@@ -307,35 +331,45 @@ public class GameManager : MonoBehaviour
                         stat.TakeDamage(Mathf.RoundToInt(sacrifice));
                         totalSacrificedHP += sacrifice;
 
-                        // ???�수 ?�펙??
+                        // ???≪닔 ?댄럺??
                     }
                 }
             }
 
             bool h = false;
-            Collider2D[] enemies = Physics2D.OverlapCircleAll(center, radius);
+            float finalDamage = 10.0F + totalSacrificedHP * damageMultiplier;
+            int computedDamage = CalcDamage(finalDamage);
             foreach (var hit in hits)
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    float finalDamage = 10.0F + totalSacrificedHP * damageMultiplier;
-
-                    foreach (var col in enemies)
+                    bool damaged = false;
+                    StrongEnemyAI enemy = hit.GetComponent<StrongEnemyAI>();
+                    if (enemy != null)
                     {
-                        StrongEnemyAI enemy = col.GetComponent<StrongEnemyAI>();
-                        if (enemy != null)
+                        enemy.TakeDamage(computedDamage);
+                        damaged = true;
+                    }
+                    else
+                    {
+                        UnitStats normalEnemy = hit.GetComponent<UnitStats>();
+                        if (normalEnemy != null)
                         {
-                            enemy.TakeDamage(Mathf.RoundToInt(CalcDamage(finalDamage)));
+                            normalEnemy.TakeDamage(computedDamage);
+                            damaged = true;
                         }
                     }
 
-                    GameObject go1 = (GameObject)Instantiate(Resources.Load("blood_spt"), playerObject.transform.position, Quaternion.identity);
-                    GameObject go2 = (GameObject)Instantiate(Resources.Load("blood_spt"), playerObject.transform.position, Quaternion.identity);
-                    go2.transform.Rotate(Vector3.forward, 180.0F);
-                    Destroy(go1, 0.5F);
-                    Destroy(go2, 0.5F);
+                    if (damaged)
+                    {
+                        GameObject go1 = (GameObject)Instantiate(Resources.Load("blood_spt"), playerObject.transform.position, Quaternion.identity);
+                        GameObject go2 = (GameObject)Instantiate(Resources.Load("blood_spt"), playerObject.transform.position, Quaternion.identity);
+                        go2.transform.Rotate(Vector3.forward, 180.0F);
+                        Destroy(go1, 0.5F);
+                        Destroy(go2, 0.5F);
 
-                    h = true;
+                        h = true;
+                    }
                 }
             }
 
@@ -414,14 +448,17 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            for (int i = 0; i < PlayerStatData.SkillCount - 1; ++i)
+            for (int i = PlayerStatData.SkillCount - 1; i > 0; --i)
             {
-                playerSkillStat.currentSkills[i + 1] = playerSkillStat.currentSkills[i];
+                playerSkillStat.currentSkills[i] = playerSkillStat.currentSkills[i - 1];
             }
 
-            playerSkillStat.currentSkills[0].type = skillType;
-            playerSkillStat.currentSkills[0].sprite = sprite;
-            playerSkillStat.currentSkills[0].cost = cost;
+            playerSkillStat.currentSkills[0] = new SkillData
+            {
+                type = skillType,
+                sprite = sprite,
+                cost = cost
+            };
         }
 
         UpdateImage();
