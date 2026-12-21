@@ -3,24 +3,24 @@ using UnityEngine;
 
 public class EvilWizardPatterns : MonoBehaviour
 {
-    // ½Ì±ÛÅæÀ¸·Î ¸¸µé¾î¼­ ½±°Ô Á¢±ÙÇÏ°Ô ÇÔ (¼±ÅÃ»çÇ×, ±âÁ¸ ¹æ½Ä µû¸§)
+    // ì‹±ê¸€í†¤ìœ¼ë¡œ ë§Œë“¤ì–´ì„œ ì‰½ê²Œ ì ‘ê·¼í•˜ê²Œ í•¨ (ì„ íƒì‚¬í•­, ê¸°ì¡´ ë°©ì‹ ë”°ë¦„)
     public static EvilWizardPatterns Instance { get; private set; }
 
     [Header("Prefabs")]
     public GameObject shockwavePrefab;
-    //public GameObject groundSmashVFX; // Äô! ÀÌÆåÆ®
+    //public GameObject groundSmashVFX; // ì¿µ! ì´í™íŠ¸
 
     [Header("Animation Triggers")]
-    public string animAttack1 = "doAttack1"; // ¿Ã·ÁÄ¡±â
-    public string animAttack2 = "doAttack2"; // ³»·ÁÄ¡±â
+    public string animAttack1 = "doAttack1"; // ì˜¬ë ¤ì¹˜ê¸°
+    public string animAttack2 = "doAttack2"; // ë‚´ë ¤ì¹˜ê¸°
     public string animJump = "doJump";
     public string animFall = "doFall";
     public string animLand = "doLand";
 
     [Header("Jump Attack Settings")]
-    public float jumpHeight = 8f; // È­¸é À§·Î ¿Ã¶ó°¥ ³ôÀÌ
-    public float jumpSpeed = 1f; // ¿Ã¶ó°¡´Â ½Ã°£
-    public float fallSpeed = 0.3f; // ³»·Á¿À´Â ½Ã°£ (ºü¸£°Ô)
+    public float jumpHeight = 8f; // í™”ë©´ ìœ„ë¡œ ì˜¬ë¼ê°ˆ ë†’ì´
+    public float jumpSpeed = 1f; // ì˜¬ë¼ê°€ëŠ” ì‹œê°„
+    public float fallSpeed = 0.3f; // ë‚´ë ¤ì˜¤ëŠ” ì‹œê°„ (ë¹ ë¥´ê²Œ)
 
     void Awake()
     {
@@ -28,27 +28,27 @@ public class EvilWizardPatterns : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // ¡Ú StrongEnemyAI°¡ È£ÃâÇÒ ¸ŞÀÎ ÆĞÅÏ ÇÔ¼ö
-    // º¸½ºÀÇ Á¤º¸(Transform, RB, Animator)¿Í ÇÃ·¹ÀÌ¾î À§Ä¡°¡ ÇÊ¿äÇÔ
+    // â˜… StrongEnemyAIê°€ í˜¸ì¶œí•  ë©”ì¸ íŒ¨í„´ í•¨ìˆ˜
+    // ë³´ìŠ¤ì˜ ì •ë³´(Transform, RB, Animator)ì™€ í”Œë ˆì´ì–´ ìœ„ì¹˜ê°€ í•„ìš”í•¨
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform playerTR)
     {
-        // ÆĞÅÏ ·£´ı ¼±ÅÃ (0: Á¡ÇÁ ÆĞÅÏ, 1: ±ÙÁ¢ ÄŞº¸ 1, 2: ±ÙÁ¢ ÄŞº¸ 2)
+        // íŒ¨í„´ ëœë¤ ì„ íƒ (0: ì í”„ íŒ¨í„´, 1: ê·¼ì ‘ ì½¤ë³´ 1, 2: ê·¼ì ‘ ì½¤ë³´ 2)
         int patternSelect = Random.Range(0, 3);
 
         switch (patternSelect)
         {
-            case 0: // Á¡ÇÁ Äô! Ãæ°İÆÄ ÆĞÅÏ
+            case 0: // ì í”„ ì¿µ! ì¶©ê²©íŒŒ íŒ¨í„´
                 yield return StartCoroutine(JumpSmashPattern(anim, bossTR, bossRB, playerTR));
                 break;
-            case 1: // ±ÙÁ¢ ÄŞº¸ (¿Ã·ÁÄ¡±â -> ³»·ÁÄ¡±â)
+            case 1: // ê·¼ì ‘ ì½¤ë³´ (ì˜¬ë ¤ì¹˜ê¸° -> ë‚´ë ¤ì¹˜ê¸°)
                 anim.SetTrigger(animAttack1);
-                yield return new WaitForSeconds(1.0f); // ¾Ö´Ï¸ŞÀÌ¼Ç ½Ã°£ ´ë±â
+                yield return new WaitForSeconds(1.0f); // ì• ë‹ˆë©”ì´ì…˜ ì‹œê°„ ëŒ€ê¸°
                 anim.SetTrigger(animAttack2);
                 yield return new WaitForSeconds(1.2f);
                 anim.SetTrigger(animAttack2);
                 yield return new WaitForSeconds(1.2f);
                 break;
-            case 2: // ±ÙÁ¢ ÄŞº¸ (³»·ÁÄ¡±â -> ¿Ã·ÁÄ¡±â)
+            case 2: // ê·¼ì ‘ ì½¤ë³´ (ë‚´ë ¤ì¹˜ê¸° -> ì˜¬ë ¤ì¹˜ê¸°)
                 anim.SetTrigger(animAttack2);
                 yield return new WaitForSeconds(1.2f);
                 anim.SetTrigger(animAttack1);
@@ -61,16 +61,16 @@ public class EvilWizardPatterns : MonoBehaviour
         }
     }
 
-    // === ¼¼ºÎ Á¡ÇÁ ÆĞÅÏ ·ÎÁ÷ ===
+    // === ì„¸ë¶€ ì í”„ íŒ¨í„´ ë¡œì§ ===
     IEnumerator JumpSmashPattern(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform playerTR)
     {
-        // 1. Á¡ÇÁ ½ÃÀÛ (¹°¸® ²ô±â)
+        // 1. ì í”„ ì‹œì‘ (ë¬¼ë¦¬ ë„ê¸°)
         bossRB.bodyType = RigidbodyType2D.Kinematic;
         bossRB.linearVelocity = Vector2.zero;
         anim.SetTrigger(animJump);
 
         Vector3 startPos = bossTR.position;
-        Vector3 targetTopPos = startPos + Vector3.up * jumpHeight; // È­¸é ¹Û ¸ñÇ¥Á¡
+        Vector3 targetTopPos = startPos + Vector3.up * jumpHeight; // í™”ë©´ ë°– ëª©í‘œì 
 
         float elapsed = 0f;
         while (elapsed < jumpSpeed)
@@ -80,16 +80,16 @@ public class EvilWizardPatterns : MonoBehaviour
             yield return null;
         }
 
-        // 2. °øÁß ´ë±â ¹× ÇÃ·¹ÀÌ¾î ÃßÀû
+        // 2. ê³µì¤‘ ëŒ€ê¸° ë° í”Œë ˆì´ì–´ ì¶”ì 
         //yield return new WaitForSeconds(0.5f);
         //if (playerTR != null)
         //{
         //    bossTR.position = new Vector3(playerTR.position.x, bossTR.position.y, bossTR.position.z);
         //}
 
-        // 3. °­ÇÏ ½ÃÀÛ
+        // 3. ê°•í•˜ ì‹œì‘
         anim.SetTrigger(animFall);
-        Vector3 targetGroundPos = new Vector3(bossTR.position.x, startPos.y, bossTR.position.z); // ¿ø·¡ ¹Ù´Ú ³ôÀÌ·Î
+        Vector3 targetGroundPos = new Vector3(bossTR.position.x, startPos.y, bossTR.position.z); // ì›ë˜ ë°”ë‹¥ ë†’ì´ë¡œ
 
         elapsed = 0f;
         while (elapsed < fallSpeed)
@@ -98,18 +98,18 @@ public class EvilWizardPatterns : MonoBehaviour
             elapsed += Time.deltaTime;
             yield return null;
         }
-        bossTR.position = targetGroundPos; // À§Ä¡ º¸Á¤
+        bossTR.position = targetGroundPos; // ìœ„ì¹˜ ë³´ì •
 
-        // 4. ÂøÁö Äô!
+        // 4. ì°©ì§€ ì¿µ!
         anim.SetTrigger(animLand);
         //if (groundSmashVFX != null) Instantiate(groundSmashVFX, bossTR.position, Quaternion.identity);
-        if (CameraShake.Instance != null) CameraShake.Instance.Shake(0.2f, 0.3f); // È­¸é Èçµé¸²
+        if (CameraShake.Instance != null) CameraShake.Instance.Shake(0.2f, 0.3f); // í™”ë©´ í”ë“¤ë¦¼
 
-        // 5. Ãæ°İÆÄ 3¹æ ¹ß»ç
-        yield return new WaitForSeconds(0.3f); // ÂøÁö ¸ğ¼Ç ÈÄµô
+        // 5. ì¶©ê²©íŒŒ 3ë°© ë°œì‚¬
+        yield return new WaitForSeconds(0.3f); // ì°©ì§€ ëª¨ì…˜ í›„ë”œ
 
-        // ÇÃ·¹ÀÌ¾î ¹æÇâ È®ÀÎ
-        float dirX = (playerTR.position.x > bossTR.position.x) ? 1f : -1f;
+        // í”Œë ˆì´ì–´ ë°©í–¥ í™•ì¸
+        float dirX = (playerTR != null && playerTR.position.x > bossTR.position.x) ? 1f : -1f;
         Quaternion shootRot = (dirX > 0) ? Quaternion.Euler(0, 0, 0) : Quaternion.Euler(0, 180, 0);
 
         StrongEnemyAI bossAI = bossTR.GetComponent<StrongEnemyAI>();
@@ -119,11 +119,11 @@ public class EvilWizardPatterns : MonoBehaviour
             Vector3 spawnPos = bossTR.position + Vector3.down * 0.5f;
             GameObject waveObj = Instantiate(shockwavePrefab, spawnPos, shootRot);
 
-            // ¡Ú ¼öÁ¤: Initialize È£ÃâÇÒ ¶§ bossAI¸¦ °°ÀÌ ³Ñ°ÜÁİ´Ï´Ù!
+            // â˜… ìˆ˜ì •: Initialize í˜¸ì¶œí•  ë•Œ bossAIë¥¼ ê°™ì´ ë„˜ê²¨ì¤ë‹ˆë‹¤!
             Shockwave waveScript = waveObj.GetComponent<Shockwave>();
             if (waveScript != null && bossAI != null)
             {
-                // shootRot°¡ 0ÀÌ¸é ¿À¸¥ÂÊ(Vector2.right), 180ÀÌ¸é ¿ŞÂÊ(Vector2.left)
+                // shootRotê°€ 0ì´ë©´ ì˜¤ë¥¸ìª½(Vector2.right), 180ì´ë©´ ì™¼ìª½(Vector2.left)
                 Vector2 dir = (shootRot.eulerAngles.y == 0) ? Vector2.right : Vector2.left;
                 waveScript.Initialize(dir, bossAI);
             }
@@ -131,7 +131,7 @@ public class EvilWizardPatterns : MonoBehaviour
             yield return new WaitForSeconds(0.75f);
         }
 
-        // 6. ÆĞÅÏ Á¾·á (¹°¸® ÄÑ±â)
+        // 6. íŒ¨í„´ ì¢…ë£Œ (ë¬¼ë¦¬ ì¼œê¸°)
         yield return new WaitForSeconds(0.5f);
         bossRB.bodyType = RigidbodyType2D.Dynamic;
     }

@@ -28,6 +28,7 @@ public class GradientAnimator : MonoBehaviour
 
     private IDRecognizer idRcgnzr;
     private BSP bspPointer;
+    private uint lastAppliedVisit = uint.MaxValue;
 
     void Start()
     {
@@ -37,30 +38,54 @@ public class GradientAnimator : MonoBehaviour
         idRcgnzr = transform.parent.GetComponent<IDRecognizer>();
         bspPointer = GameObject.Find("BSPSystem").GetComponent<BSP>();
 
-        // Mat
-        nodeOuterMat = new Material(nodeShaderOuterImage.material);
-        nodeShaderOuterImage.material = nodeOuterMat;
+        // Mat (이미 ConvertOn 등으로 생성된 인스턴스가 있으면 재사용)
+        if (nodeOuterMat == null && nodeShaderOuterImage != null)
+        {
+            nodeOuterMat = new Material(nodeShaderOuterImage.material);
+            nodeShaderOuterImage.material = nodeOuterMat;
+        }
 
-        nodeInnerMat = new Material(nodeShaderInnerImage.material);
-        nodeShaderInnerImage.material = nodeInnerMat;
+        if (nodeInnerMat == null && nodeShaderInnerImage != null)
+        {
+            nodeInnerMat = new Material(nodeShaderInnerImage.material);
+            nodeShaderInnerImage.material = nodeInnerMat;
+        }
 
-        lineOuterMat = new Material(lineShaderOuterImage.material);
-        lineShaderOuterImage.material = lineOuterMat;
+        if (lineOuterMat == null && lineShaderOuterImage != null)
+        {
+            lineOuterMat = new Material(lineShaderOuterImage.material);
+            lineShaderOuterImage.material = lineOuterMat;
+        }
 
-        lineInnerMat = new Material(lineShaderInnerImage.material);
-        lineShaderInnerImage.material = lineInnerMat;
+        if (lineInnerMat == null && lineShaderInnerImage != null)
+        {
+            lineInnerMat = new Material(lineShaderInnerImage.material);
+            lineShaderInnerImage.material = lineInnerMat;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (nodeOuterMat != null) Destroy(nodeOuterMat);
+        if (nodeInnerMat != null) Destroy(nodeInnerMat);
+        if (lineOuterMat != null) Destroy(lineOuterMat);
+        if (lineInnerMat != null) Destroy(lineInnerMat);
     }
 
     private void Update()
     {
         if (currTime >= maxTime)
         {
+            if (idRcgnzr == null || idRcgnzr.visit == lastAppliedVisit)
+                return;
+
             if (idRcgnzr.visit == 0)
             {
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", 0);
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", 0);
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderOuterImage, ref lineOuterMat, "_visitMode", 0);
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", 0);
+                lastAppliedVisit = 0;
             }
             else if (idRcgnzr.visit == 1)
             {
@@ -68,6 +93,7 @@ public class GradientAnimator : MonoBehaviour
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", 2);
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderOuterImage, ref lineOuterMat, "_visitMode", 2);
                 MaterialInstanceUtility.BindMaterialInstanceInt(ref lineShaderInnerImage, ref lineInnerMat, "_visitMode", 2);
+                lastAppliedVisit = 1;
             }
         }
         else if(proceed < 1.0F)
@@ -75,7 +101,7 @@ public class GradientAnimator : MonoBehaviour
             currTime += Time.unscaledDeltaTime;
             proceed = currTime / maxTime;
 
-            // �̰� �� �ȵǴ��� �𸣰ڳ׿�..
+            // 이게 왜 안되는진 모르겠네요..
             //MaterialInstanceUtility.BindMaterialInstanceFloat(ref nodeShaderOuterImage, ref nodeOuterMat, "_proceed", proceed);
             //MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderOuterImage, ref lineOuterMat, "_proceed", proceed);
             //MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderInnerImage, ref lineInnerMat, "_proceed", proceed);
@@ -102,6 +128,7 @@ public class GradientAnimator : MonoBehaviour
         GameManager.Instance.playerStats.SpendGold(skillStat.money);
 
         currTime = 0.0F;
+        lastAppliedVisit = uint.MaxValue;
 
         MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderOuterImage, ref nodeOuterMat, "_visitMode", 1);
         MaterialInstanceUtility.BindMaterialInstanceInt(ref nodeShaderInnerImage, ref nodeInnerMat, "_visitMode", 2);
@@ -130,6 +157,7 @@ public class GradientAnimator : MonoBehaviour
 
     public void ConvertOn(int visitMode)
     {
+        lastAppliedVisit = uint.MaxValue;
         MaterialInstanceUtility.BindMaterialInstanceFloat(ref nodeShaderOuterImage, ref nodeOuterMat, "_proceed", 1.0F);
         MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderOuterImage, ref lineOuterMat, "_proceed", 1.0F);
         MaterialInstanceUtility.BindMaterialInstanceFloat(ref lineShaderInnerImage, ref lineInnerMat, "_proceed", 1.0F);

@@ -7,47 +7,55 @@ using UnityEngine.SceneManagement;
 public class StoryManager : MonoBehaviour
 {
     [Header("UI Reference")]
-    public Image displayImage; // ÀÌ¹ÌÁö¸¦ ¶ç¿ï UI Image
+    public Image displayImage; // ì´ë¯¸ì§€ë¥¼ ë„ìš¸ UI Image
 
-    // ¡Ú¡Ú¡Ú [¼öÁ¤] Header¸¦ ¿©±â¼­ Áö¿ü½À´Ï´Ù! ¡Ú¡Ú¡Ú
-    // ÀÎ½ºÆåÅÍ¿¡¼­ ½ºÅ×ÀÌÁöº°·Î ÀÌ¹ÌÁö ¸®½ºÆ®¸¦ °ü¸®ÇÏ±â À§ÇÑ Å¬·¡½º
+    // â˜…â˜…â˜… [ìˆ˜ì •] Headerë¥¼ ì—¬ê¸°ì„œ ì§€ì› ìŠµë‹ˆë‹¤! â˜…â˜…â˜…
+    // ì¸ìŠ¤í™í„°ì—ì„œ ìŠ¤í…Œì´ì§€ë³„ë¡œ ì´ë¯¸ì§€ ë¦¬ìŠ¤íŠ¸ë¥¼ ê´€ë¦¬í•˜ê¸° ìœ„í•œ í´ë˜ìŠ¤
     [System.Serializable]
     public class StageStoryData
     {
-        public string stageName; // ±¸ºĞÀ» À§ÇÑ ÀÌ¸§ (¿¹: Stage 1)
-        public List<Sprite> storyImages; // ÇØ´ç ½ºÅ×ÀÌÁöÀÇ ½ºÅä¸® ÀÌ¹ÌÁöµé
+        public string stageName; // êµ¬ë¶„ì„ ìœ„í•œ ì´ë¦„ (ì˜ˆ: Stage 1)
+        public List<Sprite> storyImages; // í•´ë‹¹ ìŠ¤í…Œì´ì§€ì˜ ìŠ¤í† ë¦¬ ì´ë¯¸ì§€ë“¤
     }
 
-    // ¡Ú¡Ú¡Ú [¼öÁ¤] Header¸¦ ¿©±â·Î ¿Å°å½À´Ï´Ù! (º¯¼ö ¹Ù·Î À§) ¡Ú¡Ú¡Ú
+    // â˜…â˜…â˜… [ìˆ˜ì •] Headerë¥¼ ì—¬ê¸°ë¡œ ì˜®ê²¼ìŠµë‹ˆë‹¤! (ë³€ìˆ˜ ë°”ë¡œ ìœ„) â˜…â˜…â˜…
     [Header("Story Data")]
-    public List<StageStoryData> allStageStories; // ÀüÃ¼ ½ºÅ×ÀÌÁö ½ºÅä¸® ¸ñ·Ï
+    public List<StageStoryData> allStageStories; // ì „ì²´ ìŠ¤í…Œì´ì§€ ìŠ¤í† ë¦¬ ëª©ë¡
 
     [Header("Next Scene Settings")]
-    public string nextSceneName = "StageSelectScene"; // ½ºÅä¸® ³¡³ª°í ³Ñ¾î°¥ ¾À ÀÌ¸§
+    public string nextSceneName = "StageSelectScene"; // ìŠ¤í† ë¦¬ ëë‚˜ê³  ë„˜ì–´ê°ˆ ì”¬ ì´ë¦„
 
-    private Queue<Sprite> currentSequence = new Queue<Sprite>(); // ÇöÀç ÁøÇà ÁßÀÎ ÀÌ¹ÌÁö Å¥
+    private Queue<Sprite> currentSequence = new Queue<Sprite>(); // í˜„ì¬ ì§„í–‰ ì¤‘ì¸ ì´ë¯¸ì§€ í
+    private int playingStoryIndex = 0;
 
     void Start()
     {
-        // 1. ÇöÀç ½ºÅ×ÀÌÁö Á¤º¸ °¡Á®¿À±â (ProgramStarter)
-        int currentStageIndex = 0;
+        // 1. í˜„ì¬ ìŠ¤í…Œì´ì§€ ì •ë³´ ê°€ì ¸ì˜¤ê¸° (ProgramStarter)
+        int unlockedStage = 0;
 
         if (ProgramStarter.Instance != null)
         {
-            currentStageIndex = ProgramStarter.Instance.GetUnlockedStageData();
+            unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
         }
         else
         {
-            Debug.LogWarning("ProgramStarter°¡ ¾ø½À´Ï´Ù. Å×½ºÆ®¸¦ À§ÇØ 0¹ø(Ã¹¹øÂ°) ½ºÅä¸®¸¦ Àç»ıÇÕ´Ï´Ù.");
+            Debug.LogWarning("ProgramStarterê°€ ì—†ìŠµë‹ˆë‹¤. í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ 0ë²ˆ(ì²«ë²ˆì§¸) ìŠ¤í† ë¦¬ë¥¼ ì¬ìƒí•©ë‹ˆë‹¤.");
         }
 
-        // 2. ÇØ´ç ½ºÅ×ÀÌÁöÀÇ ½ºÅä¸® ·Îµå
-        LoadStory(currentStageIndex);
+        if (unlockedStage == 0)
+            playingStoryIndex = 0;
+        else if (MoveScene.currentStage > 0)
+            playingStoryIndex = MoveScene.currentStage;
+        else
+            playingStoryIndex = unlockedStage;
+
+        // 2. í•´ë‹¹ ìŠ¤í…Œì´ì§€ì˜ ìŠ¤í† ë¦¬ ë¡œë“œ
+        LoadStory(playingStoryIndex);
     }
 
     void Update()
     {
-        // 3. ½ºÆäÀÌ½º¹Ù ¶Ç´Â ¸¶¿ì½º ¿ŞÂÊ Å¬¸¯ ½Ã ´ÙÀ½ ÀÌ¹ÌÁö
+        // 3. ìŠ¤í˜ì´ìŠ¤ë°” ë˜ëŠ” ë§ˆìš°ìŠ¤ ì™¼ìª½ í´ë¦­ ì‹œ ë‹¤ìŒ ì´ë¯¸ì§€
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
         {
             if (SoundManager.Instance != null)
@@ -58,15 +66,15 @@ public class StoryManager : MonoBehaviour
 
     void LoadStory(int stageIndex)
     {
-        // ÀÎµ¦½º ¹üÀ§ Ã¼Å© (µ¥ÀÌÅÍ°¡ ¾øÀ¸¸é ½ÇÇà ¾È ÇÔ)
+        // ì¸ë±ìŠ¤ ë²”ìœ„ ì²´í¬ (ë°ì´í„°ê°€ ì—†ìœ¼ë©´ ì‹¤í–‰ ì•ˆ í•¨)
         if (stageIndex < 0 || stageIndex >= allStageStories.Count)
         {
-            Debug.LogError($"½ºÅ×ÀÌÁö {stageIndex}¿¡ ÇØ´çÇÏ´Â ½ºÅä¸® µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù! ÀÎ½ºÆåÅÍ¸¦ È®ÀÎÇÏ¼¼¿ä.");
-            EndStory(); // µ¥ÀÌÅÍ ¾øÀ¸¸é ¹Ù·Î °ÔÀÓ ½ÃÀÛ
+            Debug.LogError($"ìŠ¤í…Œì´ì§€ {stageIndex}ì— í•´ë‹¹í•˜ëŠ” ìŠ¤í† ë¦¬ ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤! ì¸ìŠ¤í™í„°ë¥¼ í™•ì¸í•˜ì„¸ìš”.");
+            EndStory(); // ë°ì´í„° ì—†ìœ¼ë©´ ë°”ë¡œ ê²Œì„ ì‹œì‘
             return;
         }
 
-        // ÇØ´ç ½ºÅ×ÀÌÁöÀÇ ÀÌ¹ÌÁö ¸®½ºÆ®¸¦ Å¥(Queue)¿¡ ´ã±â
+        // í•´ë‹¹ ìŠ¤í…Œì´ì§€ì˜ ì´ë¯¸ì§€ ë¦¬ìŠ¤íŠ¸ë¥¼ í(Queue)ì— ë‹´ê¸°
         List<Sprite> selectedImages = allStageStories[stageIndex].storyImages;
 
         currentSequence.Clear();
@@ -75,13 +83,13 @@ public class StoryManager : MonoBehaviour
             currentSequence.Enqueue(img);
         }
 
-        // Ã¹ ¹øÂ° ÀÌ¹ÌÁö º¸¿©ÁÖ±â
+        // ì²« ë²ˆì§¸ ì´ë¯¸ì§€ ë³´ì—¬ì£¼ê¸°
         ShowNextImage();
     }
 
     void ShowNextImage()
     {
-        // º¸¿©ÁÙ ÀÌ¹ÌÁö°¡ ³²¾Ò´Ù¸é
+        // ë³´ì—¬ì¤„ ì´ë¯¸ì§€ê°€ ë‚¨ì•˜ë‹¤ë©´
         if (currentSequence.Count > 0)
         {
             Sprite nextSprite = currentSequence.Dequeue();
@@ -89,28 +97,37 @@ public class StoryManager : MonoBehaviour
         }
         else
         {
-            // ÀÌ¹ÌÁö¸¦ ´Ù ºÃ´Ù¸é ½ºÅä¸® Á¾·á
+            // ì´ë¯¸ì§€ë¥¼ ë‹¤ ë´¤ë‹¤ë©´ ìŠ¤í† ë¦¬ ì¢…ë£Œ
             EndStory();
         }
     }
 
     void EndStory()
     {
-        int s = ProgramStarter.Instance.GetUnlockedStageData();
+        if (ProgramStarter.Instance == null)
+        {
+            SceneManager.LoadScene(nextSceneName);
+            return;
+        }
 
-        if (s == 0)
+        int unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
+
+        if (playingStoryIndex == 0)
         {
             SceneManager.LoadScene("TutorialScene");
             return;
         }
-        if (s == 5)
+        if (playingStoryIndex == 5)
         {
             SceneManager.LoadScene("CreditScene");
             return;
         }
 
-        Debug.Log("½ºÅä¸® Á¾·á! °ÔÀÓ ¾ÀÀ¸·Î ÀÌµ¿ÇÕ´Ï´Ù." + s);
-        ProgramStarter.Instance.SaveUnlockedStageData(s + 1);
+        Debug.Log("ìŠ¤í† ë¦¬ ì¢…ë£Œ! ê²Œì„ ì”¬ìœ¼ë¡œ ì´ë™í•©ë‹ˆë‹¤." + playingStoryIndex);
+        if (playingStoryIndex == unlockedStage && unlockedStage < 5)
+        {
+            ProgramStarter.Instance.SaveUnlockedStageData(unlockedStage + 1);
+        }
         SceneManager.LoadScene(nextSceneName);
     }
 }

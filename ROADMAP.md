@@ -53,16 +53,16 @@
 
 **목표:** 스테이지 1~5 전체를 정상적으로 클리어·저장할 수 있고, 성능 저하가 없는 상태 확보
 
-- [ ] **1-1. 보스 프리팹 태그 누락 수정**
+- [x] **1-1. 보스 프리팹 태그 누락 수정**
   - 대상: `Assets/Sprites/BOSS/KingSkeleton/KingSkeleton.prefab`, `Assets/Sprites/BOSS/NIghtBorne/NightBornePrefab.prefab`
   - 내용: Collider2D가 부착된 보스 오브젝트 태그를 `Untagged` → `Enemy`로 지정하여 액티브 스킬 4종 판정 정상화
-- [ ] **1-2. 젬(Gem) 저장 누락 방지**
+- [x] **1-2. 젬(Gem) 저장 누락 방지**
   - 대상: `Assets/Scripts/GameManager.cs` (`AddGem`), `Assets/Scripts/Enemy/enemy_strong/StrongEnemyAI.cs` (`Die`), `Assets/UI/Scripts/MoveScene.cs`
   - 내용: 보스 처치(`IsGameCleared = true`) 시점 및 클리어 후 씬 이동 시점에 누적 `gem`이 반드시 `ProgramStarter.Instance.SaveGemData(gem)`로 저장되도록 보강 (보스 드랍 젬을 추가로 줍지 않아도 기존 획득 젬 유지)
-- [ ] **1-3. 스테이지 중복 해금 버그 수정**
+- [x] **1-3. 스테이지 중복 해금 버그 수정**
   - 대상: `Assets/Scripts/StoryManager.cs`, `Assets/UI/Scripts/MoveScene.cs`
   - 내용: 이미 클리어한 스테이지를 재도전해도 `UnlockedStage`가 증가하지 않도록 `MoveScene.currentStage == UnlockedStage` 조건 검증 및 현재 클리어 스테이지 기준 스토리 재생
-- [ ] **1-4. 보스 패턴 핵심 결함 수정**
+- [x] **1-4. 보스 패턴 핵심 결함 수정**
   - **Betrayer (Stage 3):** `Assets/Sprites/BOSS/Betrayer/ChargeProjectile.cs`, `Assets/Sprites/BOSS/Betrayer/BetrayerPatterns.cs`, `Assets/Scenes/GameStageScene.unity`
     - `ChargeProjectile.Initialize`의 `-1.0f` 방향 반전 정리 (유성우가 위로 날아가는 버그 수정)
     - `forwardFirePoint`가 프리팹 에셋 Transform이 아닌 런타임 `bossTR` 좌표를 사용하도록 수정
@@ -80,13 +80,13 @@
     - Animator 파라미터 `Die` ↔ 코드 `"die"` 대소문자 일치
     - `Shockwave.Update()`를 `Space.World` 이동 + 양수 `speed`로 통일 (좌우 어느 방향이든 플레이어 방향으로 발사)
     - `JumpSmashPattern`의 `playerTR` null 체크 추가 및 파일명/클래스명 불일치(`EvilWizardBoss.cs` ↔ `EvilWizardPatterns`) 정리
-- [ ] **1-5. 강화 적 패턴 복구**
+- [x] **1-5. 강화 적 패턴 복구**
   - 대상: `Assets/Sprites/StrongEnemy/Werewolf/WerewolfPatterns.cs`, `Assets/Sprites/StrongEnemy/Gorgon/PoisonProjectile.cs`
   - 내용: Werewolf `JumpAssault` 도약 구간 동안 `Kinematic` 고정 해제, `PoisonProjectile`에 실제 투사체 이동 로직 추가
-- [ ] **1-6. 스킬트리 Material 메모리 누수 제거**
+- [x] **1-6. 스킬트리 Material 메모리 누수 제거**
   - 대상: `Assets/Scripts/GradientAnimator.cs`, `Assets/Scripts/MaterialInstanceUtility.cs`
   - 내용: `Update()`에서 매 프레임 `new Material(...)`을 호출하는 구조 제거 — `Start()`에서 1회 생성한 Material 인스턴스를 재사용하고, 상태(`visit`)가 바뀔 때만 셰이더 프로퍼티 갱신
-- [ ] **1-7. 스킬 데미지·방어력 공식 정상화**
+- [x] **1-7. 스킬 데미지·방어력 공식 정상화**
   - 대상: `Assets/Scripts/GameManager.cs` (`CalcDamage`, `IRPhase`), `Assets/Scripts/Player/PlayerStats.cs` (`TakeDamage`)
   - 내용:
     - `CalcDamage`에서 `atk`와 `parryComboCount`가 곱해져 한쪽이 0이면 보너스가 0이 되는 문제 분리

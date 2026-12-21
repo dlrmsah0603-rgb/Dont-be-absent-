@@ -14,13 +14,20 @@ public class AutoSelector : MonoBehaviour
 
     void Start()
     {
-        myImage = GetComponent<Image>();
+        if (myImage == null)
+            myImage = GetComponent<Image>();
 
-        int idx = Random.Range(0, sprites.Length);
-        myMaterial = new Material(myImage.material);
-        myMaterial.SetTexture("_BaseMap", sprites[idx].texture);
+        if (skillStat == null && sprites != null && sprites.Length > 0)
+        {
+            int idx = Random.Range(0, sprites.Length);
+            MaterialInstanceUtility.BindMaterialInstanceTexture(ref myImage, ref myMaterial, "_BaseMap", sprites[idx].texture);
+        }
+    }
 
-        myMaterial = myImage.material;
+    private void OnDestroy()
+    {
+        if (myMaterial != null)
+            Destroy(myMaterial);
     }
 
     public void UploadSprite(SkillStatData stat)

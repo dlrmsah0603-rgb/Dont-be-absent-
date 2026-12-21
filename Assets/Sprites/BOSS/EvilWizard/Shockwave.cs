@@ -2,66 +2,66 @@ using UnityEngine;
 
 public class Shockwave : MonoBehaviour
 {
-    [Header("¼³Á¤")]
+    [Header("ì„¤ì •")]
     public float speed = 8f;
     public float lifeTime = 3f;
 
-    [Header("Å¸°Ù ·¹ÀÌ¾î (ÇÊ¼ö ¼³Á¤!)")]
-    // ¡Ú ¾î¶² ·¹ÀÌ¾î¿Í Ãæµ¹ÇßÀ» ¶§ º¸½º¿¡°Ô º¸°íÇÒÁö °áÁ¤ (Player ²À Ã¼Å©!)
+    [Header("íƒ€ê²Ÿ ë ˆì´ì–´ (í•„ìˆ˜ ì„¤ì •!)")]
+    // â˜… ì–´ë–¤ ë ˆì´ì–´ì™€ ì¶©ëŒí–ˆì„ ë•Œ ë³´ìŠ¤ì—ê²Œ ë³´ê³ í• ì§€ ê²°ì • (Player ê¼­ ì²´í¬!)
     public LayerMask targetLayers;
 
-    [Header("ÀÌÆåÆ®")]
-    public GameObject hitVFX; // Å¸°İ ¼º°ø ½Ã ÀÌÆåÆ®
+    [Header("ì´í™íŠ¸")]
+    public GameObject hitVFX; // íƒ€ê²© ì„±ê³µ ì‹œ ì´í™íŠ¸
 
-    // ¡Ú Ãß°¡: ÀÌ Ãæ°İÆÄ¸¦ ½ğ º¸½º (ÁÖÀÎ´Ô)
-    // (publicÀÌÁö¸¸ ÀÎ½ºÆåÅÍ¿¡¼± ¼û±è, ÄÚµå·Î ¿¬°áÇÒ °ÍÀÓ)
+    // â˜… ì¶”ê°€: ì´ ì¶©ê²©íŒŒë¥¼ ìœ ë³´ìŠ¤ (ì£¼ì¸ë‹˜)
+    // (publicì´ì§€ë§Œ ì¸ìŠ¤í™í„°ì—ì„  ìˆ¨ê¹€, ì½”ë“œë¡œ ì—°ê²°í•  ê²ƒì„)
     [HideInInspector]
     public StrongEnemyAI ownerBoss;
 
     private Vector2 direction;
-    private bool hasHit = false; // Áßº¹ Å¸°İ ¹æÁö¿ë
+    private bool hasHit = false; // ì¤‘ë³µ íƒ€ê²© ë°©ì§€ìš©
 
-    // ÃÊ±âÈ­ ÇÔ¼ö (ÀÌÁ¦ º¸½º Á¤º¸µµ ¹Ş½À´Ï´Ù)
+    // ì´ˆê¸°í™” í•¨ìˆ˜ (ì´ì œ ë³´ìŠ¤ ì •ë³´ë„ ë°›ìŠµë‹ˆë‹¤)
     public void Initialize(Vector2 dir, StrongEnemyAI boss)
     {
         direction = dir;
-        this.ownerBoss = boss; // ÁÖÀÎ ¼³Á¤
+        this.ownerBoss = boss; // ì£¼ì¸ ì„¤ì •
 
-        // ¹æÇâ¿¡ µû¶ó ½ºÇÁ¶óÀÌÆ® ¹İÀü
+        // ë°©í–¥ì— ë”°ë¼ ìŠ¤í”„ë¼ì´íŠ¸ ë°˜ì „
         //if (direction.x < 0) transform.localScale = new Vector3(-1, 1, 1);
 
-        Destroy(gameObject, lifeTime); // ÀÏÁ¤ ½Ã°£ ÈÄ »èÁ¦
+        Destroy(gameObject, lifeTime); // ì¼ì • ì‹œê°„ í›„ ì‚­ì œ
     }
 
     void Update()
     {
-        // ÀÌµ¿
-        transform.Translate(direction * speed * Time.deltaTime);
+        // ì´ë™
+        transform.Translate(direction * speed * Time.deltaTime, Space.World);
     }
 
-    // Ãæµ¹ °¨Áö
+    // ì¶©ëŒ ê°ì§€
     void OnTriggerEnter2D(Collider2D other)
     {
-        // 1. ÀÌ¹Ì ´©±º°¡¸¦ ¶§·È°Å³ª, ÁÖÀÎÀÌ ¾øÀ¸¸é ¹«½Ã
+        // 1. ì´ë¯¸ ëˆ„êµ°ê°€ë¥¼ ë•Œë ¸ê±°ë‚˜, ì£¼ì¸ì´ ì—†ìœ¼ë©´ ë¬´ì‹œ
         if (hasHit || ownerBoss == null) return;
 
-        // 2. Ãæµ¹ÇÑ ¹°Ã¼°¡ Å¸°Ù ·¹ÀÌ¾î(¿¹: Player)¿¡ ¼ÓÇÏ´ÂÁö ºñÆ® ¿¬»êÀ¸·Î È®ÀÎ
+        // 2. ì¶©ëŒí•œ ë¬¼ì²´ê°€ íƒ€ê²Ÿ ë ˆì´ì–´(ì˜ˆ: Player)ì— ì†í•˜ëŠ”ì§€ ë¹„íŠ¸ ì—°ì‚°ìœ¼ë¡œ í™•ì¸
         if ((targetLayers.value & (1 << other.gameObject.layer)) > 0)
         {
-            hasHit = true; // Å¸°İ Ã³¸® ½ÃÀÛ
+            hasHit = true; // íƒ€ê²© ì²˜ë¦¬ ì‹œì‘
 
-            // ¡Ú ÇÙ½É: Ãæµ¹ÇÑ ´ë»óÀ» ¹è¿­¿¡ ´ã¾Æ¼­ º¸½º¿¡°Ô Ã³¸®¸¦ À§ÀÓ!
-            // (º¸½º°¡ ¾Ë¾Æ¼­ ÆĞ¸µ Ã¼Å©ÇÏ°í µ¥¹ÌÁö ÁÜ)
+            // â˜… í•µì‹¬: ì¶©ëŒí•œ ëŒ€ìƒì„ ë°°ì—´ì— ë‹´ì•„ì„œ ë³´ìŠ¤ì—ê²Œ ì²˜ë¦¬ë¥¼ ìœ„ì„!
+            // (ë³´ìŠ¤ê°€ ì•Œì•„ì„œ íŒ¨ë§ ì²´í¬í•˜ê³  ë°ë¯¸ì§€ ì¤Œ)
             ownerBoss.ApplyDamageToTargets(new Collider2D[] { other });
 
-            // 3. Å¸°İ ÀÌÆåÆ® »ı¼º
+            // 3. íƒ€ê²© ì´í™íŠ¸ ìƒì„±
             if (hitVFX != null)
             {
                 Instantiate(hitVFX, transform.position, Quaternion.identity);
             }
 
-            // 4. Ãæ°İÆÄ »èÁ¦ (ÇÑ ¸í¸¸ ¶§¸®°í »ç¶óÁü)
-            // ¸¸¾à °üÅëÇÏ°Ô ÇÏ°í ½ÍÀ¸¸é ÀÌ ÁÙÀ» Áö¿ì¼¼¿ä.
+            // 4. ì¶©ê²©íŒŒ ì‚­ì œ (í•œ ëª…ë§Œ ë•Œë¦¬ê³  ì‚¬ë¼ì§)
+            // ë§Œì•½ ê´€í†µí•˜ê²Œ í•˜ê³  ì‹¶ìœ¼ë©´ ì´ ì¤„ì„ ì§€ìš°ì„¸ìš”.
             Destroy(gameObject);
         }
     }

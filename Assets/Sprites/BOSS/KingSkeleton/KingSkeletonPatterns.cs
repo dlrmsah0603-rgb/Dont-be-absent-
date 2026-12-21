@@ -6,23 +6,23 @@ public class KingSkeletonPatterns : MonoBehaviour
     public static KingSkeletonPatterns Instance { get; private set; }
 
     [Header("Prefabs & Points")]
-    [Tooltip("¹ß»çÇÒ È­»ì ÇÁ¸®ÆÕ")]
+    [Tooltip("ë°œì‚¬í•  í™”ì‚´ í”„ë¦¬íŒ¹")]
     public GameObject arrowPrefab;
     
     private Transform bowFirePoint;
 
     [Header("Melee Settings")]
-    [Tooltip("±ÙÁ¢ °ø°İ ¹ßµ¿ °¡´ÉÇÑ ÃÖ´ë »ç°Å¸®")]
+    [Tooltip("ê·¼ì ‘ ê³µê²© ë°œë™ ê°€ëŠ¥í•œ ìµœëŒ€ ì‚¬ê±°ë¦¬")]
     public float meleeRange = 2.0f;
 
     [Header("Animation Triggers (Melee)")]
-    public string animAttack1 = "doAttack1"; // È¾º£±â
-    public string animAttack2 = "doAttack2"; // Âî¸£±â
-    public string animAttack3 = "doAttack3"; // ¿Ã·ÁÄ¡±â
+    public string animAttack1 = "doAttack1"; // íš¡ë² ê¸°
+    public string animAttack2 = "doAttack2"; // ì°Œë¥´ê¸°
+    public string animAttack3 = "doAttack3"; // ì˜¬ë ¤ì¹˜ê¸°
 
     [Header("Animation Triggers (Ranged)")]
-    public string animShot1 = "doShot1";     // ¼­¼­ ½÷
-    public string animShot2 = "doShot2";     // ¹«¸­ ½÷
+    public string animShot1 = "doShot1";     // ì„œì„œ ì´
+    public string animShot2 = "doShot2";     // ë¬´ë¦ ì´
 
     void Awake()
     {
@@ -31,132 +31,132 @@ public class KingSkeletonPatterns : MonoBehaviour
     }
 
     // ==================================================================================
-    // ¸ŞÀÎ ÆĞÅÏ ÇÔ¼ö (StrongEnemyAI°¡ È£Ãâ)
+    // ë©”ì¸ íŒ¨í„´ í•¨ìˆ˜ (StrongEnemyAIê°€ í˜¸ì¶œ)
     // ==================================================================================
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform targetTR)
     {
         bowFirePoint = bossTR;
 
-        // Å¸°ÙÀÌ ¾øÀ¸¸é ÆĞÅÏ Áß´Ü
+        // íƒ€ê²Ÿì´ ì—†ìœ¼ë©´ íŒ¨í„´ ì¤‘ë‹¨
         if (targetTR == null) yield break;
 
         int patternSelect;
-        //do
-        //{
-            patternSelect = Random.Range(1, 3);
-        //} while (patternSelect == 0 && !IsTargetInMeleeRange(bossTR, targetTR));
+        do
+        {
+            patternSelect = Random.Range(0, 3);
+        } while (patternSelect == 0 && !IsTargetInMeleeRange(bossTR, targetTR));
 
         switch (patternSelect)
         {
-            case 0: // ÆĞÅÏ A: ¿ÕÀÇ °Ë¼ú (±ÙÁ¢ 3´Ü ÄŞº¸ ½Ãµµ)
+            case 0: // íŒ¨í„´ A: ì™•ì˜ ê²€ìˆ  (ê·¼ì ‘ 3ë‹¨ ì½¤ë³´ ì‹œë„)
                 yield return StartCoroutine(Pattern_RoyalBladework(anim, bossTR, targetTR));
                 break;
-            case 1: // ÆĞÅÏ B: ±Ã¼öÀÇ Àú°İ (¿ø°Å¸® ¿¬»ç)
+            case 1: // íŒ¨í„´ B: ê¶ìˆ˜ì˜ ì €ê²© (ì›ê±°ë¦¬ ì—°ì‚¬)
                 yield return StartCoroutine(Pattern_ArchersSnipe(anim, bossTR, targetTR));
                 break;
-            case 2: // ÆĞÅÏ C: ¿ÕÀÇ Áø°İ (¿ø°Å¸® °ßÁ¦ ÈÄ »óÈ²º° °ø°İ)
+            case 2: // íŒ¨í„´ C: ì™•ì˜ ì§„ê²© (ì›ê±°ë¦¬ ê²¬ì œ í›„ ìƒí™©ë³„ ê³µê²©)
                 yield return StartCoroutine(Pattern_KingsAdvance(anim, bossTR, targetTR));
                 break;
         }
 
-        // ÆĞÅÏ »çÀÌ °øÅë ÈÄµô·¹ÀÌ
+        // íŒ¨í„´ ì‚¬ì´ ê³µí†µ í›„ë”œë ˆì´
         yield return new WaitForSeconds(1.5f);
     }
 
     // ==================================================================================
-    // ¼¼ºÎ ÆĞÅÏ ±¸Çö
+    // ì„¸ë¶€ íŒ¨í„´ êµ¬í˜„
     // ==================================================================================
 
-    // --- ÆĞÅÏ A: ¿ÕÀÇ °Ë¼ú (Á¶°ÇºÎ ±ÙÁ¢ 3´Ü ÄŞº¸) ---
+    // --- íŒ¨í„´ A: ì™•ì˜ ê²€ìˆ  (ì¡°ê±´ë¶€ ê·¼ì ‘ 3ë‹¨ ì½¤ë³´) ---
     IEnumerator Pattern_RoyalBladework(Animator anim, Transform bossTR, Transform targetTR)
     {
-        // »ç°Å¸® ³»¿¡ ÀÖÀ¸¸é È­·ÁÇÑ 3´Ü °Ë¼ú ÄŞº¸
-        // 1. È¾º£±â
+        // ì‚¬ê±°ë¦¬ ë‚´ì— ìˆìœ¼ë©´ í™”ë ¤í•œ 3ë‹¨ ê²€ìˆ  ì½¤ë³´
+        // 1. íš¡ë² ê¸°
         anim.SetTrigger(animAttack1);
-        yield return new WaitForSeconds(1.2f); // ¾Ö´Ï¸ŞÀÌ¼Ç ±æÀÌ¿¡ ¸ÂÃç Á¶Àı
+        yield return new WaitForSeconds(1.2f); // ì• ë‹ˆë©”ì´ì…˜ ê¸¸ì´ì— ë§ì¶° ì¡°ì ˆ
 
-        // 2. Âî¸£±â
+        // 2. ì°Œë¥´ê¸°
         anim.SetTrigger(animAttack2);
         yield return new WaitForSeconds(1.0f);
 
-        // 3. ¿Ã·ÁÄ¡±â ¸¶¹«¸®
+        // 3. ì˜¬ë ¤ì¹˜ê¸° ë§ˆë¬´ë¦¬
         anim.SetTrigger(animAttack3);
         yield return new WaitForSeconds(1.2f);
     }
 
-    // --- ÆĞÅÏ B: ±Ã¼öÀÇ Àú°İ (¿ø°Å¸® ÁıÁß) ---
+    // --- íŒ¨í„´ B: ê¶ìˆ˜ì˜ ì €ê²© (ì›ê±°ë¦¬ ì§‘ì¤‘) ---
     IEnumerator Pattern_ArchersSnipe(Animator anim, Transform bossTR, Transform targetTR)
     {
-        // 1. ¼­¼­ ½÷ (Shot1)
+        // 1. ì„œì„œ ì´ (Shot1)
         yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 1.2f));
 
-        yield return new WaitForSeconds(0.5f); // »ç°İ °£ µô·¹ÀÌ
+        yield return new WaitForSeconds(0.5f); // ì‚¬ê²© ê°„ ë”œë ˆì´
 
-        // 2. ¹«¸­ ½÷ (Shot2) - Á» ´õ ½ÅÁßÇÑ »ç°İ ´À³¦
+        // 2. ë¬´ë¦ ì´ (Shot2) - ì¢€ ë” ì‹ ì¤‘í•œ ì‚¬ê²© ëŠë‚Œ
         yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot2, 1.2f));
 
         yield return new WaitForSeconds(0.5f);
     }
 
-    // --- ÆĞÅÏ C: ¿ÕÀÇ Áø°İ (È¥ÇÕÇü) ---
+    // --- íŒ¨í„´ C: ì™•ì˜ ì§„ê²© (í˜¼í•©í˜•) ---
     IEnumerator Pattern_KingsAdvance(Animator anim, Transform bossTR, Transform targetTR)
     {
-        // 1. ¸ÕÀú ¾ÈÁ¤ÀûÀÎ ¹«¸­ ½÷(Shot2)·Î °ßÁ¦
+        // 1. ë¨¼ì € ì•ˆì •ì ì¸ ë¬´ë¦ ì´(Shot2)ë¡œ ê²¬ì œ
         yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot2, 1.2f));
 
-        yield return new WaitForSeconds(1.0f); // ´ÙÀ½ Çàµ¿ Àü ´ë±â
+        yield return new WaitForSeconds(1.0f); // ë‹¤ìŒ í–‰ë™ ì „ ëŒ€ê¸°
 
-        // 2. »óÈ² ÆÇ´Ü: ÀûÀÌ ±×»õ °¡±î¿öÁ³´Â°¡?
+        // 2. ìƒí™© íŒë‹¨: ì ì´ ê·¸ìƒˆ ê°€ê¹Œì›Œì¡ŒëŠ”ê°€?
         if (IsTargetInMeleeRange(bossTR, targetTR))
         {
-            // °¡±î¿öÁ³À¸¸é °­·ÂÇÑ ¿Ã·ÁÄ¡±â(Attack3)·Î ÀÀÂ¡
+            // ê°€ê¹Œì›Œì¡Œìœ¼ë©´ ê°•ë ¥í•œ ì˜¬ë ¤ì¹˜ê¸°(Attack3)ë¡œ ì‘ì§•
             anim.SetTrigger(animAttack3);
             yield return new WaitForSeconds(1.2f);
         }
         else
         {
-            // ¿©ÀüÈ÷ ¸Ö´Ù¸é ¼­¼­ ½÷(Shot1)·Î Ãß°¡ °ßÁ¦
+            // ì—¬ì „íˆ ë©€ë‹¤ë©´ ì„œì„œ ì´(Shot1)ë¡œ ì¶”ê°€ ê²¬ì œ
             yield return StartCoroutine(PerformRangedAttack(anim, bossTR, targetTR, animShot1, 1.2f));
         }
     }
 
     // ==================================================================================
-    // º¸Á¶ ÇÔ¼öµé (Helper Functions)
+    // ë³´ì¡° í•¨ìˆ˜ë“¤ (Helper Functions)
     // ==================================================================================
 
-    // ±ÙÁ¢ »ç°Å¸® Ã¼Å© ÇÔ¼ö
+    // ê·¼ì ‘ ì‚¬ê±°ë¦¬ ì²´í¬ í•¨ìˆ˜
     private bool IsTargetInMeleeRange(Transform bossTR, Transform targetTR)
     {
         if (targetTR == null) return false;
-        // ÇöÀç Å¸°Ù°úÀÇ °Å¸® °è»ê
+        // í˜„ì¬ íƒ€ê²Ÿê³¼ì˜ ê±°ë¦¬ ê³„ì‚°
         float distance = Vector2.Distance(bossTR.position, targetTR.position);
-        // ¼³Á¤ÇÑ ±ÙÁ¢ »ç°Å¸®(2.0f)º¸´Ù °¡±î¿ì¸é true
+        // ì„¤ì •í•œ ê·¼ì ‘ ì‚¬ê±°ë¦¬(2.0f)ë³´ë‹¤ ê°€ê¹Œìš°ë©´ true
         return distance <= meleeRange;
     }
 
     Vector3 point;
-    // ¿ø°Å¸® °ø°İ ¼öÇà ÄÚ·çÆ¾ (¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı -> ´ë±â -> È­»ì ¹ß»ç)
+    // ì›ê±°ë¦¬ ê³µê²© ìˆ˜í–‰ ì½”ë£¨í‹´ (ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ -> ëŒ€ê¸° -> í™”ì‚´ ë°œì‚¬)
     IEnumerator PerformRangedAttack(Animator anim, Transform bossTR, Transform targetTR, string triggerName, float fireDelay)
     {
         anim.SetTrigger(triggerName);
 
-        // ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ È° ½ÃÀ§¸¦ ³õ°í È­»ìÀÌ ³ª°¡´Â ¼ø°£±îÁö ´ë±â
+        // ì• ë‹ˆë©”ì´ì…˜ì—ì„œ í™œ ì‹œìœ„ë¥¼ ë†“ê³  í™”ì‚´ì´ ë‚˜ê°€ëŠ” ìˆœê°„ê¹Œì§€ ëŒ€ê¸°
         yield return new WaitForSeconds(fireDelay);
 
-        // Å¸°ÙÀÌ ¿©ÀüÈ÷ Á¸ÀçÇÏ¸é È­»ì ¹ß»ç
+        // íƒ€ê²Ÿì´ ì—¬ì „íˆ ì¡´ì¬í•˜ë©´ í™”ì‚´ ë°œì‚¬
         if (targetTR != null)
         {
-            // Å¸°Ù ¹æÇâ °è»ê
+            // íƒ€ê²Ÿ ë°©í–¥ ê³„ì‚°
             point = bowFirePoint.position + new Vector3(-1.0f, 2.0f, 0f);Debug.Log(bowFirePoint.position.x.ToString() + " " + bowFirePoint.position.y);
             Vector2 direction = (targetTR.position - point).normalized;
             FireArrow(bossTR.GetComponent<StrongEnemyAI>(), direction);
         }
 
-        // ¹ß»ç ÈÄ ÀÚ¼¼ º¹±Í ´ë±â (ÇÊ¿ä½Ã Á¶Àı)
+        // ë°œì‚¬ í›„ ìì„¸ ë³µê·€ ëŒ€ê¸° (í•„ìš”ì‹œ ì¡°ì ˆ)
         yield return new WaitForSeconds(0.5f);
     }
 
-    // È­»ì ½ÇÁ¦ »ı¼º ¹× ÃÊ±âÈ­ ÇÔ¼ö
+    // í™”ì‚´ ì‹¤ì œ ìƒì„± ë° ì´ˆê¸°í™” í•¨ìˆ˜
     private void FireArrow(StrongEnemyAI bossAI, Vector2 direction)
     {
         if (arrowPrefab == null || bowFirePoint == null) return;

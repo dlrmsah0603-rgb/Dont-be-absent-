@@ -6,15 +6,15 @@ public class GorgonPatterns : MonoBehaviour
     public static GorgonPatterns Instance { get; private set; }
 
     [Header("Prefabs")]
-    public GameObject poisonProjectilePrefab; // µ¶ Ä§ ÇÁ¸®ÆÕ
-    public Transform poisonSpawnPoint;        // µ¶ ¹ß»ç À§Ä¡ (ÀÔ ±ÙÃ³)
+    public GameObject poisonProjectilePrefab; // ë… ì¹¨ í”„ë¦¬íŒ¹
+    public Transform poisonSpawnPoint;        // ë… ë°œì‚¬ ìœ„ì¹˜ (ì… ê·¼ì²˜)
 
     [Header("Animation Triggers")]
-    public string triggerSpinAttack = "doAttack1";  // µ¹¸é¼­ °ø°İ
-    public string triggerTailAttack = "doAttack2";  // ²¿¸® °ø°İ
-    public string triggerSnakeBite = "doAttack3";   // ¸Ó¸® ¹ì °ø°İ
+    public string triggerSpinAttack = "doAttack1";  // ëŒë©´ì„œ ê³µê²©
+    public string triggerTailAttack = "doAttack2";  // ê¼¬ë¦¬ ê³µê²©
+    public string triggerSnakeBite = "doAttack3";   // ë¨¸ë¦¬ ë±€ ê³µê²©
     public string triggerSpecialReady = "doSpecialReady";
-    public string triggerSpecial = "doSpecial";     // µ¶ »Õ±â
+    public string triggerSpecial = "doSpecial";     // ë… ë¿œê¸°
 
     void Awake()
     {
@@ -22,30 +22,30 @@ public class GorgonPatterns : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // ¸ŞÀÎ ÆĞÅÏ ÇÔ¼ö (StrongEnemyAI°¡ È£Ãâ)
+    // ë©”ì¸ íŒ¨í„´ í•¨ìˆ˜ (StrongEnemyAIê°€ í˜¸ì¶œ)
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform playerTR)
     {
-        // 50% È®·ü·Î ÆĞÅÏ ¼±ÅÃ
+        // 50% í™•ë¥ ë¡œ íŒ¨í„´ ì„ íƒ
         int patternSelect = Random.Range(0, 2);
 
         switch (patternSelect)
         {
-            case 0: // ÆĞÅÏ A: ±ÙÁ¢ ³­¹« (È¸Àü -> ²¿¸®)
+            case 0: // íŒ¨í„´ A: ê·¼ì ‘ ë‚œë¬´ (íšŒì „ -> ê¼¬ë¦¬)
                 yield return StartCoroutine(MeleeDance(anim));
                 break;
-            case 1: // ÆĞÅÏ B: ¸Íµ¶ ºĞ»ç (¹ì À§Çù -> ¹ß»ç)
+            case 1: // íŒ¨í„´ B: ë§¹ë… ë¶„ì‚¬ (ë±€ ìœ„í˜‘ -> ë°œì‚¬)
                 yield return StartCoroutine(PoisonSpit(anim, bossTR, playerTR));
                 break;
         }
 
-        // ÆĞÅÏ »çÀÌ ÈÄµô·¹ÀÌ
+        // íŒ¨í„´ ì‚¬ì´ í›„ë”œë ˆì´
         yield return new WaitForSeconds(1.0f);
     }
 
-    // === ÆĞÅÏ A: ±ÙÁ¢ ³­¹« ===
+    // === íŒ¨í„´ A: ê·¼ì ‘ ë‚œë¬´ ===
     IEnumerator MeleeDance(Animator anim)
     {
-        // È¸Àü °ø°İ (±¤¿ª ³Ë¹é ¿¹»ó)
+        // íšŒì „ ê³µê²© (ê´‘ì—­ ë„‰ë°± ì˜ˆìƒ)
         anim.SetTrigger(triggerSpinAttack);
         yield return new WaitForSeconds(0.8f);
         anim.SetTrigger(triggerSpinAttack);
@@ -53,47 +53,48 @@ public class GorgonPatterns : MonoBehaviour
         anim.SetTrigger(triggerSpinAttack);
         yield return new WaitForSeconds(1.5f);
 
-        // ²¿¸® Ä¡±â (±ä »ç°Å¸® ¿¹»ó)
+        // ê¼¬ë¦¬ ì¹˜ê¸° (ê¸´ ì‚¬ê±°ë¦¬ ì˜ˆìƒ)
         anim.SetTrigger(triggerTailAttack);
         yield return new WaitForSeconds(1.0f);
     }
 
-    // === ÆĞÅÏ B: ¸Íµ¶ ºĞ»ç ===
+    // === íŒ¨í„´ B: ë§¹ë… ë¶„ì‚¬ ===
     IEnumerator PoisonSpit(Animator anim, Transform bossTR, Transform playerTR)
     {
-        // 1. ¸Ó¸® ¹ì °ø°İÀ¸·Î ¼±µô·¹ÀÌ À§Çù
+        // 1. ë¨¸ë¦¬ ë±€ ê³µê²©ìœ¼ë¡œ ì„ ë”œë ˆì´ ìœ„í˜‘
         anim.SetTrigger(triggerSnakeBite);
         yield return new WaitForSeconds(0.5f);
 
-        // 2. µ¶ »Õ±â ¾Ö´Ï¸ŞÀÌ¼Ç ½ÃÀÛ
+        // 2. ë… ë¿œê¸° ì• ë‹ˆë©”ì´ì…˜ ì‹œì‘
         anim.SetTrigger(triggerSpecialReady);
         yield return new WaitForSeconds(1.2f);
         anim.SetTrigger(triggerSpecial);
 
-        // ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ µ¶ÀÌ ³ª°¡´Â Å¸ÀÌ¹Ö±îÁö ´ë±â
+        // ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ë…ì´ ë‚˜ê°€ëŠ” íƒ€ì´ë°ê¹Œì§€ ëŒ€ê¸°
         yield return new WaitForSeconds(0.5f);
 
-        // 3. µ¶ Åõ»çÃ¼ ¹ß»ç
-        if (poisonProjectilePrefab != null && poisonSpawnPoint != null)
+        // 3. ë… íˆ¬ì‚¬ì²´ ë°œì‚¬
+        if (poisonProjectilePrefab != null)
         {
             Vector3 point = bossTR.position;
             point.y += 2.0f;
             GameObject poison = Instantiate(poisonProjectilePrefab, point, poisonProjectilePrefab.transform.rotation);
 
-            // ¡Ú¡Ú¡Ú ÁÖ¼® ÇØÁ¦ ¹× ¼öÁ¤ÇÒ ºÎºĞ! ¡Ú¡Ú¡Ú
-            // (¹æ±İ ¸¸µç ½ºÅ©¸³Æ® ÀÌ¸§ÀÌ PoisonProjectile ÀÌ¶ó°í °¡Á¤)
+            // â˜…â˜…â˜… ì£¼ì„ í•´ì œ ë° ìˆ˜ì •í•  ë¶€ë¶„! â˜…â˜…â˜…
+            // (ë°©ê¸ˆ ë§Œë“  ìŠ¤í¬ë¦½íŠ¸ ì´ë¦„ì´ PoisonProjectile ì´ë¼ê³  ê°€ì •)
             PoisonProjectile poisonScript = poison.GetComponent<PoisonProjectile>();
             if (poisonScript != null)
             {
-                // º¸½º º»Ã¼ÀÇ AI ½ºÅ©¸³Æ®¸¦ Ã£¾Æ¼­ ³Ñ°ÜÁÜ
+                // ë³´ìŠ¤ ë³¸ì²´ì˜ AI ìŠ¤í¬ë¦½íŠ¸ë¥¼ ì°¾ì•„ì„œ ë„˜ê²¨ì¤Œ
                 StrongEnemyAI bossAI = bossTR.GetComponent<StrongEnemyAI>();
+                Vector2 dir = (playerTR != null) ? ((Vector2)(playerTR.position - point)).normalized : Vector2.left;
 
-                // ÁÖÀÎÀ» ¾Ë·ÁÁÜ!
-                poisonScript.Initialize(bossAI);
+                // ì£¼ì¸ê³¼ ë°©í–¥ì„ ì•Œë ¤ì¤Œ!
+                poisonScript.Initialize(bossAI, dir);
             }
         }
 
-        // ¹ß»ç ÈÄµô·¹ÀÌ
+        // ë°œì‚¬ í›„ë”œë ˆì´
         yield return new WaitForSeconds(1.0f);
     }
 }

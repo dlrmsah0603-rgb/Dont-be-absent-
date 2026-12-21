@@ -10,10 +10,10 @@ public class NightBornePatterns : MonoBehaviour
     public GameObject lightningPrefab;
 
     [Header("Animations")]
-    public string animAttack = "doAttack";      // °ø°İ ¸ğ¼Ç (³«ÇÏ °ø°İÀ¸·Î »ç¿ë)
-    public string animDisappear = "disappear";  // »ç¶óÁö±â
+    public string animAttack = "doAttack";      // ê³µê²© ëª¨ì…˜ (ë‚™í•˜ ê³µê²©ìœ¼ë¡œ ì‚¬ìš©)
+    public string animDisappear = "disappear";  // ì‚¬ë¼ì§€ê¸°
 
-    // ¡Ú ¼öÁ¤: "¾îÇÇ¾î ¾Ö´Ï¸ŞÀÌ¼Ç"Àº ¾øÀ¸¹Ç·Î Á¦°ÅÇß½À´Ï´Ù.
+    // â˜… ìˆ˜ì •: "ì–´í”¼ì–´ ì• ë‹ˆë©”ì´ì…˜"ì€ ì—†ìœ¼ë¯€ë¡œ ì œê±°í–ˆìŠµë‹ˆë‹¤.
     // public string animAppear = "appear"; 
 
     private SpriteRenderer spriteRenderer;
@@ -26,23 +26,23 @@ public class NightBornePatterns : MonoBehaviour
         bossCollider = GetComponent<Collider2D>();
     }
 
-    // ¸ŞÀÎ ÆĞÅÏ ÇÔ¼ö
+    // ë©”ì¸ íŒ¨í„´ í•¨ìˆ˜
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform targetTR)
     {
         if (targetTR == null) yield break;
 
-        // ÆĞÅÏ ·£´ı ¼±ÅÃ
-        int rand = Random.Range(0, 2); // ÆĞÅÏ °³¼ö¿¡ ¸Â°Ô Á¶Àı
+        // íŒ¨í„´ ëœë¤ ì„ íƒ
+        int rand = Random.Range(0, 3); // íŒ¨í„´ ê°œìˆ˜ì— ë§ê²Œ ì¡°ì ˆ
         
         switch (rand)
         {
-            case 0: // ÆĞÅÏ 1: 3¿¬°İ
+            case 0: // íŒ¨í„´ 1: 3ì—°ê²©
                 yield return StartCoroutine(Pattern_TripleSlash(anim, bossTR, targetTR));
                 break;
-            case 1: // ÆĞÅÏ 2: ³ú½ÅÁúÁÖ (»ç¶óÁ³´Ù°¡ À§¿¡¼­ Âï±â!)
+            case 1: // íŒ¨í„´ 2: ë‡Œì‹ ì§ˆì£¼ (ì‚¬ë¼ì¡Œë‹¤ê°€ ìœ„ì—ì„œ ì°ê¸°!)
                 yield return StartCoroutine(Pattern_ThunderRush(anim, bossTR, bossRB, targetTR));
                 break;
-            case 2: // ÆĞÅÏ 3: ÃµµÕ º­¶ô
+            case 2: // íŒ¨í„´ 3: ì²œë‘¥ ë²¼ë½
                 yield return StartCoroutine(Pattern_ThunderBolt(anim, bossTR, targetTR));
                 break;
         }
@@ -65,45 +65,45 @@ public class NightBornePatterns : MonoBehaviour
     }
 
     // =====================================================================
-    // ¡Ú¡Ú¡Ú [¼öÁ¤µÊ] ÆĞÅÏ 2: ³ú½ÅÁúÁÖ (Thunder Rush) -> ¸ŞÅ×¿À ½º¸Å½Ã ¡Ú¡Ú¡Ú
+    // â˜…â˜…â˜… [ìˆ˜ì •ë¨] íŒ¨í„´ 2: ë‡Œì‹ ì§ˆì£¼ (Thunder Rush) -> ë©”í…Œì˜¤ ìŠ¤ë§¤ì‹œ â˜…â˜…â˜…
     // =====================================================================
     IEnumerator Pattern_ThunderRush(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform targetTR)
     {
         StrongEnemyAI aiScript = bossTR.GetComponent<StrongEnemyAI>();
 
-        // 1. »ç¶óÁö±â
+        // 1. ì‚¬ë¼ì§€ê¸°
         anim.SetTrigger(animDisappear);
         yield return new WaitForSeconds(1.0f);
-        ToggleBossVisibility(false);
+        ToggleBossVisibility(bossTR, false);
 
         if (targetTR != null)
         {
-            // ÇÃ·¹ÀÌ¾îÀÇ ¿À¸¥ÂÊ À§ (¿øÇÏ½Ã´Â À§Ä¡·Î ÀâÀ¸½Ã¸é µË´Ï´Ù. ¿¹: x+2, y+6)
-            // x°¡ 10ÀÌ¸é ³Ê¹« ¸Ö ¼ö ÀÖ¾î¼­ 2 Á¤µµ·Î Àâ¾Ò´Âµ¥, ¿øÇÏ½Ã¸é 10À¸·Î °íÄ¡¼¼¿ä!
+            // í”Œë ˆì´ì–´ì˜ ì˜¤ë¥¸ìª½ ìœ„ (ì›í•˜ì‹œëŠ” ìœ„ì¹˜ë¡œ ì¡ìœ¼ì‹œë©´ ë©ë‹ˆë‹¤. ì˜ˆ: x+2, y+6)
+            // xê°€ 10ì´ë©´ ë„ˆë¬´ ë©€ ìˆ˜ ìˆì–´ì„œ 2 ì •ë„ë¡œ ì¡ì•˜ëŠ”ë°, ì›í•˜ì‹œë©´ 10ìœ¼ë¡œ ê³ ì¹˜ì„¸ìš”!
             Vector3 dropOffset = new Vector3(10.0f, 7.0f, 0f);
             bossTR.position = targetTR.position + dropOffset;
         }
 
         yield return new WaitForSeconds(0.25f);
 
-        // 2. ¹ø°³ °ø°İ
+        // 2. ë²ˆê°œ ê³µê²©
         for (int i = 0; i < 3; i++)
         {
             if (targetTR == null) break;
 
-            // ¡Ú [¼öÁ¤µÊ] ÇÃ·¹ÀÌ¾î ±âÁØ "À§ÂÊ ºÎÃ¤²Ã/¹Ú½º" ¿µ¿ª °è»ê
-            float randomX = Random.Range(-7.0f, 7.0f); // ÁÂ¿ì ³Êºñ (ÃëÇâ²¯ Á¶Àı)
-            float randomY = Random.Range(4.0f, 10.0f); // ³ôÀÌ (ÃÖ¼Ò 4 ~ ÃÖ´ë 10 ³ôÀÌ¿¡¼­ »ı¼º)
+            // â˜… [ìˆ˜ì •ë¨] í”Œë ˆì´ì–´ ê¸°ì¤€ "ìœ„ìª½ ë¶€ì±„ê¼´/ë°•ìŠ¤" ì˜ì—­ ê³„ì‚°
+            float randomX = Random.Range(-7.0f, 7.0f); // ì¢Œìš° ë„ˆë¹„ (ì·¨í–¥ê» ì¡°ì ˆ)
+            float randomY = Random.Range(4.0f, 10.0f); // ë†’ì´ (ìµœì†Œ 4 ~ ìµœëŒ€ 10 ë†’ì´ì—ì„œ ìƒì„±)
 
             Vector3 randomPos = targetTR.position + new Vector3(randomX, randomY, 0);
 
-            // ¹ø°³ ¹ß»ç ¹æÇâ (»ı¼º À§Ä¡¿¡¼­ -> ÇÃ·¹ÀÌ¾î ÂÊÀ¸·Î ²ÈÈû)
+            // ë²ˆê°œ ë°œì‚¬ ë°©í–¥ (ìƒì„± ìœ„ì¹˜ì—ì„œ -> í”Œë ˆì´ì–´ ìª½ìœ¼ë¡œ ê½‚í˜)
             Vector3 direction = (targetTR.position - randomPos).normalized;
 
-            // (¾ÈÀüÀ» À§ÇÑ ¿¹¿ÜÃ³¸®) È¤½Ã¶óµµ ¹æÇâÀÌ 0ÀÌ¸é ¾Æ·¡·Î
+            // (ì•ˆì „ì„ ìœ„í•œ ì˜ˆì™¸ì²˜ë¦¬) í˜¹ì‹œë¼ë„ ë°©í–¥ì´ 0ì´ë©´ ì•„ë˜ë¡œ
             if (direction == Vector3.zero) direction = Vector3.down;
 
-            // ¹ø°³ ÇÁ¸®ÆÕ »ı¼º
+            // ë²ˆê°œ í”„ë¦¬íŒ¹ ìƒì„±
             SpawnLightning(aiScript, randomPos, direction, false);
 
             yield return new WaitForSeconds(0.9f);
@@ -111,67 +111,69 @@ public class NightBornePatterns : MonoBehaviour
 
         if (aiScript != null) aiScript.enabled = false;
 
-        // ¡Ú [ÇÙ½É 1] ¹°¸® ¾÷µ¥ÀÌÆ® ÇÑ ÅÏ ±â´Ù¸®±â!
-        // AI°¡ ²¨Áø »óÅÂ°¡ ¹°¸® ¿£Áø¿¡ ¹İ¿µµÉ ¶§±îÁö ¾ÆÁÖ Àá±ñ ´ë±âÇÕ´Ï´Ù.
-        // ÀÌ°É ¾È ÇÏ¸é AI°¡ ²¨Áö±â Á÷Àü¿¡ KinematicÀ¸·Î µÇµ¹·Á³õ°í Á×À» ¼ö ÀÖ½À´Ï´Ù.
+        // â˜… [í•µì‹¬ 1] ë¬¼ë¦¬ ì—…ë°ì´íŠ¸ í•œ í„´ ê¸°ë‹¤ë¦¬ê¸°!
+        // AIê°€ êº¼ì§„ ìƒíƒœê°€ ë¬¼ë¦¬ ì—”ì§„ì— ë°˜ì˜ë  ë•Œê¹Œì§€ ì•„ì£¼ ì ê¹ ëŒ€ê¸°í•©ë‹ˆë‹¤.
+        // ì´ê±¸ ì•ˆ í•˜ë©´ AIê°€ êº¼ì§€ê¸° ì§ì „ì— Kinematicìœ¼ë¡œ ë˜ëŒë ¤ë†“ê³  ì£½ì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         yield return new WaitForFixedUpdate();
 
-        // [´Ü°è 2] °È´Â ¸ğ¼Ç ²ô±â
+        // [ë‹¨ê³„ 2] ê±·ëŠ” ëª¨ì…˜ ë„ê¸°
         if (anim != null) anim.SetBool("isWalking", false);
 
-        // 3. ¡Ú¡Ú¡Ú [ÇÙ½É ¼öÁ¤] µîÀå ¹× ³«ÇÏ °ø°İ ¡Ú¡Ú¡Ú
+        // 3. â˜…â˜…â˜… [í•µì‹¬ ìˆ˜ì •] ë“±ì¥ ë° ë‚™í•˜ ê³µê²© â˜…â˜…â˜…
         if (targetTR != null)
         {
-            // ÇÃ·¹ÀÌ¾îÀÇ "¿À¸¥ÂÊ(x+2) À§(y+5)" À§Ä¡ °è»ê
+            // í”Œë ˆì´ì–´ì˜ "ì˜¤ë¥¸ìª½(x+2) ìœ„(y+5)" ìœ„ì¹˜ ê³„ì‚°
             Vector3 dropPos = targetTR.position + new Vector3(10.0f, 7.0f, 0f);
             bossTR.position = dropPos;
 
-            // Å¸°Ù(ÇÃ·¹ÀÌ¾î) ÂÊÀ» ¹Ù¶óº¸°Ô È¸Àü
+            // íƒ€ê²Ÿ(í”Œë ˆì´ì–´) ìª½ì„ ë°”ë¼ë³´ê²Œ íšŒì „
             //FaceTarget(bossTR, targetTR);
         }
 
+        ToggleBossVisibility(bossTR, true);
+
         if (bossRB != null)
         {
-            // ¡Ú [ÇÙ½É 2] È¤½Ã ¸ğ¸£´Ï °­Á¦·Î YÃà Àá±İ ÇØÁ¦
+            // â˜… [í•µì‹¬ 2] í˜¹ì‹œ ëª¨ë¥´ë‹ˆ ê°•ì œë¡œ Yì¶• ì ê¸ˆ í•´ì œ
             bossRB.constraints = RigidbodyConstraints2D.FreezeRotation;
 
-            // ´ÙÀÌ³ª¹Í º¯°æ
+            // ë‹¤ì´ë‚˜ë¯¹ ë³€ê²½
             bossRB.bodyType = RigidbodyType2D.Dynamic;
 
-            // ¡Ú [ÇÙ½É 3] "ÀÏ¾î³ª!!" ÇÏ°í ±ú¿ì±â
-            // °¡²û ¸®Áöµå¹Ùµğ°¡ Sleep »óÅÂ¶ó ¹İÀÀ ¾È ÇÒ ¶§°¡ ÀÖÀ½
+            // â˜… [í•µì‹¬ 3] "ì¼ì–´ë‚˜!!" í•˜ê³  ê¹¨ìš°ê¸°
+            // ê°€ë” ë¦¬ì§€ë“œë°”ë””ê°€ Sleep ìƒíƒœë¼ ë°˜ì‘ ì•ˆ í•  ë•Œê°€ ìˆìŒ
             bossRB.WakeUp();
 
             bossRB.linearVelocity = Vector2.zero;
-            bossRB.gravityScale = 80.0f; // ¹¬Á÷ÇÏ°Ô
+            bossRB.gravityScale = 80.0f; // ë¬µì§í•˜ê²Œ
         }
 
-        // ¡Ú ¾îÇÇ¾î ¾Ö´Ï¸ŞÀÌ¼Ç ´ë½Å "°ø°İ ¸ğ¼Ç"À» ÃëÇÏ¸ç ¶³¾îÁü (Âï±â!)
+        // â˜… ì–´í”¼ì–´ ì• ë‹ˆë©”ì´ì…˜ ëŒ€ì‹  "ê³µê²© ëª¨ì…˜"ì„ ì·¨í•˜ë©° ë–¨ì–´ì§ (ì°ê¸°!)
         //anim.SetTrigger(animAttack);
 
-        // ¶¥¿¡ ´êÀ» ¶§±îÁö(È¤Àº Àá½Ã) ´ë±â
+        // ë•…ì— ë‹¿ì„ ë•Œê¹Œì§€(í˜¹ì€ ì ì‹œ) ëŒ€ê¸°
         yield return new WaitForSeconds(0.3f);
 
         if (aiScript != null)
         {
-            // 1. º¸½º ÁÖº¯(¹İ°æ 5.0f)ÀÇ ¸ğµç Ãæµ¹Ã¼ Ã£±â
+            // 1. ë³´ìŠ¤ ì£¼ë³€(ë°˜ê²½ 5.0f)ì˜ ëª¨ë“  ì¶©ëŒì²´ ì°¾ê¸°
             Collider2D[] hitTargets = Physics2D.OverlapCircleAll(bossTR.position, 3.0f, aiScript.alliedLayerMask);
 
-            // 2. ÇÏ³ª¾¿ °Ë»çÇØ¼­ À¯´ÖÀÎÁö È®ÀÎ
+            // 2. í•˜ë‚˜ì”© ê²€ì‚¬í•´ì„œ ìœ ë‹›ì¸ì§€ í™•ì¸
             foreach (Collider2D hit in hitTargets)
             {
-                // ÇÃ·¹ÀÌ¾îÀÎÁö È®ÀÎ (ÇÃ·¹ÀÌ¾î¸é °Ç³Ê¶Ü)
+                // í”Œë ˆì´ì–´ì¸ì§€ í™•ì¸ (í”Œë ˆì´ì–´ë©´ ê±´ë„ˆëœ€)
                 if (hit.CompareTag("Player") || hit.GetComponent<PlayerStats>() != null)
                 {
-                    continue; // ÇÃ·¹ÀÌ¾î´Â ºÁÁØ´Ù! (¹İº¹¹® ´ÙÀ½À¸·Î ³Ñ¾î°¨)
+                    continue; // í”Œë ˆì´ì–´ëŠ” ë´ì¤€ë‹¤! (ë°˜ë³µë¬¸ ë‹¤ìŒìœ¼ë¡œ ë„˜ì–´ê°)
                 }
 
-                // À¯´ÖÀÎÁö È®ÀÎ
+                // ìœ ë‹›ì¸ì§€ í™•ì¸
                 UnitStats unit = hit.GetComponent<UnitStats>();
                 if (unit != null)
                 {
-                    // 3. À¯´Ö ¹ß°ß! Áï»ç µ¥¹ÌÁö ºÎ¿©
-                    // (ÆĞ¸µ Ã¼Å© ¾øÀÌ ¹Ù·Î Ã¼·ÂÀ» ±ğ¾Æ¹ö¸²)
+                    // 3. ìœ ë‹› ë°œê²¬! ì¦‰ì‚¬ ë°ë¯¸ì§€ ë¶€ì—¬
+                    // (íŒ¨ë§ ì²´í¬ ì—†ì´ ë°”ë¡œ ì²´ë ¥ì„ ê¹ì•„ë²„ë¦¼)
                     unit.TakeDamage(9999);
                 }
             }
@@ -179,15 +181,15 @@ public class NightBornePatterns : MonoBehaviour
 
         yield return new WaitForSeconds(0.2f);
 
-        // ÂøÁö ÈÄ Ã³¸®
+        // ì°©ì§€ í›„ ì²˜ë¦¬
         if (bossRB != null)
         {
-            bossRB.linearVelocity = Vector2.zero; // ¹Ì²ô·¯Áü ¹æÁö
-            bossRB.gravityScale = 1.0f; // ¡Ú Áß·Â ¿ø»óº¹±¸ (¸Å¿ì Áß¿ä!)
+            bossRB.linearVelocity = Vector2.zero; // ë¯¸ë„ëŸ¬ì§ ë°©ì§€
+            bossRB.gravityScale = 1.0f; // â˜… ì¤‘ë ¥ ì›ìƒë³µêµ¬ (ë§¤ìš° ì¤‘ìš”!)
         }
         if (CameraShake.Instance != null) CameraShake.Instance.Shake(0.2f, 0.3f);
 
-        // ÂøÁö ÈÄ »ìÂ¦ µô·¹ÀÌ (ÈÄµô)
+        // ì°©ì§€ í›„ ì‚´ì§ ë”œë ˆì´ (í›„ë”œ)
         yield return new WaitForSeconds(0.5f);
 
         if (aiScript != null) aiScript.enabled = true;
@@ -219,10 +221,13 @@ public class NightBornePatterns : MonoBehaviour
             bossTR.localScale = new Vector3(-Mathf.Abs(bossTR.localScale.x), bossTR.localScale.y, bossTR.localScale.z);
     }
 
-    void ToggleBossVisibility(bool isVisible)
+    void ToggleBossVisibility(Transform bossTR, bool isVisible)
     {
-        if (spriteRenderer != null) spriteRenderer.enabled = isVisible;
-        if (bossCollider != null) bossCollider.enabled = isVisible;
+        if (bossTR == null) return;
+        SpriteRenderer sr = bossTR.GetComponent<SpriteRenderer>();
+        Collider2D col = bossTR.GetComponent<Collider2D>();
+        if (sr != null) sr.enabled = isVisible;
+        if (col != null) col.enabled = isVisible;
     }
 
     void SpawnLightning(StrongEnemyAI boss, Vector3 pos, Vector3 dir, bool isStationary)

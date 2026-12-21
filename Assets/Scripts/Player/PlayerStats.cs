@@ -14,8 +14,8 @@ public class PlayerStats : MonoBehaviour
     private int currentHealth;
 
     [Header("Knockback")]
-    public float knockbackForce = 5f; // ¹Ğ·Á³ª´Â Èû
-    private Rigidbody2D rb; // ÇÃ·¹ÀÌ¾îÀÇ Rigidbody2D
+    public float knockbackForce = 5f; // ë°€ë ¤ë‚˜ëŠ” í˜
+    private Rigidbody2D rb; // í”Œë ˆì´ì–´ì˜ Rigidbody2D
 
     [Header("Gold Stats")]
     public int initialGold = 0;
@@ -30,7 +30,7 @@ public class PlayerStats : MonoBehaviour
     public bool invincible = false;
     private float lastDamageTime;
 
-    // --- UI ¿¬°á ---
+    // --- UI ì—°ê²° ---
     public Slider healthSlider;
     public TextMeshProUGUI healthText;
     public Slider goldSlider;
@@ -38,10 +38,10 @@ public class PlayerStats : MonoBehaviour
     public TextMeshProUGUI warningText;
     public TextMeshProUGUI goldPopupText;
 
-    // ¡Ú 1. °ÔÀÓ ¿À¹ö ÆĞ³Î ¿¬°á (»õ·Î Ãß°¡)
+    // â˜… 1. ê²Œì„ ì˜¤ë²„ íŒ¨ë„ ì—°ê²° (ìƒˆë¡œ ì¶”ê°€)
     [Header("Game Over")]
-    public CanvasGroup gameOverPanelCanvasGroup; // 'GameOverPanel'À» ¿©±â ¿¬°á!
-    public float fadeDuration = 1.5f; // ÆäÀÌµåÀÎ ¼Óµµ (1.5ÃÊ)
+    public CanvasGroup gameOverPanelCanvasGroup; // 'GameOverPanel'ì„ ì—¬ê¸° ì—°ê²°!
+    public float fadeDuration = 1.5f; // í˜ì´ë“œì¸ ì†ë„ (1.5ì´ˆ)
 
     private Coroutine warningCoroutine;
     private SpriteRenderer spriteRenderer;
@@ -51,17 +51,17 @@ public class PlayerStats : MonoBehaviour
 
     public Animator anim;
 
-    // ¡Ú 2. ÇÃ·¹ÀÌ¾î »ç¸Á »óÅÂ º¯¼ö (»õ·Î Ãß°¡)
+    // â˜… 2. í”Œë ˆì´ì–´ ì‚¬ë§ ìƒíƒœ ë³€ìˆ˜ (ìƒˆë¡œ ì¶”ê°€)
     public bool IsDead { get; private set; } = false;
-    // (PlayerMovement, PlayerAttack µî¿¡¼­ ÀÌ º¯¼ö¸¦ È®ÀÎÇÏ°í Á¶ÀÛÀ» ¸·¾Æ¾ß ÇÔ)
+    // (PlayerMovement, PlayerAttack ë“±ì—ì„œ ì´ ë³€ìˆ˜ë¥¼ í™•ì¸í•˜ê³  ì¡°ì‘ì„ ë§‰ì•„ì•¼ í•¨)
 
-    // ¡Ú 3. ÄÚ·çÆ¾ º¯¼öµé (³ªÁß¿¡ ÁßÁö½ÃÅ°±â À§ÇØ)
+    // â˜… 3. ì½”ë£¨í‹´ ë³€ìˆ˜ë“¤ (ë‚˜ì¤‘ì— ì¤‘ì§€ì‹œí‚¤ê¸° ìœ„í•´)
     private Coroutine healthRegenCoroutine;
     private Coroutine goldGenCoroutine;
 
     private Coroutine goldPopupCoroutine;
-    private RectTransform goldPopupRect; // ¡Ú (Transform -> RectTransform)
-    private Vector2 goldPopupStartAnchoredPos; // ¡Ú (Vector3 -> Vector2)
+    private RectTransform goldPopupRect; // â˜… (Transform -> RectTransform)
+    private Vector2 goldPopupStartAnchoredPos; // â˜… (Vector3 -> Vector2)
 
     void Awake()
     {
@@ -73,7 +73,7 @@ public class PlayerStats : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer == null)
         {
-            Debug.LogError("ÀÌ ¿ÀºêÁ§Æ®¿¡ SpriteRenderer°¡ ¾ø½À´Ï´Ù!");
+            Debug.LogError("ì´ ì˜¤ë¸Œì íŠ¸ì— SpriteRendererê°€ ì—†ìŠµë‹ˆë‹¤!");
         }
 
         rb = GetComponent<Rigidbody2D>();
@@ -81,7 +81,7 @@ public class PlayerStats : MonoBehaviour
 
     void Start()
     {
-        PlayerStats.Instance.IsDead = false; // ¡Ú »ì¾ÆÀÖ´Â »óÅÂ·Î ½ÃÀÛ
+        PlayerStats.Instance.IsDead = false; // â˜… ì‚´ì•„ìˆëŠ” ìƒíƒœë¡œ ì‹œì‘
         currentHealth = maxHealth;
         UpdateHealthUI();
 
@@ -94,7 +94,7 @@ public class PlayerStats : MonoBehaviour
             warningText.gameObject.SetActive(false);
         }
 
-        // ¡Ú 4. °ÔÀÓ ¿À¹ö ÆĞ³Î ÃÊ±âÈ­ (¿ÏÀü Åõ¸íÇÏ°Ô)
+        // â˜… 4. ê²Œì„ ì˜¤ë²„ íŒ¨ë„ ì´ˆê¸°í™” (ì™„ì „ íˆ¬ëª…í•˜ê²Œ)
         if (gameOverPanelCanvasGroup != null)
         {
             gameOverPanelCanvasGroup.alpha = 0;
@@ -104,18 +104,18 @@ public class PlayerStats : MonoBehaviour
 
         if (goldPopupText != null)
         {
-            // 1. RectTransform ÄÄÆ÷³ÍÆ®¸¦ °¡Á®¿È
+            // 1. RectTransform ì»´í¬ë„ŒíŠ¸ë¥¼ ê°€ì ¸ì˜´
             goldPopupRect = goldPopupText.GetComponent<RectTransform>();
             if (goldPopupRect != null)
             {
-                // 2. transform.position (¿ùµåÁÂÇ¥) ´ë½Å anchoredPosition (UIÁÂÇ¥)¸¦ ÀúÀå
+                // 2. transform.position (ì›”ë“œì¢Œí‘œ) ëŒ€ì‹  anchoredPosition (UIì¢Œí‘œ)ë¥¼ ì €ì¥
                 goldPopupStartAnchoredPos = goldPopupRect.anchoredPosition;
             }
-            goldPopupText.gameObject.SetActive(false); // 3. ²ô±â
+            goldPopupText.gameObject.SetActive(false); // 3. ë„ê¸°
         }
 
         lastDamageTime = Time.time;
-        // ¡Ú 5. ÄÚ·çÆ¾ º¯¼ö¿¡ ÀúÀå
+        // â˜… 5. ì½”ë£¨í‹´ ë³€ìˆ˜ì— ì €ì¥
         healthRegenCoroutine = StartCoroutine(HealthRegenRoutine());
         goldGenCoroutine = StartCoroutine(GoldGenerationRoutine());
     }
@@ -134,7 +134,7 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(int damage, Transform attackerTransform = null)
     {
-        if (IsDead || UnitStats.Instance.IsGameCleared) return;
+        if (IsDead || (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared)) return;
         if (damage <= 0)
         {
             return;
@@ -142,16 +142,20 @@ public class PlayerStats : MonoBehaviour
 
         lastDamageTime = Time.time;
 
-        currentHealth -= damage;
+        float totalDef = GameManager.Instance != null ? GameManager.Instance.GetEffectiveDef() : 0f;
+        float defensePercent = Mathf.Clamp(totalDef * 0.01f, 0f, 0.9f);
+        int finalDamage = Mathf.Max(1, Mathf.RoundToInt(damage * (1.0f - defensePercent)));
+
+        currentHealth -= finalDamage;
         if (currentHealth < 0) currentHealth = 0;
         UpdateHealthUI();
 
-        if (damage >= 100)
+        if (finalDamage >= 100 && hurtSound != null)
         {
             AudioSource.PlayClipAtPoint(hurtSound, transform.position);
         }
 
-        // (±ôºıÀÓ ·ÎÁ÷)
+        // (ê¹œë¹¡ì„ ë¡œì§)
         if (blinkCoroutine != null)
         {
             StopCoroutine(blinkCoroutine);
@@ -163,27 +167,27 @@ public class PlayerStats : MonoBehaviour
             if (invincible == true)
             {
                 currentHealth = maxHealth;
-                TriggerWarning("»ç¸ÁÇÏ¿´½À´Ï´Ù.");
+                TriggerWarning("ì‚¬ë§í•˜ì˜€ìŠµë‹ˆë‹¤.");
             }
             else
                 Die();
         }
     }
 
-    // ¡Ú 8. Die() ÇÔ¼ö ¼öÁ¤ (ÇÙ½É!)
+    // â˜… 8. Die() í•¨ìˆ˜ ìˆ˜ì • (í•µì‹¬!)
     public void Die()
     {
-        if (PlayerStats.Instance.IsDead) return; // (µÎ ¹ø Á×Áö ¾Êµµ·Ï)
+        if (PlayerStats.Instance.IsDead) return; // (ë‘ ë²ˆ ì£½ì§€ ì•Šë„ë¡)
 
-        PlayerStats.Instance.IsDead = true; // ¡Ú »ç¸Á »óÅÂ·Î º¯°æ
+        PlayerStats.Instance.IsDead = true; // â˜… ì‚¬ë§ ìƒíƒœë¡œ ë³€ê²½
         anim.SetTrigger("die");
 
-        Debug.Log("ÇÃ·¹ÀÌ¾î »ç¸Á!");
+        Debug.Log("í”Œë ˆì´ì–´ ì‚¬ë§!");
 
-        // ¡Ú 9. Ã¼·Â È¸º¹ ÄÚ·çÆ¾À» ÁßÁö
+        // â˜… 9. ì²´ë ¥ íšŒë³µ ì½”ë£¨í‹´ì„ ì¤‘ì§€
         if (healthRegenCoroutine != null) StopCoroutine(healthRegenCoroutine);
 
-        // ¡Ú 10. °ÔÀÓ ¿À¹ö ÆĞ³Î ÆäÀÌµåÀÎ ÄÚ·çÆ¾ ½ÃÀÛ
+        // â˜… 10. ê²Œì„ ì˜¤ë²„ íŒ¨ë„ í˜ì´ë“œì¸ ì½”ë£¨í‹´ ì‹œì‘
         if (gameOverPanelCanvasGroup != null)
         {
             StartCoroutine(FadeInGameOverPanel());
@@ -192,33 +196,33 @@ public class PlayerStats : MonoBehaviour
         ProgramStarter.Instance.AddCount("TotalDeathCount");
     }
 
-    // ¡Ú 11. ÆäÀÌµåÀÎ ÄÚ·çÆ¾ (»õ·Î Ãß°¡)
+    // â˜… 11. í˜ì´ë“œì¸ ì½”ë£¨í‹´ (ìƒˆë¡œ ì¶”ê°€)
     IEnumerator FadeInGameOverPanel()
     {
-        // ÆĞ³ÎÀ» ÄÑ°í, Å¬¸¯ °¡´ÉÇÏ°Ô ¸¸µê
+        // íŒ¨ë„ì„ ì¼œê³ , í´ë¦­ ê°€ëŠ¥í•˜ê²Œ ë§Œë“¦
         gameOverPanelCanvasGroup.interactable = true;
         gameOverPanelCanvasGroup.blocksRaycasts = true;
 
         float timer = 0;
 
-        // fadeDuration(1.5ÃÊ) µ¿¾È ¹İº¹
+        // fadeDuration(1.5ì´ˆ) ë™ì•ˆ ë°˜ë³µ
         while (timer < fadeDuration)
         {
-            // ½Ã°£ °æ°ú
+            // ì‹œê°„ ê²½ê³¼
             timer += Time.deltaTime;
 
-            // ¾ËÆÄ(Åõ¸íµµ) °ªÀ» 0¿¡¼­ 1·Î ¼­¼­È÷ º¯°æ
+            // ì•ŒíŒŒ(íˆ¬ëª…ë„) ê°’ì„ 0ì—ì„œ 1ë¡œ ì„œì„œíˆ ë³€ê²½
             gameOverPanelCanvasGroup.alpha = Mathf.Lerp(0, 1, timer / fadeDuration);
 
-            yield return null; // ´ÙÀ½ ÇÁ·¹ÀÓ±îÁö ´ë±â
+            yield return null; // ë‹¤ìŒ í”„ë ˆì„ê¹Œì§€ ëŒ€ê¸°
         }
 
-        // ÆäÀÌµåÀÎÀÌ ³¡³­ ÈÄ ¾ËÆÄ °ªÀ» 1·Î È®Á¤
+        // í˜ì´ë“œì¸ì´ ëë‚œ í›„ ì•ŒíŒŒ ê°’ì„ 1ë¡œ í™•ì •
         gameOverPanelCanvasGroup.alpha = 1;
     }
 
-    // (ÀÌÇÏ ³ª¸ÓÁö ÄÚµå´Â µ¿ÀÏÇÕ´Ï´Ù)
-    #region ±âÁ¸ ÄÚµå (¼öÁ¤ ºÒÇÊ¿ä)
+    // (ì´í•˜ ë‚˜ë¨¸ì§€ ì½”ë“œëŠ” ë™ì¼í•©ë‹ˆë‹¤)
+    #region ê¸°ì¡´ ì½”ë“œ (ìˆ˜ì • ë¶ˆí•„ìš”)
     public void Heal(int amount)
     {
         currentHealth += amount;
@@ -244,7 +248,7 @@ public class PlayerStats : MonoBehaviour
         }
         else
         {
-            TriggerWarning("°ñµå°¡ ºÎÁ·ÇÕ´Ï´Ù");
+            TriggerWarning("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤");
             return false;
         }
     }
@@ -309,7 +313,7 @@ public class PlayerStats : MonoBehaviour
 
     void ShowGoldPopup(int amount)
     {
-        if (goldPopupText == null || goldPopupRect == null) return; // ¡Ú RectTransformµµ Ã¼Å©
+        if (goldPopupText == null || goldPopupRect == null) return; // â˜… RectTransformë„ ì²´í¬
 
         if (goldPopupCoroutine != null)
         {
@@ -319,40 +323,40 @@ public class PlayerStats : MonoBehaviour
         goldPopupCoroutine = StartCoroutine(GoldPopupRoutine(amount));
     }
 
-    // ¡Ú 6. (¼öÁ¤!) ÆË¾÷ ÅØ½ºÆ®¸¦ À§·Î ¿Ã¸®¸ç ÆäÀÌµå¾Æ¿ô ½ÃÅ°´Â ÄÚ·çÆ¾
+    // â˜… 6. (ìˆ˜ì •!) íŒì—… í…ìŠ¤íŠ¸ë¥¼ ìœ„ë¡œ ì˜¬ë¦¬ë©° í˜ì´ë“œì•„ì›ƒ ì‹œí‚¤ëŠ” ì½”ë£¨í‹´
     IEnumerator GoldPopupRoutine(int amount)
     {
-        // 1. ÅØ½ºÆ® ¼³Á¤ ¹× ÄÑ±â
+        // 1. í…ìŠ¤íŠ¸ ì„¤ì • ë° ì¼œê¸°
         goldPopupText.text = "+" + amount.ToString();
         goldPopupText.gameObject.SetActive(true);
 
-        // 2. À§Ä¡(anchoredPosition) ¹× ¾ËÆÄ°ª ¸®¼Â
+        // 2. ìœ„ì¹˜(anchoredPosition) ë° ì•ŒíŒŒê°’ ë¦¬ì…‹
         goldPopupRect.anchoredPosition = goldPopupStartAnchoredPos;
         Color startColor = goldPopupText.color;
         goldPopupText.color = new Color(startColor.r, startColor.g, startColor.b, 1f);
 
-        // 3. ÆäÀÌµå¾Æ¿ô + ÀÌµ¿
-        float fadeOutTime = 1.0f; // 1ÃÊ µ¿¾È
-        float moveSpeed = 25f;  // À§·Î 50ÇÈ¼¿/ÃÊ ¼Óµµ·Î
+        // 3. í˜ì´ë“œì•„ì›ƒ + ì´ë™
+        float fadeOutTime = 1.0f; // 1ì´ˆ ë™ì•ˆ
+        float moveSpeed = 25f;  // ìœ„ë¡œ 50í”½ì…€/ì´ˆ ì†ë„ë¡œ
         float timer = 0;
 
         while (timer < fadeOutTime)
         {
-            // ¡Ú (¼öÁ¤!) transform.position (¿ùµåÁÂÇ¥) ´ë½Å
-            // ¡Ú 'anchoredPosition' (UIÁÂÇ¥)¸¦ "Vector2.up"À¸·Î ÀÌµ¿!
+            // â˜… (ìˆ˜ì •!) transform.position (ì›”ë“œì¢Œí‘œ) ëŒ€ì‹ 
+            // â˜… 'anchoredPosition' (UIì¢Œí‘œ)ë¥¼ "Vector2.up"ìœ¼ë¡œ ì´ë™!
             goldPopupRect.anchoredPosition += Vector2.up * moveSpeed * Time.deltaTime;
 
-            // ¾ËÆÄ°ª(Åõ¸íµµ) º¯°æ (1 -> 0)
+            // ì•ŒíŒŒê°’(íˆ¬ëª…ë„) ë³€ê²½ (1 -> 0)
             float alpha = Mathf.Lerp(1f, 0f, timer / fadeOutTime);
             goldPopupText.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
 
             timer += Time.deltaTime;
-            yield return null; // 1ÇÁ·¹ÀÓ ´ë±â
+            yield return null; // 1í”„ë ˆì„ ëŒ€ê¸°
         }
 
-        // 4. ³¡³ª¸é ²ô±â
+        // 4. ëë‚˜ë©´ ë„ê¸°
         goldPopupText.gameObject.SetActive(false);
-        goldPopupCoroutine = null; // ÄÚ·çÆ¾ Á¾·á Ç¥½Ã
+        goldPopupCoroutine = null; // ì½”ë£¨í‹´ ì¢…ë£Œ í‘œì‹œ
     }
 
     IEnumerator BlinkEffect()

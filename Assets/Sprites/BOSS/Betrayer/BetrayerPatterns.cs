@@ -6,26 +6,26 @@ public class BetrayerPatterns : MonoBehaviour
     public static BetrayerPatterns Instance { get; private set; }
 
     [Header("Projectiles & FX")]
-    [Tooltip("¾Õ¿¡¼­ ÆãÇÏ°í ÅÍÁö´Â ±Ù°Å¸® Æø¹ß ÀÌÆåÆ®/Åõ»çÃ¼")]
+    [Tooltip("ì•ì—ì„œ í‘í•˜ê³  í„°ì§€ëŠ” ê·¼ê±°ë¦¬ í­ë°œ ì´í™íŠ¸/íˆ¬ì‚¬ì²´")]
     public GameObject charge1BurstPrefab;
-    [Tooltip("Âß ³¯¾Æ°¡´Â ¸¶¹ı ¹Ì»çÀÏ Åõ»çÃ¼")]
+    [Tooltip("ì­‰ ë‚ ì•„ê°€ëŠ” ë§ˆë²• ë¯¸ì‚¬ì¼ íˆ¬ì‚¬ì²´")]
     public GameObject charge2MissilePrefab;
 
     [Header("Fire Points")]
-    public Transform forwardFirePoint; // ÁöÆÎÀÌ ¾ÕºÎºĞ
-    public Transform upwardFirePoint;  // ÁöÆÎÀÌ¸¦ À§·Î µé¾úÀ» ¶§ ³¡ºÎºĞ
+    public Transform forwardFirePoint; // ì§€íŒ¡ì´ ì•ë¶€ë¶„
+    public Transform upwardFirePoint;  // ì§€íŒ¡ì´ë¥¼ ìœ„ë¡œ ë“¤ì—ˆì„ ë•Œ ëë¶€ë¶„
 
     [Header("Animation Triggers")]
-    public string animAttack1 = "doAttack1";      // ¾ÕÂÊ ¸¶¹ı
-    public string animAttack2 = "doAttack2";      // ´ë°¢¼± À§ ¸¶¹ı (¸ŞÅ×¿À ½Ãµ¿)
-    public string animMagicSphere = "doMagicSphere"; // ±â ¸ğÀ¸±â
-    public string animJump = "doJump";            // Á¡ÇÁ
+    public string animAttack1 = "doAttack1";      // ì•ìª½ ë§ˆë²•
+    public string animAttack2 = "doAttack2";      // ëŒ€ê°ì„  ìœ„ ë§ˆë²• (ë©”í…Œì˜¤ ì‹œë™)
+    public string animMagicSphere = "doMagicSphere"; // ê¸° ëª¨ìœ¼ê¸°
+    public string animJump = "doJump";            // ì í”„
 
     [Header("Pattern Settings")]
-    public float jumpPower = 12f;          // ÆĞÅÏ B Á¡ÇÁ·Â
-    public int meteorCount = 5;            // ÆĞÅÏ C ¸ŞÅ×¿À °³¼ö
-    public float meteorSpawnHeight = 8f;   // ¸ŞÅ×¿À°¡ »ı¼ºµÉ ³ôÀÌ (ÇÃ·¹ÀÌ¾î ¸Ó¸® À§)
-    public float meteorDelay = 0.9f;       // ¸ŞÅ×¿À °£ ¶³¾îÁö´Â °£°İ
+    public float jumpPower = 12f;          // íŒ¨í„´ B ì í”„ë ¥
+    public int meteorCount = 5;            // íŒ¨í„´ C ë©”í…Œì˜¤ ê°œìˆ˜
+    public float meteorSpawnHeight = 8f;   // ë©”í…Œì˜¤ê°€ ìƒì„±ë  ë†’ì´ (í”Œë ˆì´ì–´ ë¨¸ë¦¬ ìœ„)
+    public float meteorDelay = 0.9f;       // ë©”í…Œì˜¤ ê°„ ë–¨ì–´ì§€ëŠ” ê°„ê²©
 
     void Awake()
     {
@@ -34,7 +34,7 @@ public class BetrayerPatterns : MonoBehaviour
     }
 
     // ==================================================================================
-    // ¸ŞÀÎ ÆĞÅÏ ÇÔ¼ö (StrongEnemyAI°¡ È£Ãâ)
+    // ë©”ì¸ íŒ¨í„´ í•¨ìˆ˜ (StrongEnemyAIê°€ í˜¸ì¶œ)
     // ==================================================================================
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform playerTR)
     {
@@ -42,141 +42,147 @@ public class BetrayerPatterns : MonoBehaviour
 
         switch (patternSelect)
         {
-            case 0: // ÆĞÅÏ A: ±ÙÁ¢ ¸¶·Â ¹æÃâ (Attack1 + Charge1 Æã!)
+            case 0: // íŒ¨í„´ A: ê·¼ì ‘ ë§ˆë ¥ ë°©ì¶œ (Attack1 + Charge1 í‘!)
                 yield return StartCoroutine(Pattern_ArcaneBurst(anim, bossTR, playerTR));
                 break;
-            case 1: // ÆĞÅÏ B: È¸ÇÇ ±âµ¿ ÈÄ »ç°İ (Jump + ÂøÁö ÈÄ Charge2 ¹ß»ç)
+            case 1: // íŒ¨í„´ B: íšŒí”¼ ê¸°ë™ í›„ ì‚¬ê²© (Jump + ì°©ì§€ í›„ Charge2 ë°œì‚¬)
                 yield return StartCoroutine(Pattern_EvasiveShot(anim, bossRB, playerTR));
                 break;
-            case 2: // ÆĞÅÏ C: À¯¼º¿ì (±â ¸ğÀ¸°í -> ÇÏ´Ã·Î ½ô -> ÇÃ·¹ÀÌ¾î ¸Ó¸® À§·Î ¶³¾îÁü)
+            case 2: // íŒ¨í„´ C: ìœ ì„±ìš° (ê¸° ëª¨ìœ¼ê³  -> í•˜ëŠ˜ë¡œ ì¨ -> í”Œë ˆì´ì–´ ë¨¸ë¦¬ ìœ„ë¡œ ë–¨ì–´ì§)
                 yield return StartCoroutine(Pattern_MeteorShower(anim, bossTR, playerTR));
                 break;
         }
 
-        yield return new WaitForSeconds(1.2f); // °øÅë ÈÄµô·¹ÀÌ
+        yield return new WaitForSeconds(1.2f); // ê³µí†µ í›„ë”œë ˆì´
     }
 
     // ==================================================================================
-    // ¼¼ºÎ ÆĞÅÏ ±¸Çö
+    // ì„¸ë¶€ íŒ¨í„´ êµ¬í˜„
     // ==================================================================================
 
-    // --- ÆĞÅÏ A: ±ÙÁ¢ ¸¶·Â ¹æÃâ (Attack1 -> Charge1) ---
-    // ¼³¸í: ÇÃ·¹ÀÌ¾î ¹æÇâÀ» º¸°í Attack1 ¸ğ¼ÇÀ» ÃëÇÑ µÚ, ¹Ù·Î ¾Õ¿¡¼­ Charge1À» ÅÍ¶ß¸³´Ï´Ù.
+    // --- íŒ¨í„´ A: ê·¼ì ‘ ë§ˆë ¥ ë°©ì¶œ (Attack1 -> Charge1) ---
+    // ì„¤ëª…: í”Œë ˆì´ì–´ ë°©í–¥ì„ ë³´ê³  Attack1 ëª¨ì…˜ì„ ì·¨í•œ ë’¤, ë°”ë¡œ ì•ì—ì„œ Charge1ì„ í„°ëœ¨ë¦½ë‹ˆë‹¤.
     IEnumerator Pattern_ArcaneBurst(Animator anim, Transform bossTR, Transform playerTR)
     {
         StrongEnemyAI bossAI = bossTR.GetComponent<StrongEnemyAI>();
         FacePlayer(bossTR, playerTR);
 
-        // 1. ¾ÕÂÊ °ø°İ ¸ğ¼Ç
+        // 1. ì•ìª½ ê³µê²© ëª¨ì…˜
         anim.SetTrigger(animAttack1);
-        // ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ÁöÆÎÀÌ¸¦ ³»¹Ì´Â Å¸ÀÌ¹Ö¿¡ ¸ÂÃç ´ë±â (Á¶Àı ÇÊ¿ä)
+        // ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ì§€íŒ¡ì´ë¥¼ ë‚´ë¯¸ëŠ” íƒ€ì´ë°ì— ë§ì¶° ëŒ€ê¸° (ì¡°ì ˆ í•„ìš”)
         yield return new WaitForSeconds(1.0f);
 
-        // 2. Charge1 (Æã! ÇÏ°í ÅÍÁö´Â °Í) »ı¼º
-        // ³¯¾Æ°¡Áö ¾Ê°Ô ÇÏ·Á¸é ChargeProjectile ½ºÅ©¸³Æ®¿¡¼­ ¼Óµµ¸¦ 0À¸·Î ÁÖ°Å³ª,
-        // ¾Æ¿¹ ¿òÁ÷ÀÓÀÌ ¾ø´Â º°µµÀÇ Æø¹ß ÇÁ¸®ÆÕÀ» »ç¿ëÇØ¾ß ÇÕ´Ï´Ù.
-        // ¿©±â¼­´Â ±âÁ¸ Åõ»çÃ¼ ½ºÅ©¸³Æ®¸¦ È°¿ëÇÏµÇ ¹æÇâÀ» ÁÖÁö ¾Ê¾Æ Á¦ÀÚ¸®¿¡ »ı¼ºÇÕ´Ï´Ù.
-        Vector3 point = forwardFirePoint.position + new Vector3(-4.0f, +3.0f, 0.0f);
+        // 2. Charge1 (í‘! í•˜ê³  í„°ì§€ëŠ” ê²ƒ) ìƒì„±
+        // ë‚ ì•„ê°€ì§€ ì•Šê²Œ í•˜ë ¤ë©´ ChargeProjectile ìŠ¤í¬ë¦½íŠ¸ì—ì„œ ì†ë„ë¥¼ 0ìœ¼ë¡œ ì£¼ê±°ë‚˜,
+        // ì•„ì˜ˆ ì›€ì§ì„ì´ ì—†ëŠ” ë³„ë„ì˜ í­ë°œ í”„ë¦¬íŒ¹ì„ ì‚¬ìš©í•´ì•¼ í•©ë‹ˆë‹¤.
+        // ì—¬ê¸°ì„œëŠ” ê¸°ì¡´ íˆ¬ì‚¬ì²´ ìŠ¤í¬ë¦½íŠ¸ë¥¼ í™œìš©í•˜ë˜ ë°©í–¥ì„ ì£¼ì§€ ì•Šì•„ ì œìë¦¬ì— ìƒì„±í•©ë‹ˆë‹¤.
+        float dirX = (playerTR != null && playerTR.position.x > bossTR.position.x) ? 1f : -1f;
+        Vector3 point = bossTR.position + new Vector3(dirX * 4.0f, 3.0f, 0.0f);
         FireProjectile(bossAI, charge1BurstPrefab, point, Vector2.zero);
 
-        yield return new WaitForSeconds(0.6f); // ÈÄµô·¹ÀÌ
+        yield return new WaitForSeconds(0.6f); // í›„ë”œë ˆì´
     }
 
-    // --- ÆĞÅÏ B: È¸ÇÇ ±âµ¿ ÈÄ »ç°İ (Jump -> Land -> Charge2) ---
-    // ¼³¸í: Á¦ÀÚ¸® Á¡ÇÁ·Î °ø°İÀ» ÇÇÇÑ µÚ, ÂøÁöÇÏÀÚ¸¶ÀÚ ÇÃ·¹ÀÌ¾î¿¡°Ô Charge2¸¦ ³¯¸³´Ï´Ù.
+    // --- íŒ¨í„´ B: íšŒí”¼ ê¸°ë™ í›„ ì‚¬ê²© (Jump -> Land -> Charge2) ---
+    // ì„¤ëª…: ì œìë¦¬ ì í”„ë¡œ ê³µê²©ì„ í”¼í•œ ë’¤, ì°©ì§€í•˜ìë§ˆì í”Œë ˆì´ì–´ì—ê²Œ Charge2ë¥¼ ë‚ ë¦½ë‹ˆë‹¤.
     IEnumerator Pattern_EvasiveShot(Animator anim, Rigidbody2D bossRB, Transform playerTR)
     {
         StrongEnemyAI bossAI = bossRB.GetComponent<StrongEnemyAI>();
 
-        // 1. Á¡ÇÁ
+        // 1. ì í”„
+        if (bossAI != null) bossAI.isPhysicsControlledByPattern = true;
         anim.SetTrigger(animJump);
-        bossRB.bodyType = RigidbodyType2D.Dynamic; // ¹°¸® ÄÑ±â
-        bossRB.linearVelocity = Vector2.up * jumpPower; // À§·Î µµ¾à
+        bossRB.bodyType = RigidbodyType2D.Dynamic; // ë¬¼ë¦¬ ì¼œê¸°
+        bossRB.linearVelocity = Vector2.up * jumpPower; // ìœ„ë¡œ ë„ì•½
 
-        // °øÁß¿¡ ÀÖ´Â ½Ã°£ ´ë±â
+        // ê³µì¤‘ì— ìˆëŠ” ì‹œê°„ ëŒ€ê¸°
         yield return new WaitForSeconds(1.0f);
 
-        // ÂøÁö Ã³¸®
+        // ì°©ì§€ ì²˜ë¦¬
         bossRB.linearVelocity = Vector2.zero;
-        bossRB.bodyType = RigidbodyType2D.Kinematic; // ¹°¸® ²ô±â (AI Á¦¾î º¹±Í)
+        bossRB.bodyType = RigidbodyType2D.Kinematic; // ë¬¼ë¦¬ ë„ê¸° (AI ì œì–´ ë³µê·€)
+        if (bossAI != null) bossAI.isPhysicsControlledByPattern = false;
 
 
-        // 2. ÂøÁö Á÷ÈÄ »ç°İ
+        // 2. ì°©ì§€ ì§í›„ ì‚¬ê²©
         FacePlayer(bossRB.transform, playerTR);
-        // ¹ß»ç ¸ğ¼Ç ¾øÀÌ Áï½Ã ¹ß»çÇÏ°Å³ª, ¾ÆÁÖ ÂªÀº Attack1À» ¼¯À» ¼öµµ ÀÖÀ½
-        // ¿©±â¼­´Â ºü¸¥ ¹İ°İÀ» À§ÇØ ¹Ù·Î ¹ß»çÇÕ´Ï´Ù.
+        float dirX = (playerTR != null && playerTR.position.x > bossRB.transform.position.x) ? 1f : -1f;
+        Vector2 shootDir = new Vector2(dirX, 0f);
+        // ë°œì‚¬ ëª¨ì…˜ ì—†ì´ ì¦‰ì‹œ ë°œì‚¬í•˜ê±°ë‚˜, ì•„ì£¼ ì§§ì€ Attack1ì„ ì„ì„ ìˆ˜ë„ ìˆìŒ
+        // ì—¬ê¸°ì„œëŠ” ë¹ ë¥¸ ë°˜ê²©ì„ ìœ„í•´ ë°”ë¡œ ë°œì‚¬í•©ë‹ˆë‹¤.
         anim.SetTrigger(animAttack1);
-        // ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ÁöÆÎÀÌ¸¦ ³»¹Ì´Â Å¸ÀÌ¹Ö¿¡ ¸ÂÃç ´ë±â (Á¶Àı ÇÊ¿ä)
+        // ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ì§€íŒ¡ì´ë¥¼ ë‚´ë¯¸ëŠ” íƒ€ì´ë°ì— ë§ì¶° ëŒ€ê¸° (ì¡°ì ˆ í•„ìš”)
         yield return new WaitForSeconds(0.5f);
-        Vector3 point = forwardFirePoint.position + new Vector3(-2.0f, +2.0f, 0.0f);
-        FireProjectile(bossAI, charge2MissilePrefab, point, bossRB.transform.right);
+        Vector3 point = bossRB.transform.position + new Vector3(dirX * 2.0f, 2.0f, 0.0f);
+        FireProjectile(bossAI, charge2MissilePrefab, point, shootDir);
         anim.SetTrigger(animAttack1);
         yield return new WaitForSeconds(1.0f);
-        FireProjectile(bossAI, charge2MissilePrefab, point, bossRB.transform.right);
+        FireProjectile(bossAI, charge2MissilePrefab, point, shootDir);
         anim.SetTrigger(animAttack1);
         yield return new WaitForSeconds(1.0f);
-        FireProjectile(bossAI, charge2MissilePrefab, point, bossRB.transform.right);
+        FireProjectile(bossAI, charge2MissilePrefab, point, shootDir);
 
         yield return new WaitForSeconds(0.5f);
     }
 
-    // --- ÆĞÅÏ C: À¯¼º¿ì (MagicSphere -> Attack2 -> ÇÏ´Ã¿¡¼­ Charge2 ³«ÇÏ) ---
-    // ¼³¸í: ±â¸¦ ¸ğÀº ÈÄ ÇÏ´Ã·Î ¸¶¹ıÀ» ½î¾Æ ¿Ã¸®´Â ½Ã´¿À» ÇÕ´Ï´Ù. Àá½Ã ÈÄ ÇÃ·¹ÀÌ¾î ¸Ó¸® À§¿¡¼­ Charge2°¡ ºñÃ³·³ ½ñ¾ÆÁı´Ï´Ù.
+    // --- íŒ¨í„´ C: ìœ ì„±ìš° (MagicSphere -> Attack2 -> í•˜ëŠ˜ì—ì„œ Charge2 ë‚™í•˜) ---
+    // ì„¤ëª…: ê¸°ë¥¼ ëª¨ì€ í›„ í•˜ëŠ˜ë¡œ ë§ˆë²•ì„ ì˜ì•„ ì˜¬ë¦¬ëŠ” ì‹œëŠ‰ì„ í•©ë‹ˆë‹¤. ì ì‹œ í›„ í”Œë ˆì´ì–´ ë¨¸ë¦¬ ìœ„ì—ì„œ Charge2ê°€ ë¹„ì²˜ëŸ¼ ìŸì•„ì§‘ë‹ˆë‹¤.
     IEnumerator Pattern_MeteorShower(Animator anim, Transform bossTR, Transform playerTR)
     {
         StrongEnemyAI bossAI = bossTR.GetComponent<StrongEnemyAI>();
         FacePlayer(bossTR, playerTR);
 
-        // 1. ±â ¸ğÀ¸±â (Ã¤³Î¸µ)
+        // 1. ê¸° ëª¨ìœ¼ê¸° (ì±„ë„ë§)
         anim.SetTrigger(animMagicSphere);
+        yield return new WaitForSeconds(0.5f);
 
-        // 2. ÇÏ´Ã·Î ½î¾Æ ¿Ã¸®´Â ¸ğ¼Ç (Attack2 È°¿ë!)
-        // ½ÇÁ¦·Î´Â ¾Æ¹«°Íµµ ¾È ½îÁö¸¸, ½î´Â Ã´ ¿¬ÃâÇÕ´Ï´Ù.
+        // 2. í•˜ëŠ˜ë¡œ ì˜ì•„ ì˜¬ë¦¬ëŠ” ëª¨ì…˜ (Attack2 í™œìš©!)
+        // ì‹¤ì œë¡œëŠ” ì•„ë¬´ê²ƒë„ ì•ˆ ì˜ì§€ë§Œ, ì˜ëŠ” ì²™ ì—°ì¶œí•©ë‹ˆë‹¤.
         anim.SetTrigger(animAttack2);
-        yield return new WaitForSeconds(0.5f); // ÇÏ´ÃÀ» º¸´Â ½Ã°£
+        yield return new WaitForSeconds(0.5f); // í•˜ëŠ˜ì„ ë³´ëŠ” ì‹œê°„
 
-        // 3. ÇÃ·¹ÀÌ¾î ¸Ó¸® À§¿¡¼­ ¸ŞÅ×¿À ³«ÇÏ ½ÃÀÛ
+        // 3. í”Œë ˆì´ì–´ ë¨¸ë¦¬ ìœ„ì—ì„œ ë©”í…Œì˜¤ ë‚™í•˜ ì‹œì‘
         if (playerTR != null)
         {
             for (int i = 0; i < meteorCount; i++)
             {
-                // ÇÃ·¹ÀÌ¾îÀÇ ÇöÀç X À§Ä¡ + ·£´ı ¹üÀ§ ¾à°£
+                // í”Œë ˆì´ì–´ì˜ í˜„ì¬ X ìœ„ì¹˜ + ëœë¤ ë²”ìœ„ ì•½ê°„
                 float randomX = Random.Range(-1.5f, 1.5f);
                 Vector3 spawnPos = new Vector3(playerTR.position.x + randomX, playerTR.position.y + meteorSpawnHeight, 0);
 
-                // ÇÏ´Ã¿¡¼­ ¾Æ·¡·Î(Vector2.down) Charge2 ¹ß»ç
+                // í•˜ëŠ˜ì—ì„œ ì•„ë˜ë¡œ(Vector2.down) Charge2 ë°œì‚¬
                 FireProjectile(bossAI, charge2MissilePrefab, spawnPos, Vector2.down);
 
-                // ´ÙÀ½ ¸ŞÅ×¿À±îÁö ¾à°£ ´ë±â
+                // ë‹¤ìŒ ë©”í…Œì˜¤ê¹Œì§€ ì•½ê°„ ëŒ€ê¸°
                 yield return new WaitForSeconds(meteorDelay);
             }
         }
 
-        yield return new WaitForSeconds(1.0f); // ±ä ÈÄµô·¹ÀÌ
+        yield return new WaitForSeconds(1.0f); // ê¸´ í›„ë”œë ˆì´
     }
 
 
     // ==================================================================================
-    // º¸Á¶ ÇÔ¼öµé
+    // ë³´ì¡° í•¨ìˆ˜ë“¤
     // ==================================================================================
 
-    // Åõ»çÃ¼ ¹ß»ç ÅëÇÕ ÇïÆÛ ÇÔ¼ö
-    // ¾î¶² ÇÁ¸®ÆÕÀ», ¾îµğ¼­, ¾î´À ¹æÇâÀ¸·Î ½òÁö °áÁ¤ÇÕ´Ï´Ù.
+    // íˆ¬ì‚¬ì²´ ë°œì‚¬ í†µí•© í—¬í¼ í•¨ìˆ˜
+    // ì–´ë–¤ í”„ë¦¬íŒ¹ì„, ì–´ë””ì„œ, ì–´ëŠ ë°©í–¥ìœ¼ë¡œ ì ì§€ ê²°ì •í•©ë‹ˆë‹¤.
     private void FireProjectile(StrongEnemyAI bossAI, GameObject prefab, Vector3 spawnPos, Vector2 direction)
     {
         if (prefab == null) return;
 
         GameObject projectile = Instantiate(prefab, spawnPos, Quaternion.identity);
-        // Áö³­¹ø¿¡ ¸¸µç ChargeProjectile ½ºÅ©¸³Æ®¸¦ »ç¿ëÇÑ´Ù°í °¡Á¤ÇÕ´Ï´Ù.
+        // ì§€ë‚œë²ˆì— ë§Œë“  ChargeProjectile ìŠ¤í¬ë¦½íŠ¸ë¥¼ ì‚¬ìš©í•œë‹¤ê³  ê°€ì •í•©ë‹ˆë‹¤.
         ChargeProjectile chargeScript = projectile.GetComponent<ChargeProjectile>();
         if (chargeScript != null)
         {
-            // ¹æÇâ º¤ÅÍ°¡ 0ÀÌ¸é(Charge1 Æã!) ¼Óµµ¸¦ 0À¸·Î ÃÊ±âÈ­, ¾Æ´Ï¸é ÇØ´ç ¹æÇâÀ¸·Î ¹ß»ç
+            // ë°©í–¥ ë²¡í„°ê°€ 0ì´ë©´(Charge1 í‘!) ì†ë„ë¥¼ 0ìœ¼ë¡œ ì´ˆê¸°í™”, ì•„ë‹ˆë©´ í•´ë‹¹ ë°©í–¥ìœ¼ë¡œ ë°œì‚¬
             if (direction == Vector2.zero)
             {
-                // ChargeProjectile¿¡ ¼Óµµ¸¦ 0À¸·Î ¼³Á¤ÇÏ´Â ±â´ÉÀÌ ÇÊ¿äÇÏ°Å³ª,
-                // ÇÁ¸®ÆÕ ÀÚÃ¼ÀÇ ¼Óµµ ¼³Á¤ÀÌ 0ÀÌ¾î¾ß ÇÕ´Ï´Ù.
-                // ¿©±â¼­´Â ¹æÇâ¸¸ ³Ñ°ÜÁÖ°í ChargeProjectile¿¡¼­ Ã³¸®ÇÏ°Ô ÇÕ´Ï´Ù.
+                // ChargeProjectileì— ì†ë„ë¥¼ 0ìœ¼ë¡œ ì„¤ì •í•˜ëŠ” ê¸°ëŠ¥ì´ í•„ìš”í•˜ê±°ë‚˜,
+                // í”„ë¦¬íŒ¹ ìì²´ì˜ ì†ë„ ì„¤ì •ì´ 0ì´ì–´ì•¼ í•©ë‹ˆë‹¤.
+                // ì—¬ê¸°ì„œëŠ” ë°©í–¥ë§Œ ë„˜ê²¨ì£¼ê³  ChargeProjectileì—ì„œ ì²˜ë¦¬í•˜ê²Œ í•©ë‹ˆë‹¤.
                 chargeScript.Initialize(bossAI, Vector2.zero);
             }
             else
@@ -186,7 +192,7 @@ public class BetrayerPatterns : MonoBehaviour
         }
     }
 
-    // ÇÃ·¹ÀÌ¾î ¹æÇâ º¸±â
+    // í”Œë ˆì´ì–´ ë°©í–¥ ë³´ê¸°
     private void FacePlayer(Transform bossTR, Transform playerTR)
     {
         if (playerTR == null) return;

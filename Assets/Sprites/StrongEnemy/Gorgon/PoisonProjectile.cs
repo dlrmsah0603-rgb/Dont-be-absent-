@@ -1,32 +1,54 @@
-// PoisonProjectile.cs (¿¹½Ã)
+// PoisonProjectile.cs (ì˜ˆì‹œ)
 using UnityEngine;
 
 public class PoisonProjectile : MonoBehaviour
 {
     public float speed = 10f;
-    public LayerMask targetLayers; // Player Ã¼Å© ÇÊ¼ö!
+    public LayerMask targetLayers; // Player ì²´í¬ í•„ìˆ˜!
     private bool hit = false;
 
-    // ¡Ú ÁÖÀÎ´ÔÀ» ±â¾ïÇÒ º¯¼ö
+    // â˜… ì£¼ì¸ë‹˜ì„ ê¸°ì–µí•  ë³€ìˆ˜
     private StrongEnemyAI ownerBoss;
+    private Vector2 moveDirection = Vector2.left;
+    private Rigidbody2D rb;
 
-    // ¡Ú ÁÖÀÎÀ» ¼³Á¤ÇÏ´Â ÇÔ¼ö (GorgonPatterns¿¡¼­ È£Ãâ)
+    // â˜… ì£¼ì¸ì„ ì„¤ì •í•˜ëŠ” í•¨ìˆ˜ (GorgonPatternsì—ì„œ í˜¸ì¶œ)
     public void Initialize(StrongEnemyAI boss)
     {
+        Initialize(boss, Vector2.left);
+    }
+
+    public void Initialize(StrongEnemyAI boss, Vector2 direction)
+    {
         this.ownerBoss = boss;
-        Destroy(gameObject, 3.0f); // 3ÃÊ ÈÄ »èÁ¦
+        this.moveDirection = direction == Vector2.zero ? Vector2.left : direction.normalized;
+        rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.gravityScale = 0f;
+            rb.linearVelocity = this.moveDirection * speed;
+        }
+        Destroy(gameObject, 3.0f); // 3ì´ˆ í›„ ì‚­ì œ
+    }
+
+    void Update()
+    {
+        if (rb == null)
+        {
+            transform.Translate(moveDirection * speed * Time.deltaTime, Space.World);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (ownerBoss == null || hit == true) return;
-        // Å¸°Ù ·¹ÀÌ¾î¿Í Ãæµ¹ ½Ã
+        // íƒ€ê²Ÿ ë ˆì´ì–´ì™€ ì¶©ëŒ ì‹œ
         if ((targetLayers.value & (1 << other.gameObject.layer)) > 0)
         {
-            // ¡Ú ÁÖÀÎ´Ô¿¡°Ô Ã³¸® À§ÀÓ (ÆĞ¸µ/µ¥¹ÌÁö °è»ê)
+            // â˜… ì£¼ì¸ë‹˜ì—ê²Œ ì²˜ë¦¬ ìœ„ì„ (íŒ¨ë§/ë°ë¯¸ì§€ ê³„ì‚°)
             ownerBoss.ApplyDamageToTargets(new Collider2D[] { other });
             hit = true;
-            //Destroy(gameObject); // ¸Â¾ÒÀ¸´Ï »èÁ¦
+            //Destroy(gameObject); // ë§ì•˜ìœ¼ë‹ˆ ì‚­ì œ
         }
     }
 }

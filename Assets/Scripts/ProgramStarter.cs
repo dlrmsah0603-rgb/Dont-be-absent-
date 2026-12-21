@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[System.Serializable] // ¡Ú¡Ú¡Ú ÀÌ°Å ÇÊ¼ö! ¾øÀ¸¸é ÀúÀå ¾È µÊ!
+[System.Serializable] // â˜…â˜…â˜… ì´ê±° í•„ìˆ˜! ì—†ìœ¼ë©´ ì €ì¥ ì•ˆ ë¨!
 public class UnitStat
 {
     public int id;
@@ -12,12 +12,12 @@ public class UnitStat
         level = l;
     }
 }
-[System.Serializable] // ¡Ú¡Ú¡Ú ÇÊ¼ö!
+[System.Serializable] // â˜…â˜…â˜… í•„ìˆ˜!
 public class Units
 {
     public List<UnitStat> units = new List<UnitStat>();
 }
-[System.Serializable] // ¡Ú¡Ú¡Ú ÀÌ°Å ÇÊ¼ö! ¾øÀ¸¸é ÀúÀå ¾È µÊ!
+[System.Serializable] // â˜…â˜…â˜… ì´ê±° í•„ìˆ˜! ì—†ìœ¼ë©´ ì €ì¥ ì•ˆ ë¨!
 public class PlayerStat
 {
     public float attack;
@@ -38,8 +38,8 @@ public class ProgramStarter : MonoBehaviour
 
     void Awake()
     {
-        // 1920x1080 ÇØ»óµµ·Î ¼³Á¤, ÀüÃ¼ È­¸é ¸ğµå (¶Ç´Â Ã¢ ¸ğµå)
-        // true = ÀüÃ¼ È­¸é, false = Ã¢ ¸ğµå
+        // 1920x1080 í•´ìƒë„ë¡œ ì„¤ì •, ì „ì²´ í™”ë©´ ëª¨ë“œ (ë˜ëŠ” ì°½ ëª¨ë“œ)
+        // true = ì „ì²´ í™”ë©´, false = ì°½ ëª¨ë“œ
         Screen.SetResolution(1920, 1080, true);
 
         if (Instance == null)
@@ -54,6 +54,7 @@ public class ProgramStarter : MonoBehaviour
     public void ResetSaveData()
     {
         PlayerPrefs.DeleteAll();
+        MoveScene.currentStage = 0;
 
         PlayerPrefs.SetInt("UnlockedStage", 0);//
         Debug.Log("UnlockedStage:" + PlayerPrefs.GetInt("UnlockedStage"));

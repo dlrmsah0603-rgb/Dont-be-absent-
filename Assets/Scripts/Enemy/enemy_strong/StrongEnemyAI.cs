@@ -57,6 +57,8 @@ public class StrongEnemyAI : MonoBehaviour
     private Coroutine attackPatternCoroutine;
 
     public bool boss = false;
+    [HideInInspector]
+    public bool isPhysicsControlledByPattern = false;
 
     private GaugeManager gaugeManger;
 
@@ -88,6 +90,8 @@ public class StrongEnemyAI : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isPhysicsControlledByPattern) return;
+
         if (isMoving && !isEngaged)
         {
             rb.bodyType = RigidbodyType2D.Dynamic;
@@ -300,8 +304,7 @@ public class StrongEnemyAI : MonoBehaviour
             PlayerStats player = hit.GetComponent<PlayerStats>();
             if (player != null)
             {
-                float defensePercent = Mathf.Min(GameManager.Instance.playerSkillStat.def * 0.01F, 0.9F);
-                player.TakeDamage(Mathf.RoundToInt(attackDamage * (1.0F - defensePercent)));
+                player.TakeDamage(attackDamage);
 
                 ProgramStarter.Instance.AddCount("TotalParryFailCount");
 
@@ -335,6 +338,8 @@ public class StrongEnemyAI : MonoBehaviour
         {
             Debug.Log("게임 클리어!");
             UnitStats.Instance.IsGameCleared = true;
+            if (GameManager.Instance != null)
+                GameManager.Instance.SaveGems();
         }
 
         PlayerStats.Instance.AddGold(strongEnemyKillBonus);

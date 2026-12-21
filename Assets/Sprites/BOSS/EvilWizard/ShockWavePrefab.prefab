@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84898c70e2bc5f546a24de3af1d514ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvilWizardShockwave
-  speed: -10
+  speed: 10
   lifeTime: 2
   targetLayers:
     serializedVersion: 2

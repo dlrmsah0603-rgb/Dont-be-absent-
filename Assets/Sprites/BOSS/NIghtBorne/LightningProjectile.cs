@@ -5,7 +5,7 @@ public class LightningProjectile : MonoBehaviour
     public int damage = 30;
     public float speed = 20f;
     public float lifeTime = 1.0f;
-    public bool isStationary = false; // true¸é Á¦ÀÚ¸®¿¡¼­ ÅÍÁö´Â ¹ø°³ (ÇÏ´Ã¿¡¼­ Äç)
+    public bool isStationary = false; // trueë©´ ì œìë¦¬ì—ì„œ í„°ì§€ëŠ” ë²ˆê°œ (í•˜ëŠ˜ì—ì„œ ì¾…)
 
     private Vector3 moveDir;
     private StrongEnemyAI ownerBoss;
@@ -16,7 +16,7 @@ public class LightningProjectile : MonoBehaviour
         moveDir = dir;
         isStationary = stationary;
 
-        // ¹æÇâ¿¡ ¸ÂÃç È¸Àü (Áö±×Àç±× °ø°İ ¶§ ¸ÚÁü)
+        // ë°©í–¥ì— ë§ì¶° íšŒì „ (ì§€ê·¸ì¬ê·¸ ê³µê²© ë•Œ ë©‹ì§)
         if (!isStationary && dir != Vector3.zero)
         {
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
@@ -36,16 +36,20 @@ public class LightningProjectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // ÇÃ·¹ÀÌ¾î³ª ¾Æ±º À¯´Ö¸¸ Å¸°İ
-        if (collision.CompareTag("Ally") || collision.GetComponent<UnitStats>() != null)
+        // í”Œë ˆì´ì–´ë‚˜ ì•„êµ° ìœ ë‹›ë§Œ íƒ€ê²©
+        int layer = collision.gameObject.layer;
+        bool isPlayer = layer == LayerMask.NameToLayer("Player") || collision.GetComponent<PlayerStats>() != null;
+        bool isAllyUnit = layer == LayerMask.NameToLayer("Ally") && collision.GetComponent<UnitStats>() != null;
+
+        if (isPlayer || isAllyUnit)
         {
-            // º¸½º ½ºÅ©¸³Æ®¸¦ ÅëÇØ µ¥¹ÌÁö Àü´Ş (ÆĞ¸µ Ã³¸® µîÀ» À§ÇØ)
+            // ë³´ìŠ¤ ìŠ¤í¬ë¦½íŠ¸ë¥¼ í†µí•´ ë°ë¯¸ì§€ ì „ë‹¬ (íŒ¨ë§ ì²˜ë¦¬ ë“±ì„ ìœ„í•´)
             if (ownerBoss != null)
             {
                 ownerBoss.ApplyDamageToTargets(new Collider2D[] { collision });
             }
             Destroy(gameObject);
-            // ¹ø°³´Â °üÅëÇÏ´Â ¸ÀÀÌ ÀÖÀ¸¹Ç·Î Destroy ¾È ÇÔ (¿øÇÏ½Ã¸é Destroy ³ÖÀ¸¼¼¿ä)
+            // ë²ˆê°œëŠ” ê´€í†µí•˜ëŠ” ë§›ì´ ìˆìœ¼ë¯€ë¡œ Destroy ì•ˆ í•¨ (ì›í•˜ì‹œë©´ Destroy ë„£ìœ¼ì„¸ìš”)
         }
     }
 }

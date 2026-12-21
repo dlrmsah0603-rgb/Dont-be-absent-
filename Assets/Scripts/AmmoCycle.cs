@@ -29,7 +29,7 @@ public class AmmoCycle : MonoBehaviour
             // 적 피격 이벤트
             float atk = GameManager.Instance.playerSkillStat.atk;
             float pc = (float)GameManager.Instance.parryComboCount;
-            int damage = Mathf.RoundToInt(60.0F * (1.0F + atk * 0.01F * pc));
+            int damage = Mathf.RoundToInt(60.0F * (1.0F + atk * 0.01F) * (1.0F + pc * 0.1F));
 
             var strongEnemy = collider.GetComponent<StrongEnemyAI>();
             if (strongEnemy != null)

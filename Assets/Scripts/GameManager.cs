@@ -53,6 +53,10 @@ public class GameManager : MonoBehaviour
 
     public int parryComboCount = 0;
 
+    private float irBonusDef = 0.0F;
+    private Coroutine irPhaseCoroutine;
+    private GameObject irBubbleObj;
+
     private GameObject firePoint;
 
     void Awake()
@@ -225,12 +229,13 @@ public class GameManager : MonoBehaviour
             Vector2 center = playerObject.transform.position;
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
+            float comboMultiplier = 1.0F + parryComboCount * 0.25F;
+            int damage = CalcDamage(30.0F * comboMultiplier);
 
             foreach (var hit in hits)
             {
                 if (hit.CompareTag("Enemy"))
                 {
-                    int damage = CalcDamage(30.0F);
                     StrongEnemyAI strongEnemy = hit.GetComponent<StrongEnemyAI>();
                     if (strongEnemy != null)
                     {
@@ -260,7 +265,17 @@ public class GameManager : MonoBehaviour
         }
         else if (type == SkillType.Iron_Rebound)
         {
-            StartCoroutine(IRPhase(3.5F));
+            if (irPhaseCoroutine != null)
+            {
+                StopCoroutine(irPhaseCoroutine);
+                irPhaseCoroutine = null;
+            }
+            if (irBubbleObj != null)
+            {
+                Destroy(irBubbleObj);
+                irBubbleObj = null;
+            }
+            irPhaseCoroutine = StartCoroutine(IRPhase(3.5F));
         }
         /*
         else if (type == SkillType.Reverse_Impact)
@@ -387,22 +402,28 @@ public class GameManager : MonoBehaviour
 
     int CalcDamage(float damage)
     {
-        return Mathf.RoundToInt(damage * (1.0F + playerSkillStat.atk * 0.01F * (float)parryComboCount));
+        return Mathf.RoundToInt(damage * (1.0F + playerSkillStat.atk * 0.01F));
+    }
+
+    public float GetEffectiveDef()
+    {
+        return playerSkillStat.def + irBonusDef;
     }
 
     IEnumerator IRPhase(float seconds)
     {
-        GameObject go = (GameObject)Instantiate(Resources.Load("bubbleo"), playerObject.transform.position, Quaternion.identity, playerObject.transform);
-
-        float prevArmorment = playerSkillStat.def;
-        playerSkillStat.def *= 1.5F;
+        irBubbleObj = (GameObject)Instantiate(Resources.Load("bubbleo"), playerObject.transform.position, Quaternion.identity, playerObject.transform);
+        irBonusDef = Mathf.Max(playerSkillStat.def * 0.5F, 30.0F);
 
         yield return new WaitForSeconds(seconds);
 
-        playerSkillStat.def = prevArmorment;
-        Destroy(go);
-
-        yield return null;
+        irBonusDef = 0.0F;
+        if (irBubbleObj != null)
+        {
+            Destroy(irBubbleObj);
+            irBubbleObj = null;
+        }
+        irPhaseCoroutine = null;
     }
 
     private void UpdateImage()
@@ -464,13 +485,19 @@ public class GameManager : MonoBehaviour
         UpdateImage();
     }
 
+    public void SaveGems()
+    {
+        if (ProgramStarter.Instance != null)
+            ProgramStarter.Instance.SaveGemData(gem);
+    }
+
     public void AddGem()
     {
         gem += 1;
         gemText.text = "Gems: " + gem;
 
-        if (UnitStats.Instance.IsGameCleared)
-            ProgramStarter.Instance.SaveGemData(gem);
+        if (UnitStats.Instance != null && UnitStats.Instance.IsGameCleared)
+            SaveGems();
     }
 
     IEnumerator HitSuccessEffect(float duration, float slowMoFactor)

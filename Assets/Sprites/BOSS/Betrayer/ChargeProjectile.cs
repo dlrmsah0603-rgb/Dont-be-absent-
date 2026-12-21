@@ -2,41 +2,44 @@ using UnityEngine;
 
 public class ChargeProjectile : MonoBehaviour
 {
-    [Header("¼³Á¤")]
-    public float speed = 12f;      // ³¯¾Æ°¡´Â ¼Óµµ
-    public int damage = 30;        // µ¥¹ÌÁö
-    public float lifeTime = 0.5f;  // Åõ»çÃ¼ ¼ö¸í
+    [Header("ì„¤ì •")]
+    public float speed = 12f;      // ë‚ ì•„ê°€ëŠ” ì†ë„
+    public int damage = 30;        // ë°ë¯¸ì§€
+    public float lifeTime = 0.5f;  // íˆ¬ì‚¬ì²´ ìˆ˜ëª…
 
-    [Header("Å¸°Ù ·¹ÀÌ¾î")]
-    public LayerMask targetLayers; // Player ·¹ÀÌ¾î Ã¼Å© ÇÊ¼ö!
+    [Header("íƒ€ê²Ÿ ë ˆì´ì–´")]
+    public LayerMask targetLayers; // Player ë ˆì´ì–´ ì²´í¬ í•„ìˆ˜!
 
-    private StrongEnemyAI ownerBoss; // ÁÖÀÎ´Ô ±â¾ï
+    private StrongEnemyAI ownerBoss; // ì£¼ì¸ë‹˜ ê¸°ì–µ
 
-    // ÃÊ±âÈ­ ÇÔ¼ö (¹ß»çÇÒ ¶§ È£Ãâ)
+    // ì´ˆê¸°í™” í•¨ìˆ˜ (ë°œì‚¬í•  ë•Œ í˜¸ì¶œ)
     public void Initialize(StrongEnemyAI boss, Vector2 direction)
     {
         this.ownerBoss = boss;
-        // ¹æÇâ ¼³Á¤ ¹× ¹ß»ç
-        transform.right = direction; // Åõ»çÃ¼ÀÇ ¿À¸¥ÂÊÀ» ÁøÇà ¹æÇâÀ¸·Î ¸ÂÃã
-        GetComponent<Rigidbody2D>().linearVelocity = -1.0f * direction * speed;
+        // ë°©í–¥ ì„¤ì • ë° ë°œì‚¬
+        if (direction != Vector2.zero)
+            transform.right = direction; // íˆ¬ì‚¬ì²´ì˜ ì˜¤ë¥¸ìª½ì„ ì§„í–‰ ë°©í–¥ìœ¼ë¡œ ë§ì¶¤
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+            rb.linearVelocity = direction * speed;
 
-        Destroy(gameObject, lifeTime); // ÀÏÁ¤ ½Ã°£ ÈÄ ÀÚµ¿ »èÁ¦
+        Destroy(gameObject, lifeTime); // ì¼ì • ì‹œê°„ í›„ ìë™ ì‚­ì œ
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // ¼³Á¤µÈ Å¸°Ù ·¹ÀÌ¾î¿Í Ãæµ¹Çß´ÂÁö È®ÀÎ
+        // ì„¤ì •ëœ íƒ€ê²Ÿ ë ˆì´ì–´ì™€ ì¶©ëŒí–ˆëŠ”ì§€ í™•ì¸
         if ((targetLayers.value & (1 << other.gameObject.layer)) > 0)
         {
-            // º¸½º¿¡°Ô µ¥¹ÌÁö/ÆĞ¸µ Ã³¸® À§ÀÓ
+            // ë³´ìŠ¤ì—ê²Œ ë°ë¯¸ì§€/íŒ¨ë§ ì²˜ë¦¬ ìœ„ì„
             if (ownerBoss != null)
             {
                 ownerBoss.ApplyDamageToTargets(new Collider2D[] { other });
             }
-            // Ãæµ¹ ÀÌÆåÆ®(Æø¹ß µî)°¡ ÀÖ´Ù¸é ¿©±â¼­ Instantiate ÇÏ¼¼¿ä.
-            //Destroy(gameObject); // Ãæµ¹ ÈÄ »èÁ¦
+            // ì¶©ëŒ ì´í™íŠ¸(í­ë°œ ë“±)ê°€ ìˆë‹¤ë©´ ì—¬ê¸°ì„œ Instantiate í•˜ì„¸ìš”.
+            //Destroy(gameObject); // ì¶©ëŒ í›„ ì‚­ì œ
         }
-        // (¼±ÅÃ»çÇ×) ¶¥ÀÌ³ª º®¿¡ ´êÀ¸¸é »èÁ¦
+        // (ì„ íƒì‚¬í•­) ë•…ì´ë‚˜ ë²½ì— ë‹¿ìœ¼ë©´ ì‚­ì œ
         else if (other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             //Destroy(gameObject);

@@ -58,12 +58,12 @@ public class MoveScene : MonoBehaviour
             }
             else if (!PlayerPrefs.HasKey("UnlockedStage"))
             {
-                TriggerWarning("ÀúÀå Á¤º¸°¡ ¾ø½À´Ï´Ù.");
+                TriggerWarning("ì €ì¥ ì •ë³´ê°€ ì—†ìŠµë‹ˆë‹¤.");
                 return;
             }
             else
             {
-                TriggerWarning("ÀÌÀü ½ºÅ×ÀÌÁö¸¦ ¸ÕÀú Å¬¸®¾îÇØÁÖ½Ê½Ã¿À.");
+                TriggerWarning("ì´ì „ ìŠ¤í…Œì´ì§€ë¥¼ ë¨¼ì € í´ë¦¬ì–´í•´ì£¼ì‹­ì‹œì˜¤.");
                 return;
             }
         }
@@ -73,6 +73,9 @@ public class MoveScene : MonoBehaviour
 
         else if (destination == scene.StoryScene)
         {
+            if (GameManager.Instance != null && UnitStats.Instance != null && UnitStats.Instance.IsGameCleared)
+                GameManager.Instance.SaveGems();
+
             PlayerPrefs.Save();
             destinationScene = "StoryScene";
         }

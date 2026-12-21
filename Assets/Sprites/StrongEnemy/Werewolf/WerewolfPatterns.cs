@@ -6,15 +6,15 @@ public class WerewolfPatterns : MonoBehaviour
     public static WerewolfPatterns Instance { get; private set; }
 
     [Header("Animation Triggers")]
-    public string triggerAttack1 = "doAttack1"; // ¿À¸¥¼Õ
-    public string triggerAttack2 = "doAttack2"; // ¿Þ¼Õ
-    public string triggerAttack3 = "doAttack3"; // ¿Ã·ÁÄ¡±â
-    public string triggerJump = "doJump";       // Á¡ÇÁ
-    public string triggerRunAttack = "doRunAttack"; // ´Þ·Á°¡¸ç °ø°Ý
+    public string triggerAttack1 = "doAttack1"; // ì˜¤ë¥¸ì†
+    public string triggerAttack2 = "doAttack2"; // ì™¼ì†
+    public string triggerAttack3 = "doAttack3"; // ì˜¬ë ¤ì¹˜ê¸°
+    public string triggerJump = "doJump";       // ì í”„
+    public string triggerRunAttack = "doRunAttack"; // ë‹¬ë ¤ê°€ë©° ê³µê²©
 
     [Header("Jump Attack Settings")]
-    public float jumpPower = 15f; // Á¡ÇÁ µµ¾à Èû
-    public float jumpForwardForce = 10f; // ¾ÕÀ¸·Î ³ª°¡´Â Èû
+    public float jumpPower = 15f; // ì í”„ ë„ì•½ íž˜
+    public float jumpForwardForce = 10f; // ì•žìœ¼ë¡œ ë‚˜ê°€ëŠ” íž˜
 
     void Awake()
     {
@@ -22,66 +22,71 @@ public class WerewolfPatterns : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // ¸ÞÀÎ ÆÐÅÏ ÇÔ¼ö (StrongEnemyAI°¡ È£Ãâ)
+    // ë©”ì¸ íŒ¨í„´ í•¨ìˆ˜ (StrongEnemyAIê°€ í˜¸ì¶œ)
     public IEnumerator Patterns(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform playerTR)
     {
-        // 50% È®·ü·Î ÆÐÅÏ ¼±ÅÃ
+        // 50% í™•ë¥ ë¡œ íŒ¨í„´ ì„ íƒ
         int patternSelect = Random.Range(0, 2);
         switch (patternSelect)
         {
-            case 0: // ÆÐÅÏ A: ±¤Æø 3´Ü ÄÞº¸
+            case 0: // íŒ¨í„´ A: ê´‘í­ 3ë‹¨ ì½¤ë³´
                 yield return StartCoroutine(BerserkCombo(anim));
                 break;
-            case 1: // ÆÐÅÏ B: µµ¾à °­½À
+            case 1: // íŒ¨í„´ B: ë„ì•½ ê°•ìŠµ
                 yield return StartCoroutine(JumpAssault(anim, bossTR, bossRB, playerTR));
                 break;
         }
 
-        // ÆÐÅÏ »çÀÌ ÈÄµô·¹ÀÌ
+        // íŒ¨í„´ ì‚¬ì´ í›„ë”œë ˆì´
         yield return new WaitForSeconds(1.0f);
     }
 
-    // === ÆÐÅÏ A: ±¤Æø 3´Ü ÄÞº¸ ===
+    // === íŒ¨í„´ A: ê´‘í­ 3ë‹¨ ì½¤ë³´ ===
     IEnumerator BerserkCombo(Animator anim)
     {
-        // ¿À¸¥¼Õ ÇÒÄû±â
+        // ì˜¤ë¥¸ì† í• í€´ê¸°
         anim.SetTrigger(triggerAttack1);
-        // (¾Ö´Ï¸ÞÀÌ¼Ç ±æÀÌ¿¡ ¸ÂÃç ´ë±â ½Ã°£ Á¶Àý ÇÊ¿ä)
+        // (ì• ë‹ˆë©”ì´ì…˜ ê¸¸ì´ì— ë§žì¶° ëŒ€ê¸° ì‹œê°„ ì¡°ì ˆ í•„ìš”)
         yield return new WaitForSeconds(0.8f);
 
-        // ¿Þ¼Õ ÇÒÄû±â
+        // ì™¼ì† í• í€´ê¸°
         anim.SetTrigger(triggerAttack2);
         yield return new WaitForSeconds(1.2f);
 
-        // °­·ÂÇÑ ¿Ã·ÁÄ¡±â ¸¶¹«¸®
+        // ê°•ë ¥í•œ ì˜¬ë ¤ì¹˜ê¸° ë§ˆë¬´ë¦¬
         anim.SetTrigger(triggerAttack3);
         yield return new WaitForSeconds(1.0f);
     }
 
-    // === ÆÐÅÏ B: µµ¾à °­½À ===
+    // === íŒ¨í„´ B: ë„ì•½ ê°•ìŠµ ===
     IEnumerator JumpAssault(Animator anim, Transform bossTR, Rigidbody2D bossRB, Transform playerTR)
     {
-        // 1. Á¡ÇÁ ½ÃÀÛ
+        // 1. ì í”„ ì‹œìž‘
         anim.SetTrigger(triggerJump);
 
-        // ÇÃ·¹ÀÌ¾î ¹æÇâ È®ÀÎ
+        // í”Œë ˆì´ì–´ ë°©í–¥ í™•ì¸
         float dirX = (playerTR != null && playerTR.position.x > bossTR.position.x) ? 1f : -1f;
 
-        // ¼ø°£ÀûÀ¸·Î ¹°¸® ÈûÀ» °¡ÇØ µµ¾à (À§ÂÊ + ÇÃ·¹ÀÌ¾î ¹æÇâ)
-        // (StrongEnemyAI°¡ ÀÌµ¿À» Àá½Ã ¸ØÃß´Â ±¸°£¿¡ ½ÇÇàµÇ¾î¾ß ÀÚ¿¬½º·¯¿ò)
-        //bossRB.linearVelocity = Vector2.zero; // ±âÁ¸ ¼Óµµ ÃÊ±âÈ­
+        // ìˆœê°„ì ìœ¼ë¡œ ë¬¼ë¦¬ íž˜ì„ ê°€í•´ ë„ì•½ (ìœ„ìª½ + í”Œë ˆì´ì–´ ë°©í–¥)
+        // (StrongEnemyAIê°€ ì´ë™ì„ ìž ì‹œ ë©ˆì¶”ëŠ” êµ¬ê°„ì— ì‹¤í–‰ë˜ì–´ì•¼ ìžì—°ìŠ¤ëŸ¬ì›€)
+        StrongEnemyAI bossAI = bossTR.GetComponent<StrongEnemyAI>();
+        if (bossAI != null) bossAI.isPhysicsControlledByPattern = true;
+        bossRB.bodyType = RigidbodyType2D.Dynamic;
+        bossRB.linearVelocity = Vector2.zero; // ê¸°ì¡´ ì†ë„ ì´ˆê¸°í™”
         bossRB.AddForce(new Vector2(dirX * jumpForwardForce, jumpPower), ForceMode2D.Impulse);
 
-        // 2. °øÁß¿¡ ¶° ÀÖ´Â µ¿¾È ´ë±â (ÂøÁöÇÒ ¶§±îÁö)
-        // (°£´ÜÇÏ°Ô ½Ã°£À¸·Î ´ë±âÇÏ°Å³ª, Á¤±³ÇÏ°Ô ÇÏ·Á¸é isGrounded Ã¼Å© ÇÊ¿ä)
+        // 2. ê³µì¤‘ì— ë–  ìžˆëŠ” ë™ì•ˆ ëŒ€ê¸° (ì°©ì§€í•  ë•Œê¹Œì§€)
+        // (ê°„ë‹¨í•˜ê²Œ ì‹œê°„ìœ¼ë¡œ ëŒ€ê¸°í•˜ê±°ë‚˜, ì •êµí•˜ê²Œ í•˜ë ¤ë©´ isGrounded ì²´í¬ í•„ìš”)
         yield return new WaitForSeconds(0.8f);
+        bossRB.linearVelocity = Vector2.zero;
+        if (bossAI != null) bossAI.isPhysicsControlledByPattern = false;
 
-        // 3. ÂøÁö¿Í µ¿½Ã¿¡ ´Þ·Áµå´Â °ø°Ý ¸ð¼Ç
-        // (º¸Åë Jump ¾Ö´Ï¸ÞÀÌ¼Ç ³¡¿¡ ÂøÁö ¸ð¼ÇÀÌ Æ÷ÇÔµÇ¾î ÀÖÁö¸¸, 
-        // ÂøÁö ÈÄ ¹Ù·Î °ø°ÝÀ» ÀÌ¾î³ª°¡´Â ´À³¦À» ÁÖ±â À§ÇØ RunAttackÀ» ¿¬°á)
+        // 3. ì°©ì§€ì™€ ë™ì‹œì— ë‹¬ë ¤ë“œëŠ” ê³µê²© ëª¨ì…˜
+        // (ë³´í†µ Jump ì• ë‹ˆë©”ì´ì…˜ ëì— ì°©ì§€ ëª¨ì…˜ì´ í¬í•¨ë˜ì–´ ìžˆì§€ë§Œ, 
+        // ì°©ì§€ í›„ ë°”ë¡œ ê³µê²©ì„ ì´ì–´ë‚˜ê°€ëŠ” ëŠë‚Œì„ ì£¼ê¸° ìœ„í•´ RunAttackì„ ì—°ê²°)
         anim.SetTrigger(triggerRunAttack);
 
-        // °ø°Ý ¸ð¼ÇÀÌ ³¡³¯ ¶§±îÁö ´ë±â
+        // ê³µê²© ëª¨ì…˜ì´ ëë‚  ë•Œê¹Œì§€ ëŒ€ê¸°
         yield return new WaitForSeconds(1.0f);
     }
 }

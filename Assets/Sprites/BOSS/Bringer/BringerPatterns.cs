@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Collections.Generic; // ¸®½ºÆ® »ç¿ëÀ» À§ÇØ Ãß°¡
+using System.Collections.Generic; // ë¦¬ìŠ¤íŠ¸ ì‚¬ìš©ì„ ìœ„í•´ ì¶”ê°€
 using UnityEngine;
 
 public class BringerPatterns : MonoBehaviour
@@ -9,9 +9,9 @@ public class BringerPatterns : MonoBehaviour
     [Header("References")]
     public GameObject spellPrefab;
 
-    // ¡Ú 1. (¼öÁ¤!) ´ÜÀÏ ÇÁ¸®ÆÕ -> ¸®½ºÆ®·Î º¯°æ
-    // public GameObject summonPrefab; // (»èÁ¦)
-    public List<GameObject> summonPrefabs; // (¿©·¯ ¸¶¸® µî·Ï °¡´É!)
+    // â˜… 1. (ìˆ˜ì •!) ë‹¨ì¼ í”„ë¦¬íŒ¹ -> ë¦¬ìŠ¤íŠ¸ë¡œ ë³€ê²½
+    // public GameObject summonPrefab; // (ì‚­ì œ)
+    public List<GameObject> summonPrefabs; // (ì—¬ëŸ¬ ë§ˆë¦¬ ë“±ë¡ ê°€ëŠ¥!)
 
     [Header("Pattern Settings")]
     public float meleeRange = 2.5f;
@@ -35,34 +35,31 @@ public class BringerPatterns : MonoBehaviour
         anim.SetTrigger(tauntTrigger); Debug.Log("123");
         yield return new WaitForSeconds(0.5f);
 
-        while (true)
+        int patternType = ChoosePattern(bossTransform);
+        Debug.Log($"Bringer íŒ¨í„´ ì‹¤í–‰: {patternType}ë²ˆ");
+
+        switch (patternType)
         {
-            int patternType = ChoosePattern(bossTransform);
-            Debug.Log($"Bringer ÆĞÅÏ ½ÇÇà: {patternType}¹ø");
+            case 1:
+                anim.SetTrigger(meleeTrigger);
+                yield return new WaitForSeconds(1.0f);
+                break;
 
-            switch (patternType)
-            {
-                case 1:
-                    anim.SetTrigger(meleeTrigger);
-                    yield return new WaitForSeconds(1.0f);
-                    break;
+            case 2:
+                yield return StartCoroutine(Pattern_SpellForward(anim, bossTransform));
+                break;
 
-                case 2:
-                    yield return StartCoroutine(Pattern_SpellForward(anim, bossTransform));
-                    break;
+            case 3:
+                yield return StartCoroutine(Pattern_SpellOrbit(anim, playerTransform, bossTransform));
+                yield return new WaitForSeconds(5.0f);
+                break;
 
-                case 3:
-                    yield return StartCoroutine(Pattern_SpellOrbit(anim, playerTransform, bossTransform));
-                    yield return new WaitForSeconds(5.0f);
-                    break;
-
-                case 4:
-                    yield return StartCoroutine(Pattern_Summon(anim, bossTransform));
-                    break;
-            }
-
-            yield return new WaitForSeconds(0.5f);
+            case 4:
+                yield return StartCoroutine(Pattern_Summon(anim, bossTransform));
+                break;
         }
+
+        yield return new WaitForSeconds(0.5f);
     }
 
     int ChoosePattern(Transform bossTransform)
@@ -73,7 +70,7 @@ public class BringerPatterns : MonoBehaviour
 
             do
             {
-                dice = Random.Range(1, 4);
+                dice = Random.Range(1, 5);
             }
            while (previousPattern == dice);
 
@@ -86,7 +83,7 @@ public class BringerPatterns : MonoBehaviour
                 {
                     return 1;
                 }
-                Debug.Log("±ÙÁ¢ ÆĞÅÏ ³ª¿ÔÀ¸³ª ´ë»óÀÌ ¾ø¾î ¸®·Ñ!");
+                Debug.Log("ê·¼ì ‘ íŒ¨í„´ ë‚˜ì™”ìœ¼ë‚˜ ëŒ€ìƒì´ ì—†ì–´ ë¦¬ë¡¤!");
             }
             else
             {
@@ -99,7 +96,7 @@ public class BringerPatterns : MonoBehaviour
     {
         GameObject spellObj = Instantiate(spellPrefab, pos, rot);
 
-        // ¡Ú ½ºÆç¿¡°Ô ÁÖÀÎÀÌ ´©±¸ÀÎÁö ¾Ë·ÁÁÜ!
+        // â˜… ìŠ¤í ì—ê²Œ ì£¼ì¸ì´ ëˆ„êµ¬ì¸ì§€ ì•Œë ¤ì¤Œ!
         LaserSpell spellScript = spellObj.GetComponent<LaserSpell>();
         if (spellScript != null)
         {
@@ -107,7 +104,7 @@ public class BringerPatterns : MonoBehaviour
         }
     }
 
-    // --- ¼¼ºÎ ÆĞÅÏ ÄÚ·çÆ¾µé ---
+    // --- ì„¸ë¶€ íŒ¨í„´ ì½”ë£¨í‹´ë“¤ ---
 
     IEnumerator Pattern_SpellForward(Animator anim, Transform bossTransform)
     {
@@ -128,7 +125,7 @@ public class BringerPatterns : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
     }
 
-    // ÆĞÅÏ 2-2: ÇÃ·¹ÀÌ¾î ±âÁØ È¸Àü ½ºÆç (ÇÃ·¹ÀÌ¾î¸¦ ¹Ù¶óº¸°Ô ¼öÁ¤!)
+    // íŒ¨í„´ 2-2: í”Œë ˆì´ì–´ ê¸°ì¤€ íšŒì „ ìŠ¤í  (í”Œë ˆì´ì–´ë¥¼ ë°”ë¼ë³´ê²Œ ìˆ˜ì •!)
     IEnumerator Pattern_SpellOrbit(Animator anim, Transform playerTransform, Transform bossTransform)
     {
         StrongEnemyAI bossScript = bossTransform.GetComponent<StrongEnemyAI>();
@@ -144,27 +141,28 @@ public class BringerPatterns : MonoBehaviour
         float angleStep = 360f / count;
         float currentAngle = 90f;
 
-        // 1. (±âÁ¸) À§Ä¡ °è»ê
-        centerPos = playerTransform.position; // ÇÃ·¹ÀÌ¾î ¿òÁ÷ÀÓ ¹İ¿µ
+        // 1. (ê¸°ì¡´) ìœ„ì¹˜ ê³„ì‚°
+        centerPos = playerTransform.position; // í”Œë ˆì´ì–´ ì›€ì§ì„ ë°˜ì˜
 
         for (int i = 0; i < count; i++)
         {
             if (playerTransform != null)
             {
+                centerPos = playerTransform.position;
                 float rad = currentAngle * Mathf.Deg2Rad;
                 float x = Mathf.Cos(rad) * radius;
                 float y = Mathf.Sin(rad) * radius;
                 Vector3 spawnPos = centerPos + new Vector3(x, y, 0);
 
-                // ¡Ú 2. (¼öÁ¤!) È¸Àü °¢µµ °è»ê (LookAt 2D) ¡Ú
-                // "ÇÃ·¹ÀÌ¾î À§Ä¡ - ½ºÆç À§Ä¡" = ½ºÆçÀÌ ÇÃ·¹ÀÌ¾î¸¦ ÇâÇÏ´Â ¹æÇâ º¤ÅÍ
+                // â˜… 2. (ìˆ˜ì •!) íšŒì „ ê°ë„ ê³„ì‚° (LookAt 2D) â˜…
+                // "í”Œë ˆì´ì–´ ìœ„ì¹˜ - ìŠ¤í  ìœ„ì¹˜" = ìŠ¤í ì´ í”Œë ˆì´ì–´ë¥¼ í–¥í•˜ëŠ” ë°©í–¥ ë²¡í„°
                 Vector3 dir = centerPos - spawnPos;
 
-                // º¤ÅÍ¸¦ °¢µµ(µµ, Degree)·Î º¯È¯
+                // ë²¡í„°ë¥¼ ê°ë„(ë„, Degree)ë¡œ ë³€í™˜
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-                // ¡Ú 3. È¸Àü Àû¿ë (+90Àº ½ºÇÁ¶óÀÌÆ® ±âº» ¹æÇâ¿¡ µû¶ó Á¶Àı ÇÊ¿ä!)
-                // (¸¸¾à ·¹ÀÌÀú°¡ ¹İ´ë·Î ³ª°¡¸é +90 ´ë½Å -90, 0, 180 µîÀ¸·Î ¹Ù²ãº¸¼¼¿ä)
+                // â˜… 3. íšŒì „ ì ìš© (+90ì€ ìŠ¤í”„ë¼ì´íŠ¸ ê¸°ë³¸ ë°©í–¥ì— ë”°ë¼ ì¡°ì ˆ í•„ìš”!)
+                // (ë§Œì•½ ë ˆì´ì €ê°€ ë°˜ëŒ€ë¡œ ë‚˜ê°€ë©´ +90 ëŒ€ì‹  -90, 0, 180 ë“±ìœ¼ë¡œ ë°”ê¿”ë³´ì„¸ìš”)
                 Quaternion rotation = Quaternion.Euler(0, 0, angle + 90);
 
                 SpawnSpell(spawnPos, rotation, bossScript);
@@ -176,29 +174,29 @@ public class BringerPatterns : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
     }
 
-    // ¡Ú¡Ú¡Ú ¿©±â°¡ ¼öÁ¤µÇ¾ú½À´Ï´Ù! (·£´ı ¼ÒÈ¯) ¡Ú¡Ú¡Ú
+    // â˜…â˜…â˜… ì—¬ê¸°ê°€ ìˆ˜ì •ë˜ì—ˆìŠµë‹ˆë‹¤! (ëœë¤ ì†Œí™˜) â˜…â˜…â˜…
     IEnumerator Pattern_Summon(Animator anim, Transform bossTransform)
     {
         anim.SetTrigger(castTrigger);
         yield return new WaitForSeconds(0.8f);
 
-        // (¸®½ºÆ®°¡ ºñ¾îÀÖÀ¸¸é ¼ÒÈ¯ ¸ø ÇÔ)
+        // (ë¦¬ìŠ¤íŠ¸ê°€ ë¹„ì–´ìˆìœ¼ë©´ ì†Œí™˜ ëª» í•¨)
         if (summonPrefabs == null || summonPrefabs.Count == 0)
         {
-            Debug.LogWarning("¼ÒÈ¯ÇÒ ÇÁ¸®ÆÕ ¸®½ºÆ®°¡ ºñ¾îÀÖ½À´Ï´Ù!");
+            Debug.LogWarning("ì†Œí™˜í•  í”„ë¦¬íŒ¹ ë¦¬ìŠ¤íŠ¸ê°€ ë¹„ì–´ìˆìŠµë‹ˆë‹¤!");
             yield break;
         }
 
         for (int i = 0; i < 5; i++)
         {
-            // 1. ·£´ı À§Ä¡ °è»ê
+            // 1. ëœë¤ ìœ„ì¹˜ ê³„ì‚°
             Vector3 randomOffset = new Vector3(Random.Range(-3f, 3f), 0, 0);
 
-            // 2. ¸®½ºÆ®¿¡¼­ ·£´ıÀ¸·Î ÇÏ³ª »Ì±â
+            // 2. ë¦¬ìŠ¤íŠ¸ì—ì„œ ëœë¤ìœ¼ë¡œ í•˜ë‚˜ ë½‘ê¸°
             int randomIndex = Random.Range(0, summonPrefabs.Count);
             GameObject randomMob = summonPrefabs[randomIndex];
 
-            // 3. ¼ÒÈ¯!
+            // 3. ì†Œí™˜!
             if (randomMob != null)
             {
                 Instantiate(randomMob, bossTransform.position + randomOffset, Quaternion.identity);
