@@ -71,7 +71,9 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         currentStageIndex = MoveScene.currentStage;
-        unlockedStage = ProgramStarter.Instance.GetUnlockedStageData();
+        unlockedStage = ProgramStarter.Instance != null
+            ? ProgramStarter.Instance.GetUnlockedStageData()
+            : PlayerPrefs.GetInt("UnlockedStage", 1);
 
         for (int i = 0; i < 6; i++)
             lockers[i].SetActive(false);

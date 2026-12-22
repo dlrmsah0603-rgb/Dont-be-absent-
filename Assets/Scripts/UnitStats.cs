@@ -78,20 +78,21 @@ public class UnitStats : MonoBehaviour
         }
 
         int level = 1;
-        Units units = ProgramStarter.Instance.GetUnitsData();
-        for (int i = 0; i < units.units.Count; i++)
-        {
-            for (int j = 0; j < units.units.Count; j++)
-            {
-                if (myData != null && myData.id == units.units[j].id)
-                {
-                    level = units.units[j].level;
-                    break;
-                }
-            }
-        }
         if (myData != null)
         {
+            Units units = ProgramStarter.Instance != null ? ProgramStarter.Instance.GetUnitsData() : null;
+            if (units != null && units.units != null)
+            {
+                for (int j = 0; j < units.units.Count; j++)
+                {
+                    if (myData.id == units.units[j].id)
+                    {
+                        level = units.units[j].level;
+                        break;
+                    }
+                }
+            }
+
             maxHealth = Mathf.RoundToInt(myData.maxHealth * (1f + 0.20f * (level - 1)));
             attackDamage = myData.power + (5 * (level - 1));
             attackInterval = myData.attackSpeed - (0.075f * (level - 1));

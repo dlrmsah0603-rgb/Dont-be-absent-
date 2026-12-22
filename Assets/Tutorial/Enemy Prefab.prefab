@@ -538,7 +538,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitStats
   myData: {fileID: 0}
   maxHealth: 150
-  attackDamage: 50
+  attackDamage: 20
   attackInterval: 1
   defence: 0
   enemyKillBounus: 5
